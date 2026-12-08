@@ -1,0 +1,17 @@
+{
+  "meta": {
+    "description": "特种气体参考参数（教学/参考用途，以现场 SOP 与供应商 MSDS 为准）",
+    "updated": "2026-12-08"
+  },
+  "gases": [
+    {"name": "四氟化碳", "formula": "CF4", "category": "蚀刻气体", "typical_supply_bar": 15, "notes": "分解产物含氟，需监控管路密封"},
+    {"name": "八氟环丁烷", "formula": "C4F8", "category": "蚀刻/沉积气体", "typical_supply_bar": 15, "notes": "高压气源，注意减压阀状态"},
+    {"name": "六氟丁二烯", "formula": "C4F6", "category": "蚀刻气体", "typical_supply_bar": 15, "notes": "高反应活性，监控流速稳定性"},
+    {"name": "三氟甲烷", "formula": "CHF3", "category": "蚀刻/清洗气体", "typical_supply_bar": 15, "notes": "微可燃，泄漏探测必配"},
+    {"name": "二氟甲烷", "formula": "CH2F2", "category": "蚀刻气体", "typical_supply_bar": 15, "notes": "微可燃，监控泄漏"},
+    {"name": "三氟甲烷(替代物)", "formula": "CH3F", "category": "蚀刻气体", "typical_supply_bar": 15, "notes": "新型替代气体，资料以供应商为准"},
+    {"name": "氩气", "formula": "Ar", "category": "大宗/载气", "typical_supply_bar": 15, "notes": "窒息风险，通风确认"},
+    {"name": "氧气", "formula": "O2", "category": "大宗气体", "typical_supply_bar": 15, "notes": "强氧化性，禁油脂"},
+    {"name": "氢气", "formula": "H2", "category": "可燃气体", "typical_supply_bar": 15, "notes": "极易燃，泄漏探测与紧急切断必配"}
+  ]
+}
