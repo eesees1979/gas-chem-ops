@@ -12,16 +12,17 @@
 
 ```text
 gas-chem-ops/
-├── docs/            # 运维文档（架构、巡检、应急）
-├── data/            # 气体物性参数结构化数据
-└── tools/           # 运维小工具（参数校验等）
+├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换）
+├── data/            # 气体物性参数结构化数据（gases.json、cylinders.json）
+└── tools/           # 运维小工具（参数校验、钢瓶体积转换）
 ```
 
 ## 快速开始
 
 1. 查阅 `docs/` 下的系统架构与巡检手册
 2. 用 `tools/pressure_check.py` 校验现场采集的压力读数是否在基准区间
-3. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+3. 用 `tools/cylinder_converter.py` 将钢瓶充装量换算为标准气体体积（Nm³），覆盖 50 种常用气体
+4. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 
