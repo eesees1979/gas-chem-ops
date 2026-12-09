@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "description": "气柜换瓶尾气处理系统选型矩阵：以干式吸附为主，不宜吸附者走专家评估。",
+    "updated": "2026-12-09",
+    "scope": "气柜用完钢瓶更换时的残余气体、N2吹扫置换气与残液蒸气的收集与处理（非工艺连续尾气）",
+    "principle": "依特性以吸附为主要；无法以吸附者以专家模式评估替代工艺",
+    "basis": "GB 50646-2020 条文 + GB《半导体制造用气体处理指南》 + 电子工业防尘防毒技术规范 + 公开工程资料",
+    "disclaimer": "本矩阵为工程选型与教学参考，不替代现场HAZOP/LOPA、SDS、环评批复、当地法规与厂商技术协议；处理效率、DRE与更换周期须现场验证。",
+    "legend": {
+      "adsorption": {
+        "A": "吸附为主：低浓度/间歇/小流量单一组分，干式化学吸附成熟可靠，首选",
+        "B": "吸附可用需条件：可吸附但需惰性稀释/穿透管理/伴热，或标准优先推荐其他工艺",
+        "C": "吸附不宜（专家评估）：常温吸附无效或高风险，须替代工艺（热氧化/等离子/催化/稀释/回收）",
+        "N": "无需化学处理：惰性/窒息/助燃/非危险气体，以稀释排放+O2/LEL/CO2管理为主"
+      }
+    }
+  },
+  "collection_groups": [
+    {
+      "name": "G1 剧毒氢化物",
+      "gases": "AsH3、PH3、B2H6、GeH4、SiH4、SiH2Cl2、SiHCl3",
+      "rule": "独立收集；禁与NF3/F2/Cl2共管（不相容）；自燃者需N2稀释与惰性保护"
+    },
+    {
+      "name": "G2 酸性/腐蚀",
+      "gases": "HCl、Cl2、SO2、NO、BF3、WF6",
+      "rule": "干式碱浸渍吸附；与碱性气（NH3）分开，否则生成铵盐堵管"
+    },
+    {
+      "name": "G3 遇水分解氯化物",
+      "gases": "BCl3、TiCl4、SiCl4、POCl3、PCl3",
+      "rule": "只能干式碱吸附；严禁接湿洗塔（水解产HCl+氧化物白烟堵管）；常温液体需伴热"
+    },
+    {
+      "name": "G4 碱性",
+      "gases": "NH3",
+      "rule": "酸浸渍吸附；与G2/G3酸性气严格分开"
+    },
+    {
+      "name": "G5 硫系",
+      "gases": "H2S",
+      "rule": "氧化铁/浸渍炭氧化吸附；饱和床拆换前N2吹扫控温"
+    },
+    {
+      "name": "G6 稳定含氟温室",
+      "gases": "CF4、C2F6、C3F8、C4F8、C4F6、C5F8、SF6、NF3、CHF3、CH2F2、CH3F、N2O",
+      "rule": "常温吸附无效；高温/等离子/催化+碱洗或回收；须DRE验证；与G1不相容"
+    },
+    {
+      "name": "G7 可燃烃/氢",
+      "gases": "H2、CH4、C2H4、C2H2、C3H8、C4H10、CO",
+      "rule": "禁活性炭；N2稀释<25%LEL+阻火高空排放，或回收/RTO；乙炔禁铜银材质"
+    },
+    {
+      "name": "G8 强氧化",
+      "gases": "F2、ClF",
+      "rule": "禁一切有机/炭质介质；专用镍/蒙乃尔系统+高倍N2稀释；禁油"
+    },
+    {
+      "name": "G9 惰性/窒息/助燃",
+      "gases": "N2、O2、Ar、He、Ne、Kr、Xe、Air、CO2",
+      "rule": "不设化学处理；稀释通风+O2/富氧/CO2监测；与可燃气隔离"
+    }
+  ],
+  "media": [
+    {
+      "type": "浸渍活性炭",
+      "gases": "酸性/碱性/硫系/部分氢化物",
+      "mechanism": "金属氧化物/酸碱浸渍，化学吸附为主",
+      "limit": "穿透快、怕湿、饱和炭为危废；再生/更换按穿透曲线"
+    },
+    {
+      "type": "浸渍活性氧化铝",
+      "gases": "含氟酸性（BF3/WF6）、遇水分解氯化物、氢化物",
+      "mechanism": "碱性氧化物浸渍，避免水解",
+      "limit": "常温可凝物需伴热；废介质按氟/重金属危废"
+    },
+    {
+      "type": "分子筛/沸石",
+      "gases": "NH3、酸性气、VOC",
+      "mechanism": "极性选择吸附，不燃",
+      "limit": "水汽竞争吸附，需前置除湿"
+    },
+    {
+      "type": "氧化铁系",
+      "gases": "H2S",
+      "mechanism": "氧化为单质硫/硫酸盐",
+      "limit": "饱和床接触空气放热，拆换需N2吹扫控温"
+    },
+    {
+      "type": "高温催化滤料",
+      "gases": "NF3、PFC、HFC",
+      "mechanism": "350-800℃催化分解，后接碱洗",
+      "limit": "能耗高、催化剂怕氟中毒与粉尘；须DRE验证"
+    }
+  ],
+  "gases": [
+    {
+      "name": "氮气",
+      "formula": "N2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息",
+      "adsorption_grade": "N",
+      "recommended_route": "无需化学处理；残气/吹扫气经一般排风高空稀释排放",
+      "media_or_process": "不设吸附床；密闭换瓶间设O2监测19.5%/18%联锁事故通风",
+      "collection_group": "惰性窒息",
+      "key_limit": "N2是换瓶吹扫的主要尾气来源，重点是缺氧而非毒性",
+      "expert_note": "专家评估：N2本身无害，处理重点是换瓶间通风量与氧含量联锁。不配置吸附床，避免无效投资；若与氦/氩回收合流另作经济性评估。"
+    },
+    {
+      "name": "氧气",
+      "formula": "O2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "富氧/助燃",
+      "adsorption_grade": "N",
+      "recommended_route": "无需处理；独立排放，禁与可燃/油脂接触",
+      "media_or_process": "不设吸附；建议富氧报警（约23.5%）并禁火禁油",
+      "collection_group": "助燃",
+      "key_limit": "富氧使可燃物更易点燃，换瓶区严禁油脂与火源",
+      "expert_note": "专家评估：氧气不进入吸附/洗涤系统；与可燃气体收集管严格隔离，防止富氧倒灌。"
+    },
+    {
+      "name": "氩气",
+      "formula": "Ar",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/重质",
+      "adsorption_grade": "N",
+      "recommended_route": "无需化学处理；低位排风稀释排放",
+      "media_or_process": "不设吸附；密闭间低位O2监测19.5%/18%",
+      "collection_group": "惰性窒息",
+      "key_limit": "重于空气，易在低处积聚",
+      "expert_note": "专家评估：不设吸附；低位排风+O2监测。高纯氩如回收则并入回收管网。"
+    },
+    {
+      "name": "氢气",
+      "formula": "H2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "极易燃/轻质/吸附放热",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：N2稀释至<25%LEL+阻火器高空排放，或回收/催化氧化；禁活性炭",
+      "media_or_process": "不设常温吸附（吸附量低且放热脱附风险）；可PSA/膜回收或催化燃烧",
+      "collection_group": "可燃氢",
+      "key_limit": "活性炭表面吸附放热可引燃；需导静电、禁火源、LEL+火焰探测",
+      "expert_note": "专家评估：换瓶残氢量小但极易燃。路径①N2稀释至<25%LEL，经阻火器高空排放，排风口设LEL与火焰探测并联锁；②量大时PSA/膜回收；③催化氧化成水。禁止活性炭吸附——氢在炭表面吸附放热且无有效化学固定，饱和后突发脱附风险高。"
+    },
+    {
+      "name": "氦气",
+      "formula": "He",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/轻质/高价值",
+      "adsorption_grade": "N",
+      "recommended_route": "无需化学处理；优先回收利用",
+      "media_or_process": "不设吸附；可PSA/膜回收",
+      "collection_group": "惰性窒息",
+      "key_limit": "轻质高位积聚；经济价值高，泄漏损失成本大",
+      "expert_note": "专家评估：以回收经济性为主而非无害化处理；不配吸附床，配检漏与回收。"
+    },
+    {
+      "name": "氖气",
+      "formula": "Ne",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/轻质",
+      "adsorption_grade": "N",
+      "recommended_route": "无需化学处理；高位通风稀释排放",
+      "media_or_process": "不设吸附；O2监测",
+      "collection_group": "惰性窒息",
+      "key_limit": "相对密度<0.75，布点应高位",
+      "expert_note": "专家评估：不设吸附；高位通风+O2监测。"
+    },
+    {
+      "name": "氪气",
+      "formula": "Kr",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/重质",
+      "adsorption_grade": "N",
+      "recommended_route": "无需化学处理；低位通风稀释排放",
+      "media_or_process": "不设吸附；低位O2监测",
+      "collection_group": "惰性窒息",
+      "key_limit": "重质，低位积聚",
+      "expert_note": "专家评估：不设吸附；低位排风+O2监测。"
+    },
+    {
+      "name": "氙气",
+      "formula": "Xe",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/麻醉/重质",
+      "adsorption_grade": "N",
+      "recommended_route": "无需化学处理；低位通风稀释排放",
+      "media_or_process": "不设吸附；低位O2监测",
+      "collection_group": "惰性窒息",
+      "key_limit": "重质且具麻醉性，密闭空间须通风",
+      "expert_note": "专家评估：不设吸附；低位排风+O2监测，注意麻醉性。"
+    },
+    {
+      "name": "空气",
+      "formula": "Air",
+      "cylinder_type": "compressed",
+      "primary_hazard": "非危险介质",
+      "adsorption_grade": "N",
+      "recommended_route": "不设尾气处理",
+      "media_or_process": "不适用",
+      "collection_group": "非危险",
+      "key_limit": "空气不作为有毒/可燃尾气对象",
+      "expert_note": "专家评估：无需尾气处理系统。"
+    },
+    {
+      "name": "一氧化碳",
+      "formula": "CO",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒+可燃/吸附弱",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：催化氧化（Hopcalite/催化燃烧）转CO2，或专用浸渍炭+穿透监测",
+      "media_or_process": "常温物理吸附弱；用浸渍钯/铜（Hopcalite）催化氧化",
+      "collection_group": "可燃氢/有毒",
+      "key_limit": "不可按LEL设点（毒性主导）；不可依赖普通活性炭",
+      "expert_note": "专家评估：CO分子量小、极性弱，普通活性炭穿透快。推荐①催化氧化床（Hopcalite常温或催化燃烧）转CO2；②专用浸渍炭（氯化钯/铜）仅用于低浓度间歇且须穿透监测；③接入厂务有毒/可燃总管稀释。报警按接触限值17.5 ppm。"
+    },
+    {
+      "name": "一氧化氮",
+      "formula": "NO",
+      "cylinder_type": "compressed",
+      "primary_hazard": "毒性+氧化/遇空气变NO2",
+      "adsorption_grade": "B",
+      "recommended_route": "专家评估：干式氧化+碱浸渍吸附一体化，或等离子氧化+湿洗",
+      "media_or_process": "NO难直接吸附，须先氧化为NO2再碱固定",
+      "collection_group": "酸性腐蚀",
+      "key_limit": "遇空气迅速氧化为更毒的NO2；尾气线防堵",
+      "expert_note": "专家评估：换瓶残NO遇空气即氧化为更毒的NO2。推荐①干式氧化+碱浸渍吸附一体化滤筒（适合小流量间歇）；②接入酸性尾气洗涤塔；纯物理吸附不可靠。"
+    },
+    {
+      "name": "三氟化氮",
+      "formula": "NF3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "强温室/稳定含氟",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：常温吸附无效，须高温催化（350-450℃）或等离子/热氧化+碱洗+N2稀释",
+      "media_or_process": "高温催化滤料或等离子；后接碱洗除HF",
+      "collection_group": "稳定含氟温室",
+      "key_limit": "GWP约17200，SEMI要求DRE≥90%；与硅烷不相容必须分路",
+      "expert_note": "专家评估：N-F键稳定，常温吸附剂无法固定。换瓶残气量小但GWP极高，推荐①收集后接入中央PFC减排（等离子DRE>99%或热氧化90-99%）+碱洗；②独立POU高温催化滤筒（350-450℃）；③少量可N2稀释后纳入酸性洗涤。严禁与硅烷/氢化物共用收集管。"
+    },
+    {
+      "name": "四氟化碳",
+      "formula": "CF4",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/极强温室/最稳定",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：等离子分解（95-99%）优先，热氧化仅50-70%；或回收/返回供应商",
+      "media_or_process": "等离子电弧（3000-10000℃）+水淬碱洗；或高温催化700-800℃",
+      "collection_group": "稳定含氟温室",
+      "key_limit": "GWP约7380，大气寿命数万年；热氧化不完全分解甚至生成CF4",
+      "expert_note": "专家评估：CF4是最难分解的PFC，吸附/常规燃烧无效。换瓶残余量小，优先返回供应商回收；需就地处理用等离子+碱洗，DRE须实测≥90%留档。热氧化对CF4仅50-70%，不推荐。"
+    },
+    {
+      "name": "六氟乙烷",
+      "formula": "C2F6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：等离子/高温催化分解+碱洗，或回收",
+      "media_or_process": "等离子或高温催化；后碱洗",
+      "collection_group": "稳定含氟温室",
+      "key_limit": "GWP约12400；避免不完全燃烧生成CF4",
+      "expert_note": "专家评估：同CF4，等离子优先；注意不完全燃烧副产CF4。常温吸附无效。"
+    },
+    {
+      "name": "八氟丙烷",
+      "formula": "C3F8",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：等离子/高温催化分解+碱洗，或回收",
+      "media_or_process": "等离子或高温催化；后碱洗",
+      "collection_group": "稳定含氟温室",
+      "key_limit": "GWP约9290；COSMOS公开固定式清单未列该气体",
+      "expert_note": "专家评估：稳定PFC，常温吸附无效；等离子/高温分解+碱洗，或返回供应商。"
+    },
+    {
+      "name": "三氟甲烷",
+      "formula": "CHF3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "可燃+强温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：催化氧化/热分解后碱洗；禁常温吸附",
+      "media_or_process": "催化氧化300-600℃或热氧化；后碱洗除HF",
+      "collection_group": "可燃含氟温室",
+      "key_limit": "GWP约14600；可燃，注意稀释与阻火",
+      "expert_note": "专家评估：CHF3属HFC，催化氧化比CF4易分解但常温吸附无效。推荐POU催化/热氧化+碱洗；换瓶间歇小流量可收集后集中处理。"
+    },
+    {
+      "name": "二氟甲烷",
+      "formula": "CH2F2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "可燃+温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：催化氧化/高温分解后碱洗",
+      "media_or_process": "催化氧化或热氧化；后碱洗",
+      "collection_group": "可燃含氟温室",
+      "key_limit": "GWP约771；LEL约12.7%，注意可燃性",
+      "expert_note": "专家评估：催化氧化可行；常温吸附无效。注意可燃性稀释与阻火。"
+    },
+    {
+      "name": "氟甲烷",
+      "formula": "CH3F",
+      "cylinder_type": "compressed",
+      "primary_hazard": "可燃+毒性(as F)",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：催化/热分解后碱洗除HF",
+      "media_or_process": "催化/热分解；后碱洗",
+      "collection_group": "可燃含氟温室",
+      "key_limit": "含氟，燃烧产HF；低毒极易燃",
+      "expert_note": "专家评估：催化/热分解后碱洗除HF；常温吸附不宜。"
+    },
+    {
+      "name": "八氟环丁烷",
+      "formula": "C4F8",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：等离子/高温分解+碱洗，或回收",
+      "media_or_process": "等离子或高温催化；后碱洗",
+      "collection_group": "稳定含氟温室",
+      "key_limit": "与C4F6不同，勿混用处置结论",
+      "expert_note": "专家评估：稳定PFC，等离子/热氧化+碱洗；常温吸附无效。"
+    },
+    {
+      "name": "六氟丁二烯",
+      "formula": "C4F6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "可燃+稳定含氟温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：等离子/高温分解+碱洗，注意可燃稀释",
+      "media_or_process": "等离子或高温催化；后碱洗",
+      "collection_group": "可燃含氟温室",
+      "key_limit": "可燃且含氟稳定；高温分解产HF",
+      "expert_note": "专家评估：高温分解+碱洗；可燃性需N2稀释与阻火，常温吸附无效。"
+    },
+    {
+      "name": "全氟甲基环戊烯",
+      "formula": "C5F8",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：等离子/高温催化分解+碱洗",
+      "media_or_process": "高温催化（约700-800℃）或等离子；后碱洗",
+      "collection_group": "稳定含氟温室",
+      "key_limit": "高GWP；热裂解方案对侦测可行但处理需高温",
+      "expert_note": "专家评估：高温分解（如浸渍滤料700-800℃）或等离子+碱洗；常温吸附无效。"
+    },
+    {
+      "name": "六氟化硫",
+      "formula": "SF6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/极强温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：等离子/高温催化分解+碱洗，残余优先回收",
+      "media_or_process": "等离子（DRE>99%）或高温催化550-700℃；后碱洗除HF/SO2F2",
+      "collection_group": "稳定含氟温室",
+      "key_limit": "GWP约23500；副产SO2F2等需评估",
+      "expert_note": "专家评估：GWP最高之一，必须减排。等离子DRE>99%或高温催化+碱洗；回收优先。常温吸附无效。"
+    },
+    {
+      "name": "硅烷",
+      "formula": "SiH4",
+      "cylinder_type": "compressed",
+      "primary_hazard": "自燃+剧毒",
+      "adsorption_grade": "B",
+      "recommended_route": "专家评估：默认POU热氧化+湿洗两级；量极小经HAZOP论证后方可稀释+专用干式吸附",
+      "media_or_process": "吸附需N2稀释与惰性保护，且生成SiO2堵管；热氧化+水洗为标准首选",
+      "collection_group": "自燃氢化物",
+      "key_limit": "与NF3/F2/Cl2不相容须独立系统；吸附放热可引燃、SiO2粉末堵管",
+      "expert_note": "专家评估（'吸附为主'最重要的例外）：相关标准条文明确SiH4宜热氧化+洗涤两级——其在空气中自燃、与空气反应生SiO2易堵管，离子式易堵火炬头。换瓶残气量虽小，吸附法仍须①全程N2稀释与惰性保护；②专用氢化物吸附剂（浸渍氧化铝）；③穿透与温升监测；④防SiO2堵管。故本专案对SiH4采专家评估路线：默认POU热氧化+碱洗，仅在量极小且经HAZOP论证后允许稀释+专用干式吸附。严禁与NF3共管。"
+    },
+    {
+      "name": "磷化氢",
+      "formula": "PH3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒+可燃",
+      "adsorption_grade": "A",
+      "recommended_route": "吸附为主：干式化学吸附（标准明确允许）；大风量可热氧化+洗涤",
+      "media_or_process": "专用磷烷吸附剂（浸渍活性炭/氧化铝，金属氧化物浸渍）",
+      "collection_group": "剧毒氢化物",
+      "key_limit": "剧毒按接触限值设点；不自燃但可燃；废吸附剂按危废",
+      "expert_note": "专家评估：标准允许PH3用热氧化+洗涤两级或干式吸附；换瓶小流量、间歇工况以干式吸附为主更经济。设双床串联+出口穿透监测，穿透即更换。废介质含磷按危废处置。"
+    },
+    {
+      "name": "乙硼烷",
+      "formula": "B2H6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "自燃+剧毒",
+      "adsorption_grade": "B",
+      "recommended_route": "专家评估：标准推荐洗涤；小流量可N2稀释+专用吸附",
+      "media_or_process": "洗涤（水解为硼酸）为主；干式吸附需惰性稀释",
+      "collection_group": "自燃氢化物",
+      "key_limit": "与空气自燃；吸附放热；需无氢交叉干扰的专用介质",
+      "expert_note": "专家评估：相关标准条文指明B2H6宜采用洗涤方式（吸收液处理效率高）。换瓶尾气建议POU湿式洗涤或稀释后专用干式吸附；因自燃性不列为A类吸附为主。"
+    },
+    {
+      "name": "锗烷",
+      "formula": "GeH4",
+      "cylinder_type": "compressed",
+      "primary_hazard": "自燃+剧毒",
+      "adsorption_grade": "B",
+      "recommended_route": "专家评估：标准推荐热氧化+洗涤两级；小流量可专用吸附",
+      "media_or_process": "氢化物吸附剂需惰性稀释；或热氧化+湿洗",
+      "collection_group": "自燃氢化物",
+      "key_limit": "剧毒ppb级；与SiH4/AsH3同族交叉严重",
+      "expert_note": "专家评估：标准条文指明GeH4宜热氧化+洗涤两级。换瓶小流量可经HAZOP论证后用稀释+专用吸附，默认推荐热氧化+洗涤。"
+    },
+    {
+      "name": "砷化氢",
+      "formula": "AsH3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒（不自燃）",
+      "adsorption_grade": "A",
+      "recommended_route": "吸附为主：干式化学吸附（标准明确；不宜燃烧法）",
+      "media_or_process": "专用砷烷吸附剂（浸渍氧化铝/活性炭，金属氧化物）；双床+穿透监测",
+      "collection_group": "剧毒氢化物",
+      "key_limit": "不宜燃烧法——进气口释放氢化物、热氧化残留物需定期清理；废介质危废",
+      "expert_note": "专家评估：这是'吸附为主'的典型。标准要求干式吸附；《半导体制造用气体处理指南》指出高毒氢化物不宜燃烧法（会在燃烧系统进气口释放、热氧化残留物污染）。换瓶残气用专用吸附筒，双床串联，出口设ppb监测；饱和介质含砷按危废转移联单处置。"
+    },
+    {
+      "name": "三氟化硼",
+      "formula": "BF3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒+腐蚀/遇湿HF",
+      "adsorption_grade": "A",
+      "recommended_route": "干式碱浸渍吸附（遇水生成HF，禁湿洗）",
+      "media_or_process": "活性氧化铝/浸渍碱干式吸附，后段除HF",
+      "collection_group": "含氟酸性",
+      "key_limit": "严禁湿式洗涤直接水解；属遇水分解类",
+      "expert_note": "专家评估：BF3遇水剧烈水解放HF，故必须干式。用浸渍氧化铝/碱金属氧化物吸附固定为氟硼酸盐/氟化物。换瓶小流量适合干式滤筒；严禁接湿洗塔造成二次HF与堵管。"
+    },
+    {
+      "name": "氯化氟",
+      "formula": "ClF",
+      "cylinder_type": "compressed",
+      "primary_hazard": "极强氧化+腐蚀",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：禁活性炭（剧烈反应/燃烧），专用镍/蒙乃尔干式吸附或稀释湿洗",
+      "media_or_process": "干燥N2稀释+金属氧化物/氟化物吸附；材质镍/蒙乃尔/PTFE",
+      "collection_group": "强氧化",
+      "key_limit": "与有机物/活性炭剧烈反应；先核对是否为ClF3",
+      "expert_note": "专家评估：ClF（或ClF3）氧化性极强，活性炭等有机载体禁用（会燃烧）。推荐①大量干燥N2稀释后送专用湿洗（耐氧化材质）；②干式金属氧化物/碱土氟化物吸附床（镍/蒙乃尔壳体）；③先按SDS确认气体品种（ClF vs ClF3处置不同）。须厂商专项设计。"
+    },
+    {
+      "name": "氟气",
+      "formula": "F2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "强氧化+剧毒+腐蚀",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：禁活性炭，专用镍/蒙乃尔干式吸附或碱石灰",
+      "media_or_process": "N2稀释+氟气专用吸附（碱石灰/金属氧化物）；材质镍/蒙乃尔/PTFE",
+      "collection_group": "强氧化",
+      "key_limit": "与有机物剧烈反应；FTIR不可测；禁油脂",
+      "expert_note": "专家评估：F2几乎与所有有机物剧烈反应，活性炭绝对禁用（自燃/爆炸）。换瓶残气推荐①高倍N2稀释后经碱石灰/氧化铝专用干式床生成氟化物盐；②专用镍/蒙乃尔湿洗系统；③严格禁油、控温。须专用设备与厂商技术协议，不纳入常规吸附路线。"
+    },
+    {
+      "name": "六氟化钨",
+      "formula": "WF6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒+腐蚀/遇湿HF",
+      "adsorption_grade": "A",
+      "recommended_route": "干式吸附为主，遇水水解HF禁湿洗直接接入",
+      "media_or_process": "浸渍氧化铝/碱干式吸附，后段除HF；常温可凝需伴热",
+      "collection_group": "含氟酸性",
+      "key_limit": "常温可凝（沸点约17℃），尾气线需伴热保温防凝",
+      "expert_note": "专家评估：WF6遇湿生成HF，宜干式吸附固定为氟化物/钨酸盐。常温易冷凝，换瓶尾气线需伴热>30℃防凝堵管；后段可接除HF滤层。"
+    },
+    {
+      "name": "甲烷",
+      "formula": "CH4",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃/轻质",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：N2稀释+阻火高空排放+LEL联锁，或回收/RTO燃烧；禁活性炭",
+      "media_or_process": "不设常温吸附；可RTO/催化燃烧或回收",
+      "collection_group": "可燃烃氢",
+      "key_limit": "吸附放热且无有效固定；需稀释<25%LEL、导静电",
+      "expert_note": "专家评估：甲烷非极性小分子，活性炭吸附量低且脱附风险高，不适合作处理手段。推荐①N2稀释后阻火高空排放+LEL/火焰监测；②接入厂务可燃尾气总管作燃料/RTO；③集中回收。"
+    },
+    {
+      "name": "乙烯",
+      "formula": "C2H4",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：稀释+阻火排放，或回收/RTO燃烧",
+      "media_or_process": "不设常温吸附；RTO/催化燃烧或回收",
+      "collection_group": "可燃烃氢",
+      "key_limit": "按乙烯标定LEL，不能套用甲烷曲线",
+      "expert_note": "专家评估：同可燃烃路线——N2稀释阻火排放或RTO/回收；活性炭吸附不宜。"
+    },
+    {
+      "name": "乙炔",
+      "formula": "C2H2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "极易燃/分解风险",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：N2稀释+阻火专管高空排放，禁强吸附/禁铜银材质",
+      "media_or_process": "丙酮填料瓶残丙酮亦需考虑；不设吸附，不直接进高温催化床",
+      "collection_group": "可燃烃氢",
+      "key_limit": "压力/催化表面可分解爆炸；禁铜、银及其合金（生成乙炔化物）",
+      "expert_note": "专家评估：乙炔在压力/催化表面可分解爆炸，不能用活性炭吸附（脱附放热），也不宜直接进高温催化床。换瓶残气以N2稀释、阻火器、专管高空排放为主；严禁使用铜、银及其合金管件。"
+    },
+    {
+      "name": "丙烷",
+      "formula": "C3H8",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃/重质",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：稀释+阻火排放，或回收/RTO燃烧",
+      "media_or_process": "不设常温吸附；RTO或回收",
+      "collection_group": "可燃烃氢",
+      "key_limit": "重质，低位积聚；按丙烷标定",
+      "expert_note": "专家评估：同可燃烃路线——N2稀释阻火排放或RTO/回收；低位排风防积聚。"
+    },
+    {
+      "name": "丁烷",
+      "formula": "C4H10",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃/重质",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：稀释+阻火排放，或回收/RTO燃烧",
+      "media_or_process": "不设常温吸附；RTO或回收",
+      "collection_group": "可燃烃氢",
+      "key_limit": "重质，低位积聚；按丁烷标定",
+      "expert_note": "专家评估：同可燃烃路线——N2稀释阻火排放或RTO/回收；低位排风防积聚。"
+    },
+    {
+      "name": "二氧化碳",
+      "formula": "CO2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "窒息/重质",
+      "adsorption_grade": "N",
+      "recommended_route": "无需化学处理；稀释通风排放，设CO2监测5000 ppm",
+      "media_or_process": "不设吸附（换瓶量大致不经济）；密闭空间强制通风",
+      "collection_group": "惰性窒息",
+      "key_limit": "重质低位积聚；GB 50646建议报警5000 ppm",
+      "expert_note": "专家评估：CO2无毒但窒息，换瓶残液气化量大，重点是通风与CO2浓度监测（5000 ppm），不配吸附。回收/食品级另论。"
+    },
+    {
+      "name": "氨",
+      "formula": "NH3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "毒性+可燃+强吸附",
+      "adsorption_grade": "A",
+      "recommended_route": "吸附为主：酸浸渍吸附剂（硫酸/磷酸浸渍炭或沸石）",
+      "media_or_process": "酸性浸渍滤料，生成铵盐；需防潮、穿透监测",
+      "collection_group": "碱性",
+      "key_limit": "轻质强吸附；与酸性气分路（否则生成氯化铵白烟堵管）",
+      "expert_note": "专家评估：氨是强吸附性碱性气体，酸浸渍炭/沸石干式吸附效率高，适合换瓶间歇小流量。必须与酸性气体（HCl/Cl2）分开收集，否则生成氯化铵微粒形成白烟、堵管、降低效率。"
+    },
+    {
+      "name": "一氧化二氮",
+      "formula": "N2O",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "氧化+麻醉/温室",
+      "adsorption_grade": "C",
+      "recommended_route": "专家评估：常温吸附无效，高温催化分解或收集返回",
+      "media_or_process": "催化/热分解（>500℃）；或返回供应商",
+      "collection_group": "稳定含氟温室",
+      "key_limit": "GWP高、麻醉性；密闭间注意O2监测；适用限值见侦测文档",
+      "expert_note": "专家评估：N2O较稳定，常温吸附无效。换瓶残气量小，可N2稀释后纳入高温催化分解（>500℃）或收集返回；密闭空间注意麻醉/窒息与O2监测。"
+    },
+    {
+      "name": "氯气",
+      "formula": "Cl2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+腐蚀+氧化",
+      "adsorption_grade": "A",
+      "recommended_route": "干式碱浸渍吸附为主；大风量可湿式碱洗",
+      "media_or_process": "碱浸渍活性炭/氧化铝；还原+中和",
+      "collection_group": "酸性腐蚀",
+      "key_limit": "禁止与NH3共管（生成氯胺/氯化铵）；MAC 0.35 ppm；废介质危废",
+      "expert_note": "专家评估：Cl2可用干式碱浸渍吸附（小流量间歇首选）或湿式碱洗（大风量）。换瓶尾气以干式为主，双床+穿透监测。严禁与氨气共收集。"
+    },
+    {
+      "name": "氯化氢",
+      "formula": "HCl",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "毒性+强腐蚀",
+      "adsorption_grade": "A",
+      "recommended_route": "干式碱浸渍吸附为主",
+      "media_or_process": "碱浸渍活性炭/氧化铝、石灰类；强吸湿",
+      "collection_group": "酸性腐蚀",
+      "key_limit": "强吸湿易溶，尾气线短且防凝；与NH3分开",
+      "expert_note": "专家评估：HCl干式碱吸附成熟可靠，适合换瓶小流量。注意强吸湿性——尾气线尽量短、保温防凝，避免HCl溶于水后腐蚀。"
+    },
+    {
+      "name": "硫化氢",
+      "formula": "H2S",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+易燃",
+      "adsorption_grade": "A",
+      "recommended_route": "干式氧化铁/浸渍活性炭吸附（氧化为单质硫/硫酸盐）",
+      "media_or_process": "氧化铁系、浸渍活性炭（碱/金属氧化物）",
+      "collection_group": "硫系",
+      "key_limit": "按毒性设点；饱和氧化铁床拆换接触空气可能放热自燃，需N2吹扫控温",
+      "expert_note": "专家评估：H2S用浸渍活性炭/氧化铁干式吸附效率高，适合换瓶间歇。注意饱和氧化铁床在拆换时接触空气可能放热自燃，更换前需N2吹扫并控温。"
+    },
+    {
+      "name": "二氧化硫",
+      "formula": "SO2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "毒性+腐蚀",
+      "adsorption_grade": "A",
+      "recommended_route": "干式碱浸渍吸附",
+      "media_or_process": "碱浸渍炭/氧化铝",
+      "collection_group": "酸性腐蚀",
+      "key_limit": "与碱性气分开收集",
+      "expert_note": "专家评估：SO2酸气，干式碱吸附成熟；小流量换瓶用滤筒即可。"
+    },
+    {
+      "name": "三氯化硼",
+      "formula": "BCl3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+腐蚀/遇水分解",
+      "adsorption_grade": "A",
+      "recommended_route": "干式吸附为主，严禁湿洗直接水解",
+      "media_or_process": "碱浸渍氧化铝/活性炭；禁湿",
+      "collection_group": "遇水分解氯化物",
+      "key_limit": "遇水剧烈水解HCl，必须干法；废介质危废",
+      "expert_note": "专家评估：BCl3遇水分解出HCl，只能干式。用碱浸渍氧化铝固定为硼酸盐/氯化物。换瓶小流量适合干式滤筒；严禁接湿洗塔。"
+    },
+    {
+      "name": "四氯化钛",
+      "formula": "TiCl4",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "腐蚀/遇水剧烈水解",
+      "adsorption_grade": "A",
+      "recommended_route": "干式吸附为主，禁湿洗",
+      "media_or_process": "碱浸渍吸附剂；常温液体需防凝",
+      "collection_group": "遇水分解氯化物",
+      "key_limit": "遇水剧烈水解HCl+TiO2白烟；常温液体",
+      "expert_note": "专家评估：TiCl4遇水剧烈水解，必须干式吸附。常温液体，换瓶残液蒸气需防凝、伴热短管。用碱浸渍滤料固定。"
+    },
+    {
+      "name": "四氯化硅",
+      "formula": "SiCl4",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "腐蚀/遇水水解HCl",
+      "adsorption_grade": "A",
+      "recommended_route": "干式吸附，禁湿洗",
+      "media_or_process": "碱浸渍吸附剂；防凝",
+      "collection_group": "遇水分解氯化物",
+      "key_limit": "遇水水解HCl+SiO2堵管",
+      "expert_note": "专家评估：SiCl4遇水水解产生HCl和SiO2（堵管），必须干式碱吸附。注意防凝与废介质危废。"
+    },
+    {
+      "name": "二氯硅烷",
+      "formula": "SiH2Cl2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "自燃+毒性+腐蚀",
+      "adsorption_grade": "B",
+      "recommended_route": "专家评估：N2稀释+干式吸附或热氧化+洗涤",
+      "media_or_process": "氢化物/酸气复合吸附需惰性稀释",
+      "collection_group": "自燃氢化物",
+      "key_limit": "自燃；遇水水解；与氧化剂分路",
+      "expert_note": "专家评估：兼具自燃与遇水分解特性，不宜简单吸附。推荐N2稀释后送专用干式吸附或POU热氧化+洗涤。须经HAZOP论证，不列为A类。"
+    },
+    {
+      "name": "三氯硅烷",
+      "formula": "SiHCl3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃+腐蚀/遇水水解",
+      "adsorption_grade": "B",
+      "recommended_route": "专家评估：N2稀释+干式吸附或热氧化+洗涤",
+      "media_or_process": "同上，且需伴热防凝",
+      "collection_group": "自燃氢化物",
+      "key_limit": "沸点较高，需伴热防凝与吸附损失",
+      "expert_note": "专家评估：易燃且遇水水解，推荐稀释后干式吸附或热氧化+洗涤；注意沸点较高，尾气线需伴热防凝/吸附损失。"
+    },
+    {
+      "name": "三氯氧磷",
+      "formula": "POCl3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+腐蚀/遇水分解",
+      "adsorption_grade": "A",
+      "recommended_route": "干式碱吸附，禁湿洗",
+      "media_or_process": "碱浸渍吸附剂；常温液体防凝",
+      "collection_group": "遇水分解氯化物",
+      "key_limit": "遇水水解HCl+H3PO4",
+      "expert_note": "专家评估：POCl3遇水分解，必须干式碱吸附。常温液体，注意防凝与废介质（含磷/氯）危废处置。"
+    },
+    {
+      "name": "三氯化磷",
+      "formula": "PCl3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+腐蚀/遇水分解",
+      "adsorption_grade": "A",
+      "recommended_route": "干式碱吸附，禁湿洗",
+      "media_or_process": "碱浸渍吸附剂；常温液体防凝",
+      "collection_group": "遇水分解氯化物",
+      "key_limit": "遇水水解HCl+H3PO3",
+      "expert_note": "专家评估：同POCl3，干式碱吸附，禁湿洗，注意防凝与危废。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GB 50646-2020《特种气体系统工程技术标准》（条文参考）",
+      "url": "https://www.jianbiaoku.com/webarbs/book/154109/4481863.shtml",
+      "use": "监控点、报警值、布点、硅烷专项、不相容排风隔离与联锁要求"
+    },
+    {
+      "title": "GB《半导体制造用气体处理指南》（国家标准公开系统）",
+      "url": "https://openstd.samr.gov.cn/bzgk/gb/newGbInfo?hcno=B0586CE6E07DB94D5737CA0EFFA5F140",
+      "use": "6.4 VOC吸附/回收/氧化；6.5自燃气稀释室+POU；6.9高毒氢化物化学反应或物理吸附、不宜燃烧法；6.7 PFC回收"
+    },
+    {
+      "title": "《电子工业防尘防毒技术规范》（应急管理部）",
+      "url": "https://www.mem.gov.cn/fw/flfgbz/bz/bzwb/200902/P020190327402046982305.pdf",
+      "use": "剧毒特气储存间在线报警并与事故排风、废气处理联锁；窒息性气体设O2报警联锁"
+    },
+    {
+      "title": "消防规范网 8.2 烷类尾气处理系统（条文说明）",
+      "url": "https://gf.cabr-fire.com/article-54689.htm",
+      "use": "处理效率≥99%、出口<PC-TWA、燃烧性气体<25%LEL；SiH4/GeH4热氧化+洗涤、PH3干式吸附或热氧化+洗涤、B2H6洗涤、AsH3干式吸附"
+    },
+    {
+      "title": "消防规范网 4.2 系统设置（不相容原则）",
+      "url": "https://gf.cabr-fire.com/article-52132.htm",
+      "use": "SiH4与NF3混合爆炸须独立收集/净化；酸碱分开；有毒废气系统独立设置并在线报警"
+    },
+    {
+      "title": "佰圣科技 电子特气尾气干式吸附剂（19款7组）",
+      "url": "https://www.baisheng-tech.com/products/specialty-gas-adsorbent",
+      "use": "活性炭/氧化铝浸渍金属氧化物；酸性/常温催化/氨硫/氢化物/有机前驱物/PFC；含氟款350-800℃"
+    },
+    {
+      "title": "SemiconductorX - Fab Emissions and Abatement",
+      "url": "https://semiconductorx.com/fab-emissions.html",
+      "use": "等离子对SF6/NF3>99%、CF4 95-99%；热氧化NF3 90-99%、CF4仅50-70%；湿洗捕获HF/HCl>99%；PFC DRE验证"
+    },
+    {
+      "title": "工研院 富氢电浆PFCs处理技术",
+      "url": "https://www.itri.org.tw/ListStyle.aspx?DisplayStyle=13_content&MmmID=1036233405427625204&SiteID=1&Trt_idx=10984",
+      "use": "毫秒级分解含氟气体，DRE>99%，无NOx/CO2二次污染"
+    },
+    {
+      "title": "朗科环保 半导体废气为何不能都用活性炭",
+      "url": "http://m.cqlangke.com/news/705.html",
+      "use": "酸性气腐蚀炭、SiH4/H2吸附放热可引燃、高浓度溶剂自燃；分质处理原则"
+    },
+    {
+      "title": "朗科环保 燃烧式与干式吸附怎么选",
+      "url": "http://www.cqlangke.com/news/743.html",
+      "use": "可燃/自燃类燃烧式洗涤、剧毒吸附类干式吸附；POU vs 中央系统；介质寿命与穿透报警"
+    },
+    {
+      "title": "盖斯帕克 Scrubber选型与评估指南",
+      "url": "https://www.gspkgas.com/article/848.html",
+      "use": "湿洗/燃烧/等离子/干式吸附按组分匹配；对标GB 50646、SEMI S2"
+    },
+    {
+      "title": "克拉克森活性炭 半导体AsH3尾气案例",
+      "url": "https://clarksoncarbon.com/applications/electronic-semiconductor/",
+      "use": "两级吸附+N2惰性保护防自燃；寿命约6个月；排放<0.05 ppm"
+    }
+  ]
+}
