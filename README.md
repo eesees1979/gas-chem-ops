@@ -12,17 +12,21 @@
 
 ```text
 gas-chem-ops/
-├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换）
-├── data/            # 气体物性参数结构化数据（gases.json、cylinders.json）
-└── tools/           # 运维小工具（参数校验、钢瓶体积转换）
+├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算）
+├── data/            # 气体物性参数（gases.json、cylinders.json、gas_safety.json）
+│   └── templates/   # 安全计算表 + 钢瓶标准气体体积转换表.xlsx
+└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度计算）
 ```
 
 ## 快速开始
 
 1. 查阅 `docs/` 下的系统架构与巡检手册
 2. 用 `tools/pressure_check.py` 校验现场采集的压力读数是否在基准区间
-3. 用 `tools/cylinder_converter.py` 将钢瓶充装量换算为标准气体体积（Nm³），覆盖 50 种常用气体
-4. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+3. 用 `tools/cylinder_converter.py` 将钢瓶充装量换算为标准气体体积（Nm³），覆盖 50 种常用气体；配套 Excel 模板 `data/templates/钢瓶标准气体体积转换表.xlsx`（总表 + 快速计算器 + 说明）
+4. 用 `tools/gas_safety.py` 做混合气体可燃性判定与爆炸极限计算（含 UEL 混合变化），详见 `docs/gas-safety.md`
+   - `python tools/gas_safety.py selftest` 可用标准附录 B.1/B.2 实例自检
+   - 气体库 `data/gas_safety.json` 含 62 可燃 + 14 惰性 + 4 氧化性，另有 Excel 原模板归档在 `data/templates/`
+5. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 
