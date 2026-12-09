@@ -12,12 +12,13 @@
 
 ```text
 gas-chem-ops/
-├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型）
+├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型、GDS RFP要点）
 ├── data/            # 气体物性参数（gases.json、cylinders.json、gas_safety.json）
 │   ├── tailgas_treatment_matrix.json # 50种气体换瓶尾气处理(吸附为主)矩阵
 │   ├── lsc_selection_matrix.json   # LSC厂牌选型矩阵（五区/105机台对照）
+│   ├── gds_rfp_detector_concerns.json # 某厂GDS RFP气体侦测器关注事项
 │   └── templates/   # 安全计算表 + 钢瓶标准气体体积转换表.xlsx
-└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、尾气处理/LSC选型矩阵生成）
+└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、尾气处理/LSC选型/GDS RFP要点生成）
 ```
 
 ## 快速开始
@@ -32,7 +33,8 @@ gas-chem-ops/
 6. 气柜换瓶尾气处理：查阅 `docs/gas-cabinet-tailgas-treatment.md`，以干式吸附为主、按吸附适用性 A/B/C/N 分级（A 吸附为主 / B 需条件 / C 专家评估 / N 无需处理）；C 类（PFC、自燃氢化物、强氧化、可燃烃氢等）逐气给出专家模式替代工艺评估；结构化矩阵见 `data/tailgas_treatment_matrix.json`，可用 `python tools/build_tailgas_treatment.py` 重新生成
    - 设计要点：遇水分解物禁湿洗、自燃气与强氧化禁活性炭、SiH4-NF3 及酸碱不相容须分路、双床串联+穿透监测
 7. LSC（Local Scrubber）厂牌选型：查阅 `docs/lsc-brand-selection-matrix.md`，基于某厂《LSC selection rule.ppt》经验——按厂牌/机型给出 CVD/PVD、DIFF、IMP、ETCH、EPI/MOCVD 五区选型矩阵，含合格判据（<1×STEL / <1/10 LEL / FM4910 / NTCC）、四种处理工艺、105 条机台-厂牌对照、与 50 气体尾气 A/B/C/N 分级交叉对应及 3 个 Cost-down 案例；厂牌代码已核实为康肯 KT、臺禹 IPI、CS Clean、CSK、DAS、Edwards、ECOSYS CDO。结构化矩阵见 `data/lsc_selection_matrix.json`，可用 `python tools/build_lsc_selection.py` 重新生成
-8. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+8. 某厂 GDS RFP 重点与侦测器关注事项：查阅 `docs/gds-rfp-detector-key-concerns.md`，该 RFP 中 **GDS=Gas Distribution System（气体供应系统）**，侦测器属 GMS/GIS（多为 others scope）；提炼 8 大系统项、10 条侦测相关条目（易燃柜 Dual-IR/UVIR、自燃气体 FM-3260 光学火焰侦测、FTIR GD 配气接口（CDA 60 组、GN2 40 组）、双层管 PT→GIS、LSC 压力/色变报警）、8 类关注事项及 6 项须澄清的空白（无报警设定值/无厂牌型号/无布点图/无校正周期）。结构化数据见 `data/gds_rfp_detector_concerns.json`，可用 `python tools/build_gds_rfp_concerns.py` 重新生成；侦测器选型文档第 9 节已加实务补充
+9. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 

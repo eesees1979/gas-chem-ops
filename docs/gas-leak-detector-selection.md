@@ -317,3 +317,16 @@
 10. [Honeywell Sensepoint XCD 官方产品页](https://www.honeywell.com.cn/cn/zh/products-services/industrial-automation/process-measurement-control/industrial-fixed/sensepoint-xcd) — 可燃/毒气/O2、IP66、防爆与输出
 11. [Honeywell 高科技与半导体产品页](https://www.honeywell.com.cn/products-services/industrial-automation/process-measurement-control/high-tech-and-semiconductor) — Midas/Vertex/ACM 150G2产品线
 12. [FTIR限制参考资料](https://zh.kindle-tech.com/faqs/what-are-the-limitations-of-this-ftir-technique) — 同核双原子/单原子红外不可见、水汽干扰、痕量灵敏度限制
+
+## 9. 某厂 GDS RFP 的实务补充（F18P4）
+
+另份《FAB18 PHASE-4 GAS DISTRIBUTION SYSTEMS RFP》（文件号 F-GBU-06-03-920）虽以 **GDS = Gas Distribution System（气体供应系统）** 为名，但对侦测器工程有直接约束，重点如下：
+
+1. **术语边界**：GMS（Gas Monitor System）= 气体监控/侦测系统，GIS（Gas Information System）= 气体信息系统，二者在该厂多属 others scope；供应包只负责 tag name、alarm classification、I/O mapping、协议与联锁响应，**不可把侦测器本体误列为供应包范围**。
+2. **火焰侦测**：易燃气体柜依 UFC 装 Dual-IR 或 UVIR；SiH4/Si2H6/100%PH3 的 GIB/VMB/VDB 装光学火焰传感器且须 **FM-3260** 认可；fault 与 fire alarm 必须分离输出；BSGS 硅烷吹扫盘配线须 Class 1 Division 2。
+3. **FTIR GD 配气接口**（易漏项）：GMS FT-IR GD 分析仪的 CDA/GN2 配气与 D-Panel 在本包，FAB L20 / LB1 / HPM GMS Room 分别 20+16+4 组 CDA 仪表气与 20+16+4 组 GN2，另有 CDA 维护气 10+8+2 组。
+4. **联锁与失效安全**：leak detection 与 GMS 联锁切断特气；断电源/气源或 PLC 故障时阀位安全、停供、报警且需人工复位；至少三级权限密码；近 20 项设备 I/O 中气柜走 Ethernet、VMB/GIB 走 RS-422、BSGS 走 RS-485。
+5. **安装环境**：耐震参数 SSD=0.7、S1D=0.35、IP=1.5、近断层系数 1.0、垂直地震力 0.5×水平；仪表线 ≥1.25 mm²、信号与动力分缆分槽、控制接地独立；防爆区依 CNS 3376、户外盘 IP-54。
+6. **验收**：测试仪器校正报告须提前两周送审，所有 alarm/interlock 做功能测试且 TSMC 未见证则无效；厂商派 factory-trained engineer 做启动、校正、试车与训练。
+
+完整 15 份文件的逐项提炼、10 条侦测相关条目、8 类关注事项与 6 项待澄清事项见 `docs/gds-rfp-detector-key-concerns.md`；结构化数据见 `data/gds_rfp_detector_concerns.json`。
