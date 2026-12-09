@@ -12,10 +12,10 @@
 
 ```text
 gas-chem-ops/
-├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算）
-├── data/            # 气体物性参数（gases.json、cylinders.json、gas_safety.json）
+├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型）
+├── data/            # 气体物性参数（gases.json、cylinders.json、gas_safety.json、leak_detection_matrix.json）
 │   └── templates/   # 安全计算表 + 钢瓶标准气体体积转换表.xlsx
-└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度计算）
+└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、侦测器选型生成）
 ```
 
 ## 快速开始
@@ -26,7 +26,8 @@ gas-chem-ops/
 4. 用 `tools/gas_safety.py` 做混合气体可燃性判定与爆炸极限计算（含 UEL 混合变化），详见 `docs/gas-safety.md`
    - `python tools/gas_safety.py selftest` 可用标准附录 B.1/B.2 实例自检
    - 气体库 `data/gas_safety.json` 含 62 可燃 + 14 惰性 + 4 氧化性，另有 Excel 原模板归档在 `data/templates/`
-5. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+5. 气柜/VMB泄漏侦测选型：查阅 `docs/gas-leak-detector-selection.md`，按气体特性、厂商公开型号与FTIR边界配置；结构化矩阵见 `data/leak_detection_matrix.json`，可用 `python tools/build_detector_selection.py` 重新生成
+6. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 
