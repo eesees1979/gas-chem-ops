@@ -12,11 +12,12 @@
 
 ```text
 gas-chem-ops/
-├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理）
+├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型）
 ├── data/            # 气体物性参数（gases.json、cylinders.json、gas_safety.json）
 │   ├── tailgas_treatment_matrix.json # 50种气体换瓶尾气处理(吸附为主)矩阵
+│   ├── lsc_selection_matrix.json   # LSC厂牌选型矩阵（五区/105机台对照）
 │   └── templates/   # 安全计算表 + 钢瓶标准气体体积转换表.xlsx
-└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、尾气处理矩阵生成）
+└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、尾气处理/LSC选型矩阵生成）
 ```
 
 ## 快速开始
@@ -30,7 +31,8 @@ gas-chem-ops/
 5. 气柜/VMB泄漏侦测选型：查阅 `docs/gas-leak-detector-selection.md`，按气体特性、厂商公开型号与FTIR边界配置（50种气体适用性矩阵、汉威/COSMOS/霍尼型号比较、FTIR评估）。矩阵表新增「报警设定」列（毒性气体按接触限值三级设点 0.5×/1×/2×、可燃按%LEL、惰性按缺氧）；28种毒性气体逐气接触限值、STEL/IDLH参照、探测器可达性及四项口径裁定见第 5.1 节。配套结构化矩阵与生成脚本存于本地专案目录。
 6. 气柜换瓶尾气处理：查阅 `docs/gas-cabinet-tailgas-treatment.md`，以干式吸附为主、按吸附适用性 A/B/C/N 分级（A 吸附为主 / B 需条件 / C 专家评估 / N 无需处理）；C 类（PFC、自燃氢化物、强氧化、可燃烃氢等）逐气给出专家模式替代工艺评估；结构化矩阵见 `data/tailgas_treatment_matrix.json`，可用 `python tools/build_tailgas_treatment.py` 重新生成
    - 设计要点：遇水分解物禁湿洗、自燃气与强氧化禁活性炭、SiH4-NF3 及酸碱不相容须分路、双床串联+穿透监测
-7. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+7. LSC（Local Scrubber）厂牌选型：查阅 `docs/lsc-brand-selection-matrix.md`，基于某厂《LSC selection rule.ppt》经验——按厂牌/机型给出 CVD/PVD、DIFF、IMP、ETCH、EPI/MOCVD 五区选型矩阵，含合格判据（<1×STEL / <1/10 LEL / FM4910 / NTCC）、四种处理工艺、105 条机台-厂牌对照、与 50 气体尾气 A/B/C/N 分级交叉对应及 3 个 Cost-down 案例；厂牌代码已核实为康肯 KT、臺禹 IPI、CS Clean、CSK、DAS、Edwards、ECOSYS CDO。结构化矩阵见 `data/lsc_selection_matrix.json`，可用 `python tools/build_lsc_selection.py` 重新生成
+8. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 
