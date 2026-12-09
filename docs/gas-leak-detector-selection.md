@@ -10,6 +10,7 @@
 3. **没有一种传感器覆盖50种气体**：主流组合是「专用电化学/纸带（剧毒）+ NDIR/热导（可燃、CO2、氟碳）+ 热裂解→HF电化学（稳定含氟）+ 氧电池（窒息）+ FTIR/PAS（多组分筛查）」。
 4. **三家定位差异**：汉威胜在国产化、热裂解与本地集成；COSMOS胜在气柜/VMB小型泵吸专机与预校准传感单元；霍尼韦尔胜在ppb级纸带集中系统和完整厂务产品线。
 5. **FTIR是补充层，不是一级报警主力**：H2、N2、O2、F2、Cl2及稀有气体红外不可见；PH3/AsH3的ppb报警也超出常规FTIR的可靠定量能力。
+6. **报警设定已数值化**：毒性/剧毒气体按接触限值（TLV-TWA/MAC 取严者）三级设点——0.5× prealarm / 1× High / 2× HH 撤离，28 种气体逐气数值见第 5.1 节；可燃气体按 25%/50%LEL，惰性气体按 O₂ 19.5%/18% 缺氧保护。注意 TLV-TWA 是 8h 均值，2×TWA 作撤离点偏保守但覆盖不了瞬时峰值，须与 STEL/IDLH 及工程联锁交叉校验。
 
 ## 2. 设计依据与硬约束
 
@@ -125,58 +126,141 @@
 - **limited**：有红外活性、可多组分筛查，但不作为ppb级一级报警主探测器；
 - **no**：无红外活性或不宜使用FTIR，需配专用传感器。
 
-| 气体 | 主导风险 | 推荐主原理 | 安装要点 | 汉威 | COSMOS | 霍尼 | FTIR | 关键限制 |
-|---|---|---|---|:--:|:--:|:--:|:--:|---|
-| 氮气 N2 | 窒息 | 氧电池监测O2；不做N2直接探测 | 密闭间低位/人员呼吸区 | B | B | B | no | 惰性气体本身无专用安全探头；以缺氧保护为准。 |
-| 氧气 O2 | 富氧/缺氧 | 伽伐尼氧电池 | 气柜/VMB排风口及房间呼吸区 | A | A | A | no | 富氧火灾风险与缺氧风险同时考虑。 |
-| 氩气 Ar | 窒息 | 氧电池监测O2；不做Ar直接探测 | 密闭间低位 | B | B | B | no | 氩气重于空气，易在低处积聚。 |
-| 氢气 H2 | 极易燃/轻质 | NDIR或热导/热线半导体；催化燃烧需防中毒 | 释放源上方+厂房最高点 | B | A | A | no | FTIR无红外活性；不能用普通催化探头覆盖剧毒氢化物。 |
-| 氦气 He | 窒息/轻质 | 氧电池监测O2；场可用热导检漏 | 释放源上方+最高点 | B | B | B | no | FTIR不可测；便携热导检漏适合维护。 |
-| 氖气 Ne | 窒息/轻质 | 氧电池监测O2 | 释放源上方+最高点 | B | B | B | no | 相对密度<0.75，布点应高位。 |
-| 氪气 Kr | 窒息/重质 | 氧电池监测O2 | 密闭间低位 | B | B | B | no | FTIR不可测。 |
-| 氙气 Xe | 窒息/重质 | 氧电池监测O2 | 密闭间低位 | B | B | B | no | FTIR不可测；麻醉性亦需评估。 |
-| 空气 Air | 非危险介质 | 一般不设泄漏探测；关注系统异常 | 不适用 | - | - | - | no | 空气泄漏不作为有毒/可燃泄漏报警对象。 |
-| 一氧化碳 CO | 剧毒+可燃 | 专用电化学CO优先；NDIR备用 | 柜排风口+低位 | B | A | A | limited | 必须按毒性设报警，不可按LEL设点。 |
-| 一氧化氮 NO | 毒性+氧化 | 专用电化学NO/NO2 | 柜排风口+低位 | B | B | A | limited | NO在空气中转NO2；取样线和转化误差需确认。 |
-| 三氟化氮 NF3 | 强温室/稳定性含氟 | 热裂解→HF电化学；PAS/NDIR/FTIR | 柜排风口+低位 | A | A | A | limited | 裸电化学通常测不到；热裂解受溶剂与湿度干扰。 |
-| 四氟化碳 CF4 | 窒息/强温室 | NDIR/PAS/FTIR+O2缺氧；部分方案热裂解 | 柜排风口+低位+O2 | B | B | B | limited | FTIR可筛查，ppb级一级报警不可依赖。 |
-| 六氟乙烷 C2F6 | 窒息/强温室 | NDIR/PAS/FTIR+O2缺氧 | 柜排风口+低位+O2 | B | B | B | limited | 需确认具体传感器与量程。 |
-| 八氟丙烷 C3F8 | 窒息/强温室 | NDIR/PAS/FTIR+O2缺氧 | 柜排风口+低位+O2 | B | B | B | limited | COSMOS公开固定式清单未列该气体，需定制确认。 |
-| 三氟甲烷 CHF3 | 可燃+毒性 | 专用电化学/热裂解+HF EC；NDIR备用 | 柜排风口+低位 | B | B | B | limited | 按毒性与可燃性双重判据，取更严报警值。 |
-| 二氟甲烷 CH2F2 | 可燃+稳定性含氟 | 热裂解→HF电化学/NDIR/PAS | 柜排风口+低位 | A | B | B | limited | 汉威公开资料明确热裂解覆盖。 |
-| 氟甲烷 CH3F | 可燃+稳定性含氟 | 热裂解→HF电化学/NDIR/PAS | 柜排风口+低位 | A | B | B | limited | 汉威公开资料明确热裂解覆盖。 |
-| 八氟环丁烷 C4F8 | 窒息/强温室 | NDIR/PAS/FTIR+O2缺氧；热裂解方案需确认 | 柜排风口+低位+O2 | B | B | B | limited | 与C4F6不同，勿混用选型结论。 |
-| 六氟丁二烯 C4F6 | 可燃+稳定性含氟 | 热裂解→HF电化学/PAS/NDIR | 柜排风口+低位 | A | B | B | limited | 汉威公开资料明确热裂解覆盖。 |
-| 全氟甲基环戊烯 C5F8 | 窒息/强温室 | 热裂解→HF电化学/PAS/NDIR | 柜排风口+低位+O2 | A | B | B | limited | 汉威公开资料明确热裂解覆盖。 |
-| 六氟化硫 SF6 | 窒息/极强温室 | NDIR/PAS/FTIR+O2缺氧 | 柜排风口+低位+O2 | B | B | B | limited | 优先红外/光声，避免把温室气体当普通可燃气体。 |
-| 硅烷 SiH4 | 自燃+剧毒 | 专用电化学/热线半导体/NDIR+火焰探测 | 柜排风口+低位；高风险柜内冗余 | A | A | B | limited | 管道报警≤50 ppm且联锁切断；环境报警≤5 ppm。 |
-| 磷化氢 PH3 | 剧毒+可燃 | ppb级专用电化学或化学纸带 | 柜排风口+离地0.3–0.5 m | B | A | B | limited | 按毒性设点；10%LEL远高于接触限值，绝不可用。 |
-| 乙硼烷 B2H6 | 自燃+剧毒 | ppb级专用电化学/化学纸带 | 柜排风口+低位 | B | A | B | limited | 需确认无氢交叉干扰的专用芯体。 |
-| 锗烷 GeH4 | 自燃+剧毒 | ppb级专用电化学/化学纸带 | 柜排风口+低位 | B | A | A | limited | Honeywell ASH卡匣公开覆盖砷烷/锗烷。 |
-| 砷化氢 AsH3 | 剧毒 | ppb级专用电化学或化学纸带 | 柜排风口+离地0.3–0.5 m | A | A | A | limited | 一级报警常需≤0.025 ppm；FTIR不能承担。 |
-| 三氟化硼 BF3 | 剧毒+腐蚀 | 专用酸性气电化学/水解→HF EC | 柜排风口+低位 | B | B | B | limited | 遇湿生成HF；不要与NF3传感器混用。 |
-| 氯化氟 ClF | 极强氧化+腐蚀 | 卤素专用电化学或定制FTIR/PAS | 柜排风口+低位 | B | B | B | limited | ClF≠ClF3；COSMOS公开清单为ClF3，不可直接套用。 |
-| 氟气 F2 | 强氧化+剧毒+腐蚀 | F2专用电化学 | 柜排风口+低位 | B | A | B | no | FTIR不可测；材质与交叉干扰是选型重点。 |
-| 六氟化钨 WF6 | 剧毒+腐蚀/遇湿HF | 水解→HF电化学/专用FTIR | 柜排风口+低位 | B | B | B | limited | 常温可凝，采样线需防凝与兼容。 |
-| 甲烷 CH4 | 易燃/轻质 | NDIR %LEL优先；催化燃烧可用 | 释放源上方+最高点 | B | B | A | limited | FTIR可定性但常规不作一级LEL报警。 |
-| 乙烯 C2H4 | 易燃 | NDIR %LEL/催化燃烧 | 柜排风口+释放源附近 | B | B | A | limited | 按具体气体标定，不能只按甲烷通用曲线。 |
-| 乙炔 C2H2 | 极易燃/分解风险 | NDIR %LEL；催化燃烧需谨慎 | 柜排风口+释放源附近 | B | B | A | limited | 丙酮填料瓶，注意丙酮蒸气干扰。 |
-| 丙烷 C3H8 | 易燃/重质 | NDIR %LEL/催化燃烧 | 柜排风口+低位 | B | B | A | limited | 按丙烷标定。 |
-| 丁烷 C4H10 | 易燃/重质 | NDIR %LEL/催化燃烧 | 柜排风口+低位 | B | B | A | limited | 按丁烷标定。 |
-| 二氧化碳 CO2 | 窒息 | NDIR CO2，报警5000 ppm | 柜排风口+低位/人员区 | B | B | A | limited | GB 50646建议CO2报警值5000 ppm。 |
-| 氨 NH3 | 毒性+可燃+刺激 | NH3专用电化学 | 释放源上方+柜排风口 | A | A | A | limited | 轻质且强吸附，取样管材质与长度要验证。 |
-| 一氧化二氮 N2O | 氧化+麻醉/窒息 | 专用NDIR或Midas N2O卡匣 | 柜排风口+人员区 | B | B | A | limited | 不得按普通不可燃气处理。 |
-| 氯气 Cl2 | 剧毒+腐蚀+氧化 | Cl2专用电化学 | 柜排风口+离地0.3–0.5 m | A | A | A | no | FTIR不可测；需卤素交叉灵敏度表。 |
-| 氯化氢 HCl | 毒性+强腐蚀 | HCl专用电化学 | 柜排风口+低位 | B | A | A | limited | 强吸附/易溶湿气，采样线需短且防凝。 |
-| 硫化氢 H2S | 剧毒+易燃 | H2S专用电化学 | 柜排风口+低位 | A | A | A | limited | 按毒性优先设报警，同时具备可燃风险。 |
-| 二氧化硫 SO2 | 毒性+腐蚀 | SO2专用电化学 | 柜排风口+低位 | B | B | A | limited | COSMOS公开便携目录有SO2，固定式需确认。 |
-| 三氯化硼 BCl3 | 剧毒+腐蚀/遇水分解 | 水解→HCl EC/专用FTIR/PAS | 柜排风口+低位 | B | B | B | limited | 严禁常规管道直接接湿式电化学；需干法取样或专用方案。 |
-| 四氯化钛 TiCl4 | 腐蚀/遇水剧烈水解 | 水解→HCl EC/FTIR | 柜排风口+低位 | B | B | B | limited | 常温液体，重点监测蒸气与水解产物。 |
-| 四氯化硅 SiCl4 | 腐蚀/遇水水解HCl | 水解→HCl EC/FTIR | 柜排风口+低位 | B | B | B | limited | 采样线防堵、防凝。 |
-| 二氯硅烷 SiH2Cl2 | 自燃+毒性+腐蚀 | 专用电化学（二氯硅烷卡匣） | 柜排风口+低位 | B | A | B | limited | COSMOS PS-7公开满量程25 ppm。 |
-| 三氯硅烷 SiHCl3 | 易燃+腐蚀/遇水水解 | 水解→HCl EC/专用FTIR | 柜排风口+低位 | B | B | B | limited | 沸点较高，需确认采样线加热与吸附损失。 |
-| 三氯氧磷 POCl3 | 剧毒+腐蚀/遇水分解 | 水解→HCl EC/FTIR | 柜排风口+低位 | B | B | B | limited | 常温液体，需特殊取样与材质确认。 |
-| 三氯化磷 PCl3 | 剧毒+腐蚀/遇水分解 | 水解→HCl EC/FTIR | 柜排风口+低位 | B | B | B | limited | 常温液体，需特殊取样与材质确认。 |
+| 气体 | 主导风险 | 推荐主原理 | 安装要点 | 汉威 | COSMOS | 霍尼 | FTIR | 报警设定(pre/High/HH) | 关键限制 |
+|---|---|---|---|:--:|:--:|:--:|:--:|---|---|
+| 氮气 N2 | 窒息 | 氧电池监测O2；不做N2直接探测 | 密闭间低位/人员呼吸区 | B | B | B | no | 缺氧：O₂ 19.5%/18% | 惰性气体本身无专用安全探头；以缺氧保护为准。 |
+| 氧气 O2 | 富氧/缺氧 | 伽伐尼氧电池 | 气柜/VMB排风口及房间呼吸区 | A | A | A | no | O₂ 19.5%（缺氧）/富氧 | 富氧火灾风险与缺氧风险同时考虑。 |
+| 氩气 Ar | 窒息 | 氧电池监测O2；不做Ar直接探测 | 密闭间低位 | B | B | B | no | 缺氧：O₂ 19.5%/18% | 氩气重于空气，易在低处积聚。 |
+| 氢气 H2 | 极易燃/轻质 | NDIR或热导/热线半导体；催化燃烧需防中毒 | 释放源上方+厂房最高点 | B | A | A | no | 可燃：25%LEL / 50%LEL | FTIR无红外活性；不能用普通催化探头覆盖剧毒氢化物。 |
+| 氦气 He | 窒息/轻质 | 氧电池监测O2；场可用热导检漏 | 释放源上方+最高点 | B | B | B | no | 缺氧：O₂ 19.5%/18% | FTIR不可测；便携热导检漏适合维护。 |
+| 氖气 Ne | 窒息/轻质 | 氧电池监测O2 | 释放源上方+最高点 | B | B | B | no | 缺氧：O₂ 19.5%/18% | 相对密度<0.75，布点应高位。 |
+| 氪气 Kr | 窒息/重质 | 氧电池监测O2 | 密闭间低位 | B | B | B | no | 缺氧：O₂ 19.5%/18% | FTIR不可测。 |
+| 氙气 Xe | 窒息/重质 | 氧电池监测O2 | 密闭间低位 | B | B | B | no | 缺氧：O₂ 19.5%/18% | FTIR不可测；麻醉性亦需评估。 |
+| 空气 Air | 非危险介质 | 一般不设泄漏探测；关注系统异常 | 不适用 | - | - | - | no | 不设（非危险介质） | 空气泄漏不作为有毒/可燃泄漏报警对象。 |
+| 一氧化碳 CO | 剧毒+可燃 | 专用电化学CO优先；NDIR备用 | 柜排风口+低位 | B | A | A | limited | 接触限值17.5ppm：8.8/17.5/35ppm | 必须按毒性设报警，不可按LEL设点。 |
+| 一氧化氮 NO | 毒性+氧化 | 专用电化学NO/NO2 | 柜排风口+低位 | B | B | A | limited | 接触限值25ppm：12.5/25/50ppm | NO在空气中转NO2；取样线和转化误差需确认。 |
+| 三氟化氮 NF3 | 强温室/稳定性含氟 | 热裂解→HF电化学；PAS/NDIR/FTIR | 柜排风口+低位 | A | A | A | limited | 接触限值10ppm：5/10/20ppm | 裸电化学通常测不到；热裂解受溶剂与湿度干扰。 |
+| 四氟化碳 CF4 | 窒息/强温室 | NDIR/PAS/FTIR+O2缺氧；部分方案热裂解 | 柜排风口+低位+O2 | B | B | B | limited | 缺氧：O₂ 19.5%/18% + NDIR筛查 | FTIR可筛查，ppb级一级报警不可依赖。 |
+| 六氟乙烷 C2F6 | 窒息/强温室 | NDIR/PAS/FTIR+O2缺氧 | 柜排风口+低位+O2 | B | B | B | limited | 缺氧：O₂ 19.5%/18% | 需确认具体传感器与量程。 |
+| 八氟丙烷 C3F8 | 窒息/强温室 | NDIR/PAS/FTIR+O2缺氧 | 柜排风口+低位+O2 | B | B | B | limited | 缺氧：O₂ 19.5%/18% | COSMOS公开固定式清单未列该气体，需定制确认。 |
+| 三氟甲烷 CHF3 | 可燃+毒性 | 专用电化学/热裂解+HF EC；NDIR备用 | 柜排风口+低位 | B | B | B | limited | 接触限值1000ppm：500/1000/2000ppm(待确认) | 按毒性与可燃性双重判据，取更严报警值。 |
+| 二氟甲烷 CH2F2 | 可燃+稳定性含氟 | 热裂解→HF电化学/NDIR/PAS | 柜排风口+低位 | A | B | B | limited | 接触限值1000ppm：500/1000/2000ppm(待确认) | 汉威公开资料明确热裂解覆盖。 |
+| 氟甲烷 CH3F | 可燃+稳定性含氟 | 热裂解→HF电化学/NDIR/PAS | 柜排风口+低位 | A | B | B | limited | 接触限值3.2ppm(as F)：1.6/3.2/6.4ppm(待确认) | 汉威公开资料明确热裂解覆盖。 |
+| 八氟环丁烷 C4F8 | 窒息/强温室 | NDIR/PAS/FTIR+O2缺氧；热裂解方案需确认 | 柜排风口+低位+O2 | B | B | B | limited | 缺氧：O₂ 19.5%/18% | 与C4F6不同，勿混用选型结论。 |
+| 六氟丁二烯 C4F6 | 可燃+稳定性含氟 | 热裂解→HF电化学/PAS/NDIR | 柜排风口+低位 | A | B | B | limited | 缺氧：O₂ 19.5%/18% + 热裂解筛查 | 汉威公开资料明确热裂解覆盖。 |
+| 全氟甲基环戊烯 C5F8 | 窒息/强温室 | 热裂解→HF电化学/PAS/NDIR | 柜排风口+低位+O2 | A | B | B | limited | 缺氧：O₂ 19.5%/18%(待确认) | 汉威公开资料明确热裂解覆盖。 |
+| 六氟化硫 SF6 | 窒息/极强温室 | NDIR/PAS/FTIR+O2缺氧 | 柜排风口+低位+O2 | B | B | B | limited | 缺氧：O₂ 19.5%/18% | 优先红外/光声，避免把温室气体当普通可燃气体。 |
+| 硅烷 SiH4 | 自燃+剧毒 | 专用电化学/热线半导体/NDIR+火焰探测 | 柜排风口+低位；高风险柜内冗余 | A | A | B | limited | 接触限值5ppm：2.5/5/10ppm + LEL优先 | 管道报警≤50 ppm且联锁切断；环境报警≤5 ppm。 |
+| 磷化氢 PH3 | 剧毒+可燃 | ppb级专用电化学或化学纸带 | 柜排风口+离地0.3–0.5 m | B | A | B | limited | 接触限值0.2ppm：0.1/0.2/0.4ppm | 按毒性设点；10%LEL远高于接触限值，绝不可用。 |
+| 乙硼烷 B2H6 | 自燃+剧毒 | ppb级专用电化学/化学纸带 | 柜排风口+低位 | B | A | B | limited | 接触限值0.1ppm：50ppb/0.1/0.2ppm | 需确认无氢交叉干扰的专用芯体。 |
+| 锗烷 GeH4 | 自燃+剧毒 | ppb级专用电化学/化学纸带 | 柜排风口+低位 | B | A | A | limited | 接触限值0.2ppm：0.1/0.2/0.4ppm | Honeywell ASH卡匣公开覆盖砷烷/锗烷。 |
+| 砷化氢 AsH3 | 剧毒 | ppb级专用电化学或化学纸带 | 柜排风口+离地0.3–0.5 m | A | A | A | limited | 接触限值9.4ppb：4.7/9.4/18.8ppb | 一级报警常需≤0.025 ppm；FTIR不能承担。 |
+| 三氟化硼 BF3 | 剧毒+腐蚀 | 专用酸性气电化学/水解→HF EC | 柜排风口+低位 | B | B | B | limited | 接触限值1ppm(ceiling)：0.5/1/2ppm | 遇湿生成HF；不要与NF3传感器混用。 |
+| 氯化氟 ClF | 极强氧化+腐蚀 | 卤素专用电化学或定制FTIR/PAS | 柜排风口+低位 | B | B | B | limited | 接触限值0.1ppm(按ClF3)：50ppb/0.1/0.2ppm | ClF≠ClF3；COSMOS公开清单为ClF3，不可直接套用。 |
+| 氟气 F2 | 强氧化+剧毒+腐蚀 | F2专用电化学 | 柜排风口+低位 | B | A | B | no | 接触限值0.1ppm：50ppb/0.1/0.2ppm | FTIR不可测；材质与交叉干扰是选型重点。 |
+| 六氟化钨 WF6 | 剧毒+腐蚀/遇湿HF | 水解→HF电化学/专用FTIR | 柜排风口+低位 | B | B | B | limited | 接触限值3ppm：1.5/3/6ppm(待确认,按HF) | 常温可凝，采样线需防凝与兼容。 |
+| 甲烷 CH4 | 易燃/轻质 | NDIR %LEL优先；催化燃烧可用 | 释放源上方+最高点 | B | B | A | limited | 可燃：25%LEL / 50%LEL | FTIR可定性但常规不作一级LEL报警。 |
+| 乙烯 C2H4 | 易燃 | NDIR %LEL/催化燃烧 | 柜排风口+释放源附近 | B | B | A | limited | 可燃：25%LEL / 50%LEL | 按具体气体标定，不能只按甲烷通用曲线。 |
+| 乙炔 C2H2 | 极易燃/分解风险 | NDIR %LEL；催化燃烧需谨慎 | 柜排风口+释放源附近 | B | B | A | limited | 可燃：25%LEL / 50%LEL | 丙酮填料瓶，注意丙酮蒸气干扰。 |
+| 丙烷 C3H8 | 易燃/重质 | NDIR %LEL/催化燃烧 | 柜排风口+低位 | B | B | A | limited | 可燃：25%LEL / 50%LEL | 按丙烷标定。 |
+| 丁烷 C4H10 | 易燃/重质 | NDIR %LEL/催化燃烧 | 柜排风口+低位 | B | B | A | limited | 可燃：25%LEL / 50%LEL | 按丁烷标定。 |
+| 二氧化碳 CO2 | 窒息 | NDIR CO2，报警5000 ppm | 柜排风口+低位/人员区 | B | B | A | limited | 5000ppm(GB 50646)：2500/5000/10000ppm参考 | GB 50646建议CO2报警值5000 ppm。 |
+| 氨 NH3 | 毒性+可燃+刺激 | NH3专用电化学 | 释放源上方+柜排风口 | A | A | A | limited | 接触限值25ppm：12.5/25/50ppm | 轻质且强吸附，取样管材质与长度要验证。 |
+| 一氧化二氮 N2O | 氧化+麻醉/窒息 | 专用NDIR或Midas N2O卡匣 | 柜排风口+人员区 | B | B | A | limited | 接触限值25ppm：12.5/25/50ppm | 不得按普通不可燃气处理；NIOSH REL针对废弃麻醉气体，工艺气须SDS确认并结合氧含量监测。 |
+| 氯气 Cl2 | 剧毒+腐蚀+氧化 | Cl2专用电化学 | 柜排风口+离地0.3–0.5 m | A | A | A | no | 接触限值0.35ppm：0.17/0.35/0.7ppm | FTIR不可测；需卤素交叉灵敏度表。 |
+| 氯化氢 HCl | 毒性+强腐蚀 | HCl专用电化学 | 柜排风口+低位 | B | A | A | limited | 接触限值5ppm(ceiling)：2.5/5/10ppm | 强吸附/易溶湿气，采样线需短且防凝。 |
+| 硫化氢 H2S | 剧毒+易燃 | H2S专用电化学 | 柜排风口+低位 | A | A | A | limited | 接触限值1ppm：0.5/1/2ppm | 按毒性优先设报警，同时具备可燃风险。 |
+| 二氧化硫 SO2 | 毒性+腐蚀 | SO2专用电化学 | 柜排风口+低位 | B | B | A | limited | 接触限值2ppm：1/2/4ppm | COSMOS公开便携目录有SO2，固定式需确认。 |
+| 三氯化硼 BCl3 | 剧毒+腐蚀/遇水分解 | 水解→HCl EC/专用FTIR/PAS | 柜排风口+低位 | B | B | B | limited | 接触限值2ppm：1/2/4ppm(待确认,按HCl) | 严禁常规管道直接接湿式电化学；需干法取样或专用方案。 |
+| 四氯化钛 TiCl4 | 腐蚀/遇水剧烈水解 | 水解→HCl EC/FTIR | 柜排风口+低位 | B | B | B | limited | 接触限值5ppm：2.5/5/10ppm(待确认) | 常温液体，重点监测蒸气与水解产物。 |
+| 四氯化硅 SiCl4 | 腐蚀/遇水水解HCl | 水解→HCl EC/FTIR | 柜排风口+低位 | B | B | B | limited | 接触限值5ppm：2.5/5/10ppm(待确认) | 采样线防堵、防凝。 |
+| 二氯硅烷 SiH2Cl2 | 自燃+毒性+腐蚀 | 专用电化学（二氯硅烷卡匣） | 柜排风口+低位 | B | A | B | limited | 接触限值2ppm：1/2/4ppm(待确认,按HCl) | COSMOS PS-7公开满量程25 ppm。 |
+| 三氯硅烷 SiHCl3 | 易燃+腐蚀/遇水水解 | 水解→HCl EC/专用FTIR | 柜排风口+低位 | B | B | B | limited | 接触限值5ppm：2.5/5/10ppm(待确认) | 沸点较高，需确认采样线加热与吸附损失。 |
+| 三氯氧磷 POCl3 | 剧毒+腐蚀/遇水分解 | 水解→HCl EC/FTIR | 柜排风口+低位 | B | B | B | limited | 接触限值0.1ppm：50ppb/0.1/0.2ppm | 常温液体，需特殊取样与材质确认。 |
+| 三氯化磷 PCl3 | 剧毒+腐蚀/遇水分解 | 水解→HCl EC/FTIR | 柜排风口+低位 | B | B | B | limited | 接触限值0.2ppm：0.1/0.2/0.4ppm | 常温液体，需特殊取样与材质确认。 |
+
+## 5.1 毒性/剧毒气体接触限值与三级报警设定（28种）
+
+> 用户设定原则：**剧毒/毒性气体按接触限值（TLV-TWA / MAC 中更严者）设点**，prealarm = 0.5×、High = 1×、HH 撤离 = 2×。换算条件统一为 **25 °C、1 atm，ppm = mg/m³ × 24.45 / 分子量**。本表为教学与工程参考资料，须以项目适用法规、供应商 SDS 及现场 HAZOP 最终确认。
+
+| 气体 | 接触限值(ppm) | 取值依据(取严者) | prealarm 0.5× | High 1× | HH撤离 2× | STEL/IDLH参照 | 可达性 | 备注 |
+|---|---|---|---|---|---|---|---|---|
+| 磷化氢 PH₃ | 0.2 | GBZ MAC 0.3 mg/m³≈0.216 ppm，严于 ACGIH/NIOSH 0.3 ppm | 0.1 ppm(100 ppb) | 0.2 ppm | 0.4 ppm | STEL 1 ppm；IDLH 50 ppm | 可达 | 剧毒+自燃，叠加燃爆联锁 |
+| 砷化氢 AsH₃ | 0.0094（9.4 ppb） | GBZ MAC 0.03 mg/m³≈9.4 ppb，严于 ACGIH 0.05 ppm；ceiling 已裁定不纳入 | 4.7 ppb | 9.4 ppb | 18.8 ppb | NIOSH REL C 0.6 ppb[15min]；IDLH 3 ppm(Ca) | 纸带可达／电化学临界 | **重点剧毒品**；纸带(LAL 1 ppb)主检，电化学(LDL 5 ppb)>prealarm 4.7 ppb 且混放气柜交叉严重，**不参与设点、仅作趋势参考**；建议撤离参照 STEL 收紧 |
+| 硅烷 SiH₄ | 5 | ACGIH/NIOSH 5 ppm；GBZ 未列 | 2.5 ppm | 5 ppm | 10 ppm | 无 STEL；IDLH N.D. | 可达 | **自燃/爆炸主导，LEL 应为第一判据**；部分国家 OEL 0.5 ppm |
+| 乙硼烷 B₂H₆ | 0.1 | ACGIH/NIOSH/OSHA 0.1 ppm | 50 ppb | 0.1 ppm | 0.2 ppm | 无 STEL；IDLH 15 ppm | 可达 | 自燃性可燃气体，另设 LEL 主判据 |
+| 锗烷 GeH₄ | 0.2 | NIOSH REL TWA 0.2 ppm(0.6 mg/m³) | 100 ppb | 0.2 ppm | 0.4 ppm | 无 STEL；IDLH N.D. | **临界** | prealarm 贴住纸带 LAL=100 ppb、T50≈245 s；须供应商确认 |
+| 三氟化氮 NF₃ | 10 | ACGIH/NIOSH/OSHA 10 ppm | 5 ppm | 10 ppm | 20 ppm | 无 STEL；IDLH 1000 ppm | **临界** | 热解→HF 的 LDL 3.6–4 ppm，5 ppm 仅 1.4×；可考察 PAS/TDLAS |
+| 三氟化硼 BF₃ | 1 (ceiling) | NIOSH REL C / ACGIH TLV C 1 ppm | 0.5 ppm | 1 ppm | 2 ppm | ceiling 1 ppm；IDLH 25 ppm | 可达 | **本身即上限值，2× 已明确超限**，见裁决第2条 |
+| 氟气 F₂ | 0.1 | NIOSH REL/OSHA PEL TWA 0.1 ppm，严于 ACGIH 1 ppm | 50 ppb | 0.1 ppm | 0.2 ppm | ACGIH STEL 2 ppm；IDLH 25 ppm | **临界** | 50 ppb prealarm ≈ LAL；来源差异大，须确认口径 |
+| 六氟化钨 WF₆ | 3 | 无独立官方 TLV；按 HF 3 ppm 行业惯例 | 1.5 ppm | 3 ppm | 6 ppm | 参照 HF IDLH 30 ppm | 可达 | 待确认；遇水水解 HF，实际多按 HF/F⁻ 计 |
+| 一氧化碳 CO | 17.5 | GBZ PC-TWA 20 mg/m³≈17.5 ppm，严于 ACGIH 25 ppm | 8.8 ppm | 17.5 ppm | 35 ppm | NIOSH C 200 ppm；IDLH 1200 ppm | 可达 | 无色无味须独立侦测；注意 TLV 版本 |
+| 一氧化氮 NO | 25 | NIOSH REL/OSHA PEL TWA 25 ppm | 12.5 ppm | 25 ppm | 50 ppm | 无 STEL；IDLH 100 ppm | 可达 | **NO 迅速氧化为 NO₂（更毒）**，须交叉校验 |
+| 氨 NH₃ | 25 | ACGIH/NIOSH 25 ppm，严于 GBZ PC-TWA 20 mg/m³≈28.7 ppm | 12.5 ppm | 25 ppm | 50 ppm | ACGIH STEL 35 ppm；IDLH 300 ppm | 可达 | 强吸附，取样管材质与长度要验证 |
+| 氯气 Cl₂ | 0.35 | GBZ MAC 1 mg/m³≈0.345 ppm，严于 ACGIH 0.5 ppm | 0.17 ppm | 0.35 ppm | 0.7 ppm | ACGIH STEL 1 ppm；IDLH 10 ppm | 可达 | MAC 类，见裁决第2条；加酸气过滤片 |
+| 氯化氢 HCl | 5 | NIOSH REL C / ACGIH TLV C 5 ppm；GBZ MAC 7.5 mg/m³≈5.03 ppm | 2.5 ppm | 5 ppm | 10 ppm | ceiling 5 ppm；IDLH 50 ppm | 可达 | ceiling 类，2× 已超限 |
+| 硫化氢 H₂S | 1 | ACGIH TLV-TWA 1 ppm[2010]，严于 GBZ MAC 10 mg/m³≈7.2 ppm | 0.5 ppm | 1 ppm | 2 ppm | ACGIH STEL 5 ppm；IDLH 100 ppm | 可达 | **版本差异大**（旧 10 ppm），须锁定；嗅觉疲劳不可靠 |
+| 二氧化硫 SO₂ | 2 | GBZ PC-TWA 5 mg/m³≈1.91 ppm ≈ ACGIH 2 ppm | 1 ppm | 2 ppm | 4 ppm | STEL 5 ppm；IDLH 100 ppm | 可达 | — |
+| 三氯化硼 BCl₃ | 2 | 无权威 TLV（按 HCl ceiling 5 ppm）；行业惯例 2 ppm | 1 ppm | 2 ppm | 4 ppm | 参照 HCl ceiling 5 ppm | 可达 | 待确认；强水解为 HCl |
+| 二氯硅烷 SiH₂Cl₂ | 2 | 无 TLV（厂商"as HCl"）；行业惯例 2 ppm | 1 ppm | 2 ppm | 4 ppm | 无 | 可达 | 待确认；可燃且水解为 HCl |
+| 三氯硅烷 SiHCl₃ | 5 | 无官方 TLV；行业惯例 5 ppm | 2.5 ppm | 5 ppm | 10 ppm | 无 | 可达 | 待确认；采样线需加热防吸附 |
+| 三氯氧磷 POCl₃ | 0.1 | ACGIH/NIOSH TWA 0.1 ppm | 50 ppb | 0.1 ppm | 0.2 ppm | STEL 0.5 ppm；IDLH N.D. | 可达 | 水解为 HCl/H₃PO₄ |
+| 三氯化磷 PCl₃ | 0.2 | ACGIH/NIOSH TWA 0.2 ppm | 0.1 ppm | 0.2 ppm | 0.4 ppm | STEL 0.5 ppm；IDLH 25 ppm | 可达 | — |
+| 四氯化钛 TiCl₄ | 5 | 公开权威 TLV 缺失，参照同族氯化物按 HCl 计 | 2.5 ppm | 5 ppm | 10 ppm | 无 | 可达 | 待确认；遇水剧烈水解 |
+| 四氯化硅 SiCl₄ | 5 | 无独立 TLV；厂商表"as HCl 5 ppm" | 2.5 ppm | 5 ppm | 10 ppm | 无 | 可达 | 待确认；水解 HCl |
+| 氟甲烷 CH₃F | 3.2 | 按无机氟化物 2.5 mg(F)/m³≈3.2 ppm(as F) | 1.6 ppm | 3.2 ppm | 6.4 ppm | 无 | 可达 | 待确认；低毒、极易燃 |
+| 二氟甲烷 CH₂F₂ | 1000 | AIHA WEEL TWA 1000 ppm | 500 ppm | 1000 ppm | 2000 ppm | 无 | 可达 | 待确认；低毒可燃(LEL 12.7%) |
+| 三氟甲烷 CHF₃ | 1000 | 行业/WEEL 惯例 1000 ppm | 500 ppm | 1000 ppm | 2000 ppm | 无 | 可达 | 待确认；低毒窒息剂 |
+| 氯化氟 ClF | 0.1 | **ClF 无权威 OEL，疑为 ClF₃ 之误**；ClF₃ REL C 0.1 ppm | 50 ppb | 0.1 ppm | 0.2 ppm | (ClF₃) IDLH 12 ppm | 可达 | **请先核对气体品种** |
+| 笑气 N₂O | 25（裁定5修正） | NIOSH REL TWA 25 ppm (46 mg/m³)，严于厂商惯例 50 ppm | 12.5 ppm | 25 ppm | 50 ppm | IDLH N.D.；REL适用对象=废弃麻醉气体 | 可达 | 由待确认降级；**适用性限定**：NIOSH 该 REL 明确针对"废弃麻醉气体"，半导体工艺/CVD 用 N₂O 属超范围使用，须 SDS/法规确认；主导危害为麻醉/窒息，须结合 O₂<19.5% 监测与通风联锁，不宜只依赖毒性阈值 |
+
+### 5.1.1 主理人裁决（跨专业冲突处置）
+
+1. **取值口径**：严格按用户"TLV-TWA / MAC 中更严者"执行。纳入 GBZ 的 MAC（最高容许浓度，本就是"任何时间不得超过"的更严约束），**不**把 NIOSH REL ceiling 纳入主数值——否则 AsH₃ 的 0.5×≈0.3 ppb 低于纸带 LAL 1 ppb 与电化学 LDL 5 ppb，预报警在工程上完全不可实现，违背设置 prealarm 的初衷。ceiling/STEL/IDLH 单列于参照列并加警示。
+2. **ceiling 类气体的 2× 处理**：BF₃、HCl（以及 GBZ MAC 类的 Cl₂、PH₃、AsH₃）本身即上限值，1× 已是任何时刻不得超过的限值，"TWA×2"概念上不成立。本表仍按用户要求列出 2× 数值，但**HH 撤离点实际整定时应≤ceiling 值**，不得机械乘 2；此为强制整改建议。
+3. **临界可达性**：GeH₄（prealarm 100 ppb≈纸带 LAL 且 T50≈245 s）、NF₃（5 ppm 仅略高于热解→HF 的 LDL）、F₂（50 ppb≈LAL）三者的 0.5× 设定须供应商专项确认检出限/信噪比/响应，否则改用 STEL 或把 prealarm 上移。
+4. **自燃主导气体**：SiH₄、B₂H₆ 以 LEL 为第一报警判据，毒性 prealarm 仅作辅助；不得因按接触限值设点而弱化可燃/火焰联锁。
+5. **剧毒品撤离逻辑**：AsH₃ 按 2×MAC=18.8 ppb 撤离仍比 NIOSH 15 min 上限（≈0.6 ppb）高约 30 倍。建议增设"STEL/IDLH 触发的紧急撤离级"，并设"任一读数异常上升即启动撤离"逻辑；此为原则变更建议，供 HAZOP 裁决，未改动用户设定原则。
+6. **最终口径裁定（合规组裁定版）**：作为工程理由，ceiling/STEL 不纳入 0.5×/1×/2× 计算——若 AsH₃ 按 NIOSH ceiling 0.6 ppb 起算，0.5×=0.3 ppb 对纸带(LAL 1 ppb)与电化学(LDL 5 ppb)均不可达，设了也测不到；F₂ 维持 0.1 ppm（NIOSH/OSHA TWA 0.1 与 ACGIH TWA 1 同属 8h TWA 可比，取严）；SiH₄ 维持 5 ppm（北欧/英国 0.5 ppm 属他国 OEL，不在指定口径内）。BF₃、HCl 因无 TWA 值，暂以 ceiling 作基准（唯一数据可得性例外，已在表内标注）。
+7. **交叉灵敏度（终版修正）**：Midas 公开交叉表显示氢化物彼此交叉极强。HH 由 20 ppb 下调到 18.8 ppb 后交叉更致命——AsH₃ 卡遇 PH₃ 0.1 ppm 读 120 ppb AsH₃（≈6.4×HH），遇 B₂H₆/SiH₄/GeH₄ 0.1–0.3 ppm 读约 50 ppb（≈2.7×HH）。**裁定：混放气柜中 AsH₃ 电化学不适配承担设点报警，仅可作趋势参考；纸带为主检。** 同柜共存多种氢化物时须索取交叉表并折算等效浓度，确认 prealarm 高于"交叉本底+漂移"。
+8. **N₂O 限值修正与适用性限定（裁定5）**：N₂O 由厂商惯例 50 ppm 改为 NIOSH REL TWA 25 ppm（46 mg/m³，npgd0465，同为 8h TWA 可比、取严），三级改为 12.5/25/50 ppm，由"待确认"降级为"已知"，待确认气体由 11 种减为 10 种。**但该 REL 明确标注适用对象为"废弃麻醉气体"**，半导体工艺/CVD 用 N₂O 属超范围使用，25 ppm 仅作取严基线，正式定值须 SDS/当地法规确认；且主导危害为麻醉/窒息，须结合 O₂<19.5% 缺氧监测与通风联锁，不宜只依赖单一毒性阈值。
+
+### 5.1.2 探测器可达性校核（适配组结论）
+
+- **prealarm 主检优先化学纸带（Chemcassette），终版修正**：AsH₃ 按裁定后 prealarm 4.7 ppb，对纸带 LAL 1 ppb 有 4.7× 余量（可达），对 Midas 电化学 LDL 5 ppb 则**已高于设定点**（临界/不可达）；PH₃ prealarm 100 ppb 对纸带 LAL 5 ppb 有 20× 余量，对 Midas LDL 50 ppb 仅 2×。**原先"电化学作 HH 快速切断备检"的建议对 AsH₃ 已撤回**：HH 下调后氢化物交叉等效读数足以造成假 HH，电化学在混放气柜中不承担设点，仅作趋势参考；纸带为唯一主检。对其他气体电化学仍可作快速响应备份，但须逐气核对交叉表。
+- **HH 点不是"超量程"，而是余量偏小**：AsH₃ HH 100 ppb 对 Midas 200 ppb 上限仅 2×，必须把"超量程"定义为 HH 锁存；NF₃ 20 ppm 对 40 ppm 上限同样 2×。SPM Flex 样本脚注还指出 ≥2×TLV 高浓度暴露可能在系统内冷凝，HH 触发后须吹扫复位，否则后续读数不可信。
+- **采样系统会显著影响 ppb 级 prealarm**：氢化物/H₂S/酸性气在普通不锈钢、橡胶、PVC 上吸附明显，须用电抛光 316L 或 Sulfinert 钝化，ppb 系统禁用硅胶/橡胶；管长越短越好并计入 T90 预算；纸带有明确湿度窗口（AsH₃ 10–70%、GeH₄ 40–50% 等），高湿/过干都会 under-report。误报权重排序：交叉等效读数 > 湿度偏离 > 管壁吸附记忆 > 温漂 > 标气衰减。
+- **建议**：prealarm 至少留 3–5× LDL 余量；索取交叉表核算共存气等效浓度；设短时确认延时（不得长到 T90 预算之外）；定期用目标气 bump test。
+
+### 5.1.3 接触限值来源
+
+| 来源 | 关键内容 |
+|---|---|
+| ACGIH TLV Chemical Substances Introduction | 25 °C/760 torr 换算式 24.45 L/mol；TLV 定义 |
+| GBZ 2.1-2019《工作场所有害因素职业接触限值 第1部分：化学有害因素》 | PH₃ MAC 0.3、AsH₃ MAC 0.03、H₂S MAC 10、NH₃ PC-TWA 20/PC-STEL 30、HCl MAC 7.5、Cl₂ MAC 1、SO₂ PC-TWA 5、CO PC-TWA 20（mg/m³） |
+| NIOSH Pocket Guide to Chemical Hazards / IDLH Values（2020-124） | 各气体 REL/STEL/IDLH；ClF₃ IDLH 12 ppm |
+| 北京大学纳光电子平台《特气供气系统安全教育》 | 半导体气柜报警惯例：SiH₂Cl₂ 2 ppm、BCl₃ 2 ppm、WF₆ 3 ppm、ClF₃ 0.1 ppm |
+| Telosense / GESTIS / Draeger 物质库 | WF₆/SiH₂Cl₂/BCl₃ "no TLV"；N₂O 50 ppm；CH₂F₂ WEEL 1000 ppm；POCl₃ TLV 0.1 ppm |
+| IJERPH 2021, 18(6):2866 | H₂S OEL 沿革：ACGIH 2010 由 TWA 10/STEL 15 降为 TWA 1/STEL 5 ppm |
+| Honeywell SPM Flex 气体表 / Midas S2 样本（AsH₃/GeH₄/PH₃/XHF） | 纸带与电化学检出限、交叉灵敏度、量程上限 |
+| AIGA Code of Practice - Nitrogen Trifluoride (2018) | NF₃ TLV 10 ppm 与 IDLH 1000 ppm |
+| NIOSH Pocket Guide - Nitrous oxide（npgd0465） | N₂O REL TWA 25 ppm (46 mg/m³)，适用对象=废弃麻醉气体，IDLH N.D. |
+
+### 5.1.4 "待确认"气体的低于检出限预判
+
+下列 10 种气体无权威 OEL，**不得直接用于竣工报警定值**（N₂O 已裁定降级移出）；其 prealarm 与主流探测器检出限（LDL，来自公开厂商样本，仅作量级筛查、不作性能承诺）的关系如下：
+
+| 气体 | 公开 LDL 量级 | 若最终 OEL 取某值时的风险 | 处置 |
+|---|---|---|---|
+| WF₆ | 0.1 ppm（同类表） | OEL≤0.2 ppm → prealarm≤0.1 ppm 贴 LDL | 临界，须确认 |
+| SiH₂Cl₂ | 0.5 ppm（同类表） | OEL≤1 ppm → prealarm≤0.5 ppm 贴 LDL | 临界，须确认 |
+| CH₃F | Midas XHF 8 ppm | OEL≤16 ppm → prealarm 贴 LDL | 临界，须确认 |
+| CH₂F₂ | Midas XCF 6 ppm | OEL≤12 ppm → prealarm 贴 LDL | 临界，须确认 |
+| SiHCl₃ / TiCl₄ / SiCl₄ | 水解 HCl 纸带 LAL 30 ppb | 理论可由 HCl 通道覆盖，但水解效率/等效系数未确认 | 不得直接套用 |
+| ClF / CHF₃ | 公开样本未找到可靠 OEL/LDL | — | 必须供应商专项确认 |
+| ~~N₂O~~ | 已裁定降级为"已知"，移出本清单 | 同类表 LDL 0.5 ppm，prealarm 12.5 ppm 有 25× 余量 | 非低限风险；但 NIOSH REL 适用范围限于废弃麻醉气体，正式定值须 SDS/法规确认 |
+
+> 来源：Telosense legacy gas list、Honeywell Midas XHF/XCF 样本（prod-edam.honeywell.com）、NIOSH Pocket Guide。B 类气体（GeH₄、NF₃、F₂ 及上表临界项）的 0.5× prealarm 须供应商专项确认检出限/信噪比；若无法确认，应改用 STEL/IDLH 判据或把 prealarm 上移至 1×，并留档说明。
 
 
 ## 6. FTIR与其他方案评估
