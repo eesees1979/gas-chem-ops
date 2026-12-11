@@ -1,0 +1,900 @@
+{
+  "meta": {
+    "description": "气柜与VMB泄漏侦测器选型矩阵，基于仓库50种气体清单。",
+    "updated": "2026-12-09",
+    "basis": "GB 50646-2020 条款要点 + 厂商公开资料 + 气体物性/检测原理推导",
+    "disclaimer": "A/B/C/- 表示公开资料确认程度，不构成最终采购结论；签约前须取得厂商规格书、交叉灵敏度表、防爆证书、逐气标气测试与总响应时间报告。",
+    "legend": {
+      "vendor": {
+        "A": "厂商公开资料明确列出该气体或对应专用传感方案",
+        "B": "原理或平台可行，但须按具体气体、量程、标气与响应时间向厂商确认",
+        "C": "仅间接指示或需特殊定制，不作主探测方案",
+        "-": "公开资料不支持或不宜作为该气体主探测方案"
+      },
+      "ftir": {
+        "limited": "有红外活性、可多组分筛查，但不作为ppb级一级报警主探测器",
+        "no": "无红外活性或不宜使用FTIR，需配专用传感器"
+      }
+    }
+  },
+  "models": [
+    {
+      "brand": "汉威",
+      "model": "GD-HS10（+GD-PU10/NDIR/EC/TDLAS）",
+      "position": "气柜/VMB排风口泵吸单点，30 m内",
+      "strength": "EC/催化/NDIR/激光模块化；PU10可将NF3、C4F6、C5F8、CH2F2、CH3F等裂解为HF；标配PoE+4–20mA，3路继电器；国产化与本地服务。",
+      "limit": "官方指标EC T90<60 s、催化T90<30 s；若按GB 50646吸入式毒性<20 s/可燃<15 s验收，必须取得更快芯体与含管线总响应测试证据。公开资料未给完整逐气型号清单。",
+      "source": "https://hanwei.cn/safe_detail_1/609.html"
+    },
+    {
+      "brand": "汉威",
+      "model": "GTQ-BS01 / VOCScan800",
+      "position": "设备间/厂务区域扩散式可燃、毒气、O2；VOCScan800用于VOC/AMC场景",
+      "strength": "GTQ-BS01支持催化/EC/IR/激光/PID/半导体，IP67，Ex db IIC T6 Gb；常见气体T90≤15 s。",
+      "limit": "属于区域/扩散式，不应替代气柜、VMB排风管口的强制泵吸监测点。",
+      "source": "https://hanwei.cn/safe_detail_1/594.html"
+    },
+    {
+      "brand": "COSMOS",
+      "model": "PS-8N / PS-8M / PS-8S（PS-7为上一代）",
+      "position": "半导体气柜、VMB、排风管、工艺设备泵吸监测",
+      "strength": "0.5 L/min恒流泵吸、预校准可换传感单元、PoE/Modbus-TCP；PS-8支持主机+子机扩展。PS-7公开气体清单覆盖SiH4、PH3、B2H6、AsH3、GeH4、SiH2Cl2、NF3（热裂解）、H2、O2、HCl、F2、Cl2等。",
+      "limit": "PS-8官方页面标称毒性报警延迟≤60 s（1.6倍设定值），与GB 50646吸入式毒性<20 s存在差距；必须按项目验收口径实测确认。PS-8非防爆。",
+      "source": "https://www.newcosmos-europe.com/images/manuals/NC/ENG/GAE-178-00%20PS-8%20Instruction%20Manual%20for%20Installation%20-%20DECEMBER%202024.pdf"
+    },
+    {
+      "brand": "COSMOS",
+      "model": "KD-12II / XP-703DIII / XPS-7II",
+      "position": "KD-12II区域扩散式；XP-703DIII/XPS-7II便携检漏",
+      "strength": "KD-12II隔爆、就地数显；XP-703DIII可查AsH3/PH3/B2H6/SiH4/H2微量泄漏；XPS-7II可换传感组件并支持NF3。",
+      "limit": "便携机用于巡检和定位，不替代固定式连续监测；扩散式KD-12II不能替代排风口采样点。",
+      "source": "https://new-cosmos.com.cn/product_1/354.html"
+    },
+    {
+      "brand": "霍尼韦尔",
+      "model": "Midas / Midas-S1 / Midas-M",
+      "position": "机台旁、气柜、VMB单点或多点泵吸监测",
+      "strength": "35+气体、预校准智能传感盒、采样至30 m、500 mL/min、运输时间2–30 s、PoE、Modbus/TCP、3继电器、可选热解模块。",
+      "limit": "运输时间上限30 s，未必满足GB 50646吸入式<20/<15 s；须结合具体传感盒T90与管长做总响应验证。",
+      "source": "https://automation.honeywell.com/cn/zh/products/gas-and-flame-detection/high-tech-and-semiconductor/midas-gas-detector"
+    },
+    {
+      "brand": "霍尼韦尔",
+      "model": "Vertex-C / Vertex / VC4 / SPM-Flex",
+      "position": "大型晶圆厂几十至上百点集中式ppb级毒性气体监测；SPM-Flex便携巡检",
+      "strength": "Chemcassette化学纸带比色，ppb级、色斑可留证；Vertex-C最多96点、2.2 LPM/点，旧Vertex最多72点/120 m。",
+      "limit": "纸带为耗材，运行成本高；须按目标气体确认对应Chemcassette型号和量程，不宜用于普通大宗可燃气。",
+      "source": "https://www.honeywell.com.cn/cn/zh/solutions/browse-by-business/industrial-automation/process-measurement-control/high-tech-and-semiconductor/honeywell-vertex-c-cn"
+    },
+    {
+      "brand": "霍尼韦尔",
+      "model": "Sensepoint XCD / XRL",
+      "position": "一般工业区域与防爆区的可燃、常见毒气、O2监测",
+      "strength": "催化/NDIR/EC，IP66，防爆外壳，4–20 mA、继电器、Modbus；XRL支持蓝牙维护。",
+      "limit": "公开常见气体清单有限（LEL、O2、CO、H2S、NH3、Cl2、NO、NO2、SO2、CO2等），不能覆盖AsH3/PH3等剧毒特气。",
+      "source": "https://www.honeywell.com.cn/cn/zh/products-services/industrial-automation/process-measurement-control/industrial-fixed/sensepoint-xcd"
+    },
+    {
+      "brand": "霍尼韦尔",
+      "model": "ACM 150G2 FTIR",
+      "position": "多组分混合工艺气/尾气广谱筛查与溯源",
+      "strength": "集中式FTIR，公开资料称最多40点、单点最多识别约15种气体，支持Modbus/Profibus/OPC。",
+      "limit": "红外无活性气体不可测；对ppb级PH3/AsH3一级报警不适合，需电化学或纸带。",
+      "source": "https://www.honeywell.com.cn/products-services/industrial-automation/process-measurement-control/high-tech-and-semiconductor"
+    }
+  ],
+  "gases": [
+    {
+      "name": "氮气",
+      "formula": "N2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息",
+      "recommended_principle": "氧电池监测O2；不做N2直接探测",
+      "placement": "密闭间低位/人员呼吸区",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "no",
+      "note": "惰性气体本身无专用安全探头；以缺氧保护为准。"
+    },
+    {
+      "name": "氧气",
+      "formula": "O2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "富氧/缺氧",
+      "recommended_principle": "伽伐尼氧电池",
+      "placement": "气柜/VMB排风口及房间呼吸区",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "no",
+      "note": "富氧火灾风险与缺氧风险同时考虑。"
+    },
+    {
+      "name": "氩气",
+      "formula": "Ar",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息",
+      "recommended_principle": "氧电池监测O2；不做Ar直接探测",
+      "placement": "密闭间低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "no",
+      "note": "氩气重于空气，易在低处积聚。"
+    },
+    {
+      "name": "氢气",
+      "formula": "H2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "极易燃/轻质",
+      "recommended_principle": "NDIR或热导/热线半导体；催化燃烧需防中毒",
+      "placement": "释放源上方+厂房最高点",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "no",
+      "note": "FTIR无红外活性；不能用普通催化探头覆盖剧毒氢化物。"
+    },
+    {
+      "name": "氦气",
+      "formula": "He",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/轻质",
+      "recommended_principle": "氧电池监测O2；场可用热导检漏",
+      "placement": "释放源上方+最高点",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "no",
+      "note": "FTIR不可测；便携热导检漏适合维护。"
+    },
+    {
+      "name": "氖气",
+      "formula": "Ne",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/轻质",
+      "recommended_principle": "氧电池监测O2",
+      "placement": "释放源上方+最高点",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "no",
+      "note": "相对密度<0.75，布点应高位。"
+    },
+    {
+      "name": "氪气",
+      "formula": "Kr",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/重质",
+      "recommended_principle": "氧电池监测O2",
+      "placement": "密闭间低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "no",
+      "note": "FTIR不可测。"
+    },
+    {
+      "name": "氙气",
+      "formula": "Xe",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/重质",
+      "recommended_principle": "氧电池监测O2",
+      "placement": "密闭间低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "no",
+      "note": "FTIR不可测；麻醉性亦需评估。"
+    },
+    {
+      "name": "空气",
+      "formula": "Air",
+      "cylinder_type": "compressed",
+      "primary_hazard": "非危险介质",
+      "recommended_principle": "一般不设泄漏探测；关注系统异常",
+      "placement": "不适用",
+      "vendor_fit": {
+        "hanwei": "-",
+        "cosmos": "-",
+        "honeywell": "-"
+      },
+      "ftir": "no",
+      "note": "空气泄漏不作为有毒/可燃泄漏报警对象。"
+    },
+    {
+      "name": "一氧化碳",
+      "formula": "CO",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒+可燃",
+      "recommended_principle": "专用电化学CO优先；NDIR备用",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "必须按毒性设报警，不可按LEL设点。"
+    },
+    {
+      "name": "一氧化氮",
+      "formula": "NO",
+      "cylinder_type": "compressed",
+      "primary_hazard": "毒性+氧化",
+      "recommended_principle": "专用电化学NO/NO2",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "NO在空气中转NO2；取样线和转化误差需确认。"
+    },
+    {
+      "name": "三氟化氮",
+      "formula": "NF3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "强温室/稳定性含氟",
+      "recommended_principle": "热裂解→HF电化学；PAS/NDIR/FTIR",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "裸电化学通常测不到；热裂解受溶剂与湿度干扰。"
+    },
+    {
+      "name": "四氟化碳",
+      "formula": "CF4",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "recommended_principle": "NDIR/PAS/FTIR+O2缺氧；部分方案热裂解",
+      "placement": "柜排风口+低位+O2",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "FTIR可筛查，ppb级一级报警不可依赖。"
+    },
+    {
+      "name": "六氟乙烷",
+      "formula": "C2F6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "recommended_principle": "NDIR/PAS/FTIR+O2缺氧",
+      "placement": "柜排风口+低位+O2",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "需确认具体传感器与量程。"
+    },
+    {
+      "name": "八氟丙烷",
+      "formula": "C3F8",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "recommended_principle": "NDIR/PAS/FTIR+O2缺氧",
+      "placement": "柜排风口+低位+O2",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "COSMOS公开固定式清单未列该气体，需定制确认。"
+    },
+    {
+      "name": "三氟甲烷",
+      "formula": "CHF3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "可燃+毒性",
+      "recommended_principle": "专用电化学/热裂解+HF EC；NDIR备用",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "按毒性与可燃性双重判据，取更严报警值。"
+    },
+    {
+      "name": "二氟甲烷",
+      "formula": "CH2F2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "可燃+稳定性含氟",
+      "recommended_principle": "热裂解→HF电化学/NDIR/PAS",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "汉威公开资料明确热裂解覆盖。"
+    },
+    {
+      "name": "氟甲烷",
+      "formula": "CH3F",
+      "cylinder_type": "compressed",
+      "primary_hazard": "可燃+稳定性含氟",
+      "recommended_principle": "热裂解→HF电化学/NDIR/PAS",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "汉威公开资料明确热裂解覆盖。"
+    },
+    {
+      "name": "八氟环丁烷",
+      "formula": "C4F8",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "recommended_principle": "NDIR/PAS/FTIR+O2缺氧；热裂解方案需确认",
+      "placement": "柜排风口+低位+O2",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "与C4F6不同，勿混用选型结论。"
+    },
+    {
+      "name": "六氟丁二烯",
+      "formula": "C4F6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "可燃+稳定性含氟",
+      "recommended_principle": "热裂解→HF电化学/PAS/NDIR",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "汉威公开资料明确热裂解覆盖。"
+    },
+    {
+      "name": "全氟甲基环戊烯",
+      "formula": "C5F8",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/强温室",
+      "recommended_principle": "热裂解→HF电化学/PAS/NDIR",
+      "placement": "柜排风口+低位+O2",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "汉威公开资料明确热裂解覆盖。"
+    },
+    {
+      "name": "六氟化硫",
+      "formula": "SF6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "窒息/极强温室",
+      "recommended_principle": "NDIR/PAS/FTIR+O2缺氧",
+      "placement": "柜排风口+低位+O2",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "优先红外/光声，避免把温室气体当普通可燃气体。"
+    },
+    {
+      "name": "硅烷",
+      "formula": "SiH4",
+      "cylinder_type": "compressed",
+      "primary_hazard": "自燃+剧毒",
+      "recommended_principle": "专用电化学/热线半导体/NDIR+火焰探测",
+      "placement": "柜排风口+低位；高风险柜内冗余",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "A",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "管道报警≤50 ppm且联锁切断；环境报警≤5 ppm。"
+    },
+    {
+      "name": "磷化氢",
+      "formula": "PH3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒+可燃",
+      "recommended_principle": "ppb级专用电化学或化学纸带",
+      "placement": "柜排风口+离地0.3–0.5 m",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "A",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "按毒性设点；10%LEL远高于接触限值，绝不可用。"
+    },
+    {
+      "name": "乙硼烷",
+      "formula": "B2H6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "自燃+剧毒",
+      "recommended_principle": "ppb级专用电化学/化学纸带",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "A",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "需确认无氢交叉干扰的专用芯体。"
+    },
+    {
+      "name": "锗烷",
+      "formula": "GeH4",
+      "cylinder_type": "compressed",
+      "primary_hazard": "自燃+剧毒",
+      "recommended_principle": "ppb级专用电化学/化学纸带",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "Honeywell ASH卡匣公开覆盖砷烷/锗烷。"
+    },
+    {
+      "name": "砷化氢",
+      "formula": "AsH3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒",
+      "recommended_principle": "ppb级专用电化学或化学纸带",
+      "placement": "柜排风口+离地0.3–0.5 m",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "一级报警常需≤0.025 ppm；FTIR不能承担。"
+    },
+    {
+      "name": "三氟化硼",
+      "formula": "BF3",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒+腐蚀",
+      "recommended_principle": "专用酸性气电化学/水解→HF EC",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "遇湿生成HF；不要与NF3传感器混用。"
+    },
+    {
+      "name": "氯化氟",
+      "formula": "ClF",
+      "cylinder_type": "compressed",
+      "primary_hazard": "极强氧化+腐蚀",
+      "recommended_principle": "卤素专用电化学或定制FTIR/PAS",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "ClF≠ClF3；COSMOS公开清单为ClF3，不可直接套用。"
+    },
+    {
+      "name": "氟气",
+      "formula": "F2",
+      "cylinder_type": "compressed",
+      "primary_hazard": "强氧化+剧毒+腐蚀",
+      "recommended_principle": "F2专用电化学",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "A",
+        "honeywell": "B"
+      },
+      "ftir": "no",
+      "note": "FTIR不可测；材质与交叉干扰是选型重点。"
+    },
+    {
+      "name": "六氟化钨",
+      "formula": "WF6",
+      "cylinder_type": "compressed",
+      "primary_hazard": "剧毒+腐蚀/遇湿HF",
+      "recommended_principle": "水解→HF电化学/专用FTIR",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "常温可凝，采样线需防凝与兼容。"
+    },
+    {
+      "name": "甲烷",
+      "formula": "CH4",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃/轻质",
+      "recommended_principle": "NDIR %LEL优先；催化燃烧可用",
+      "placement": "释放源上方+最高点",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "FTIR可定性但常规不作一级LEL报警。"
+    },
+    {
+      "name": "乙烯",
+      "formula": "C2H4",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃",
+      "recommended_principle": "NDIR %LEL/催化燃烧",
+      "placement": "柜排风口+释放源附近",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "按具体气体标定，不能只按甲烷通用曲线。"
+    },
+    {
+      "name": "乙炔",
+      "formula": "C2H2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "极易燃/分解风险",
+      "recommended_principle": "NDIR %LEL；催化燃烧需谨慎",
+      "placement": "柜排风口+释放源附近",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "丙酮填料瓶，注意丙酮蒸气干扰。"
+    },
+    {
+      "name": "丙烷",
+      "formula": "C3H8",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃/重质",
+      "recommended_principle": "NDIR %LEL/催化燃烧",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "按丙烷标定。"
+    },
+    {
+      "name": "丁烷",
+      "formula": "C4H10",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃/重质",
+      "recommended_principle": "NDIR %LEL/催化燃烧",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "按丁烷标定。"
+    },
+    {
+      "name": "二氧化碳",
+      "formula": "CO2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "窒息",
+      "recommended_principle": "NDIR CO2，报警5000 ppm",
+      "placement": "柜排风口+低位/人员区",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "GB 50646建议CO2报警值5000 ppm。"
+    },
+    {
+      "name": "氨",
+      "formula": "NH3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "毒性+可燃+刺激",
+      "recommended_principle": "NH3专用电化学",
+      "placement": "释放源上方+柜排风口",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "轻质且强吸附，取样管材质与长度要验证。"
+    },
+    {
+      "name": "一氧化二氮",
+      "formula": "N2O",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "氧化+麻醉/窒息",
+      "recommended_principle": "专用NDIR或Midas N2O卡匣",
+      "placement": "柜排风口+人员区",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "不得按普通不可燃气处理。"
+    },
+    {
+      "name": "氯气",
+      "formula": "Cl2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+腐蚀+氧化",
+      "recommended_principle": "Cl2专用电化学",
+      "placement": "柜排风口+离地0.3–0.5 m",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "no",
+      "note": "FTIR不可测；需卤素交叉灵敏度表。"
+    },
+    {
+      "name": "氯化氢",
+      "formula": "HCl",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "毒性+强腐蚀",
+      "recommended_principle": "HCl专用电化学",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "强吸附/易溶湿气，采样线需短且防凝。"
+    },
+    {
+      "name": "硫化氢",
+      "formula": "H2S",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+易燃",
+      "recommended_principle": "H2S专用电化学",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "A",
+        "cosmos": "A",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "按毒性优先设报警，同时具备可燃风险。"
+    },
+    {
+      "name": "二氧化硫",
+      "formula": "SO2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "毒性+腐蚀",
+      "recommended_principle": "SO2专用电化学",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "A"
+      },
+      "ftir": "limited",
+      "note": "COSMOS公开便携目录有SO2，固定式需确认。"
+    },
+    {
+      "name": "三氯化硼",
+      "formula": "BCl3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+腐蚀/遇水分解",
+      "recommended_principle": "水解→HCl EC/专用FTIR/PAS",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "严禁常规管道直接接湿式电化学；需干法取样或专用方案。"
+    },
+    {
+      "name": "四氯化钛",
+      "formula": "TiCl4",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "腐蚀/遇水剧烈水解",
+      "recommended_principle": "水解→HCl EC/FTIR",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "常温液体，重点监测蒸气与水解产物。"
+    },
+    {
+      "name": "四氯化硅",
+      "formula": "SiCl4",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "腐蚀/遇水水解HCl",
+      "recommended_principle": "水解→HCl EC/FTIR",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "采样线防堵、防凝。"
+    },
+    {
+      "name": "二氯硅烷",
+      "formula": "SiH2Cl2",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "自燃+毒性+腐蚀",
+      "recommended_principle": "专用电化学（二氯硅烷卡匣）",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "A",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "COSMOS PS-7公开满量程25 ppm。"
+    },
+    {
+      "name": "三氯硅烷",
+      "formula": "SiHCl3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "易燃+腐蚀/遇水水解",
+      "recommended_principle": "水解→HCl EC/专用FTIR",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "沸点较高，需确认采样线加热与吸附损失。"
+    },
+    {
+      "name": "三氯氧磷",
+      "formula": "POCl3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+腐蚀/遇水分解",
+      "recommended_principle": "水解→HCl EC/FTIR",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "常温液体，需特殊取样与材质确认。"
+    },
+    {
+      "name": "三氯化磷",
+      "formula": "PCl3",
+      "cylinder_type": "liquefied",
+      "primary_hazard": "剧毒+腐蚀/遇水分解",
+      "recommended_principle": "水解→HCl EC/FTIR",
+      "placement": "柜排风口+低位",
+      "vendor_fit": {
+        "hanwei": "B",
+        "cosmos": "B",
+        "honeywell": "B"
+      },
+      "ftir": "limited",
+      "note": "常温液体，需特殊取样与材质确认。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "GB 50646-2020《特种气体系统工程技术标准》（条文参考）",
+      "url": "https://www.jianbiaoku.com/webarbs/book/154109/4481863.shtml",
+      "use": "监控点、报警值、响应时间、布点高度、硅烷专项及联锁要求"
+    },
+    {
+      "title": "汉威 GD-HS10 官方产品页",
+      "url": "https://hanwei.cn/safe_detail_1/609.html",
+      "use": "原理、30 m泵吸、PoE/4–20mA、50余种气体"
+    },
+    {
+      "title": "汉威热裂解方案官方新闻",
+      "url": "https://hanwei.cn/news_detail/159.html",
+      "use": "GD-PU10裂解NF3/C5F8/C4F6/CH2F2/CH3F为HF"
+    },
+    {
+      "title": "汉威 GTQ-BS01 官方产品页",
+      "url": "https://hanwei.cn/safe_detail_1/594.html",
+      "use": "区域式可燃/毒气/O2探测器规格"
+    },
+    {
+      "title": "New Cosmos PS-7 官方产品页",
+      "url": "https://newcosmos-europe.com/component/content/article/76-ps-7-series-single-channel-gas-detector.html?catid=8&Itemid=101",
+      "use": "23种气体满量程、采样流量、尺寸、认证"
+    },
+    {
+      "title": "New Cosmos PS-8 安装手册",
+      "url": "https://www.newcosmos-europe.com/images/manuals/NC/ENG/GAE-178-00%20PS-8%20Instruction%20Manual%20for%20Installation%20-%20DECEMBER%202024.pdf",
+      "use": "用于气柜/排风管/工作区、通讯与输出"
+    },
+    {
+      "title": "COSMOS XP-703DIII 中国官网",
+      "url": "https://new-cosmos.com.cn/product_1/354.html",
+      "use": "便携检漏气体与泄漏量"
+    },
+    {
+      "title": "Honeywell Midas 官方产品页",
+      "url": "https://automation.honeywell.com/cn/zh/products/gas-and-flame-detection/high-tech-and-semiconductor/midas-gas-detector",
+      "use": "35+气体、30 m、PoE、Modbus/TCP、热解模块"
+    },
+    {
+      "title": "Honeywell Vertex-C 官方产品页/数据表",
+      "url": "https://www.honeywell.com.cn/cn/zh/solutions/browse-by-business/industrial-automation/process-measurement-control/high-tech-and-semiconductor/honeywell-vertex-c-cn",
+      "use": "ppb纸带、96点、2.2 LPM"
+    },
+    {
+      "title": "Honeywell Sensepoint XCD 官方产品页",
+      "url": "https://www.honeywell.com.cn/cn/zh/products-services/industrial-automation/process-measurement-control/industrial-fixed/sensepoint-xcd",
+      "use": "可燃/毒气/O2、IP66、防爆与输出"
+    },
+    {
+      "title": "Honeywell 高科技与半导体产品页",
+      "url": "https://www.honeywell.com.cn/products-services/industrial-automation/process-measurement-control/high-tech-and-semiconductor",
+      "use": "Midas/Vertex/ACM 150G2产品线"
+    },
+    {
+      "title": "FTIR限制参考资料",
+      "url": "https://zh.kindle-tech.com/faqs/what-are-the-limitations-of-this-ftir-technique",
+      "use": "同核双原子/单原子红外不可见、水汽干扰、痕量灵敏度限制"
+    }
+  ]
+}

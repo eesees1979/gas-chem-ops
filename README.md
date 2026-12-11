@@ -12,14 +12,15 @@
 
 ```text
 gas-chem-ops/
-├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型、GDS RFP要点、PCM低压供应单元）
+├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型、GDS RFP要点、PCM低压供应单元、毒化物质作业标准）
 ├── data/            # 气体物性参数（gases.json、cylinders.json、gas_safety.json）
 │   ├── tailgas_treatment_matrix.json # 50种气体换瓶尾气处理(吸附为主)矩阵
 │   ├── lsc_selection_matrix.json   # LSC厂牌选型矩阵（五区/105机台对照）
 │   ├── gds_rfp_detector_concerns.json # 某厂GDS RFP气体侦测器关注事项
 │   ├── pcm_supply_mode_matrix.json # PCM低压供应模式（TPC/MIC两案）矩阵
+│   ├── ehs_tgm_dc_standard.json    # Global EHS 气体侦测与双层包容标准摘录（分类/报警/布点/包容）
 │   └── templates/   # 安全计算表 + 钢瓶标准气体体积转换表.xlsx
-└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、尾气处理/LSC选型/GDS RFP要点/PCM供应单元生成）
+└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、尾气处理/LSC选型/GDS RFP要点/PCM供应单元/毒化物质作业标准生成）
 ```
 
 ## 快速开始
@@ -36,7 +37,13 @@ gas-chem-ops/
 7. LSC（Local Scrubber）厂牌选型：查阅 `docs/lsc-brand-selection-matrix.md`，基于某厂《LSC selection rule.ppt》经验——按厂牌/机型给出 CVD/PVD、DIFF、IMP、ETCH、EPI/MOCVD 五区选型矩阵，含合格判据（<1×STEL / <1/10 LEL / FM4910 / NTCC）、四种处理工艺、105 条机台-厂牌对照、与 50 气体尾气 A/B/C/N 分级交叉对应及 3 个 Cost-down 案例；厂牌代码已核实为康肯 KT、臺禹 IPI、CS Clean、CSK、DAS、Edwards、ECOSYS CDO。结构化矩阵见 `data/lsc_selection_matrix.json`，可用 `python tools/build_lsc_selection.py` 重新生成
 8. 某厂 GDS RFP 重点与侦测器关注事项：查阅 `docs/gds-rfp-detector-key-concerns.md`，该 RFP 中 **GDS=Gas Distribution System（气体供应系统）**，侦测器属 GMS/GIS（多为 others scope）；提炼 8 大系统项、10 条侦测相关条目（易燃柜 Dual-IR/UVIR、自燃气体 FM-3260 光学火焰侦测、FTIR GD 配气接口（CDA 60 组、GN2 40 组）、双层管 PT→GIS、LSC 压力/色变报警）、8 类关注事项及 6 项须澄清的空白（无报警设定值/无厂牌型号/无布点图/无校正周期）。结构化数据见 `data/gds_rfp_detector_concerns.json`，可用 `python tools/build_gds_rfp_concerns.py` 重新生成；侦测器选型文档第 9 节已加实务补充
 9. PCM 低压气体供应模式单元说明：查阅 `docs/pcm-low-pressure-supply-architecture.md`——RFP 中的 PCM（Pressure Control Module）用于低压气体供应，本单元将其架构单独列出：TPC 案（MFC + Buffer tube 微压差收集，GC→PCM→VMB，1 VMB→4 Chamber）与 MIC VFC 案（流量控制，出口 12±1 psig/70 slpm，1 套 VFC 取代 12 套 GC，磁感加热 90% 效率，双 PLC 冗余），含与既有 GC→VMB 直供系统的十维差异化对比、选型判据（日均换瓶≥3 支或尖峰>10 SLM 即应评估）与施工界面划分；结构化数据见 `data/pcm_supply_mode_matrix.json`，可用 `python tools/build_pcm_supply_doc.py` 重新生成
-10. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+10. 毒化物质作业标准：查阅 `docs/toxic-chem-ops-standard.md`——摘录 Global EHS《Toxic Gas Monitoring and Double Containment Standard》（2W4373RQWREN-1568922467-11，Rev.5，2024-04-25）中与气体/液体化学品相关的条款：
+   - **分类判据**：HPM（NFPA 704 任一项 3/4 级）、Class I 剧毒（LC50 ≤ 200 ppm）、Class II 毒性（200–3000 ppm，Micron 取保护性 3000）、可燃（≤13% 可燃或跨度 ≥12 个百分点）、可燃液体 Cat 1–4
+   - **报警与联锁四级**：毒性 0.5×TLV 调查 / 1×TLV 撤离 / **min(5×TLV, 0.5×IDLH) 自动切断**（环境式侦测器 1×TLV 即切断）；可燃 25%/50% LEL；缺氧 <19.5%；探测能力 20% TLV-TWA 与 5% LEL（原文 §8.1.4 与 §8.1.10 对 LEL 给出 5%/10% 两值，属原文内部不一致，取严）
+   - **布点**：排风管测点距箱体 ≥3D（理想 6–10D）、多支管汇合必须测支管而非总管、吹扫排放接点上游、每个 VMB 按「每种气体 1 点」，含 8 类工艺布点指引
+   - **双层包容**：Class I 必做、Class II 仅腐蚀性才做；Appendix 1 决策流程逐节点转写；伴热单层例外三条（单卷 316L EP 预置伴热／焊点只在源-箱-端／吹扫钝化）；液体化学品三类材质分层（TMA/HCD/TiCl4 → SS+真空惰气；酸碱/TMAH → PFA+PVC 透明外层；腐蚀性溶剂 PK-HUZ/SST-A47 → PFA+SS304）
+   - 含与本仓库既有资料的 7 项差异分析（缺第四级切断点、撤离点 2×TWA 与 1×TLV、ceiling/STEL 口径、5% vs 10% LEL、双层包容新内容等）与 31 项现场查核清单；结构化数据见 `data/ehs_tgm_dc_standard.json`，可用 `python tools/build_ehs_standard.py` 重新生成
+11. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 
