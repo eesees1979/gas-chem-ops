@@ -1,0 +1,4 @@
+.sheet-materials/
+.*.ref/
+*.building-*.xlsx
+~$*
