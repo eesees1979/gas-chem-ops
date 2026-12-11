@@ -52,7 +52,14 @@ gas-chem-ops/
    - **三个口径陷阱**：① LC50 时长不可混用（WF6 4h 80 ppm 为 Class I、1h 217 ppm 为 Class II）；② 无 LC50≠低毒（硅烷 9600、NF3 6700、氨 4230、HCl 3124 皆判非 TGO，但自燃/腐蚀/刺激另管）；③ 腐蚀性须单独判，不能由毒性推导
    - **三处待裁决 + 一处已裁决**：锗烷已裁决为双层（自燃维度，见 §5.1）；SiH4 同理但属非 TGO；HCl 仅超阈 4% 建议直接按双层；BF3 两套文献差 10 倍；库内 ClF 实为 ClF3 待核
    - 结构化数据见 `data/toxic_gas_classification.json`，可用 `python tools/build_toxic_classification.py` 重新生成
-12. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+12. 两份规范交叉比对（TSMC F18P4 GDS RFP × MG 140-7-1）：查阅 `docs/gds-rfp-vs-mg-spec-comparison.md`——按七项技术要求（冗余、双 PLC、双电源、电磁阀可维护性、强制供应、VMB bulkhead、超温防护）逐条对读并择优：
+   - **总体分野**：TSMC RFP（`F-GBU-06-03-920` V1，15 份，技术条款集中在 01 主文书与 05 电气总则）工程可执行度高、体系完整性低；MG 规范体系完整、颗粒度不均匀。**七项无一可在单边定稿**
+   - **TSMC 更强**：24 VDC 并联冗余 + 上下游断路器 + 电压/故障上 FMCS、逐路断电切换试验（失去任一馈线不得降级）、PLC 内存 ≤50%、8 项诊断状态字、2-DO + 闭锁继电器、18 类设备 I/O 点表、双环网、fail-safe 三触发含 PLC 故障且须手动复位
+   - **MG 更强**：CPU 切换 ≤10 ms / I/O ≤20 ms、远程控制严禁走通讯、CiR 与固件在线升级、程序异地备援、冗余对象七项逐条点名、机柜三种电源来源、SEMI F47、LOTO、跨全部特气系统的 S7-400H 冗余（TSMC 仅 DIF 区炉管型 VMB 要求 Dual PLC）
+   - **两边皆零**：热插拔电磁阀（TSMC 的 Dual Solenoid 是动作冗余、MG 的 double coil 是断电保持，都不是可带电拆装）、VMB bulkhead（TSMC 零命中、MG 仅一句）、超温防护（TSMC 零条、MG 有条款但只覆盖可燃柜，而它自己要求加热的 BCl3/SiCl4/ClF3/WF6 全是腐蚀柜）
+   - **加热对象交集仅 2 项**（SiCl4、DCS）：TSMC 为 N2O/NH3/HF/CO2，MG 为 WF6/DCS/C5F8/ClF3/C4F6/BCl3/SiCl4，判定基准不同，合并应取并集十一项
+   - 输出含 R-1~R-7 七条可直接进采购规格的推荐条款；配套网页见 `exports/GDS规格比对择优_七项技术要求.html`
+13. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 
