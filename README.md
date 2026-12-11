@@ -12,15 +12,16 @@
 
 ```text
 gas-chem-ops/
-├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型、GDS RFP要点、PCM低压供应单元、毒化物质作业标准）
+├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型、GDS RFP要点、PCM低压供应单元、毒化物质作业标准、特气TGO分级与双层包容）
 ├── data/            # 气体物性参数（gases.json、cylinders.json、gas_safety.json）
 │   ├── tailgas_treatment_matrix.json # 50种气体换瓶尾气处理(吸附为主)矩阵
 │   ├── lsc_selection_matrix.json   # LSC厂牌选型矩阵（五区/105机台对照）
 │   ├── gds_rfp_detector_concerns.json # 某厂GDS RFP气体侦测器关注事项
 │   ├── pcm_supply_mode_matrix.json # PCM低压供应模式（TPC/MIC两案）矩阵
 │   ├── ehs_tgm_dc_standard.json    # Global EHS 气体侦测与双层包容标准摘录（分类/报警/布点/包容）
+│   ├── toxic_gas_classification.json # 50 种特气的 TGO 分级 + 腐蚀 + 伴热 + 双层判定结果
 │   └── templates/   # 安全计算表 + 钢瓶标准气体体积转换表.xlsx
-└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、尾气处理/LSC选型/GDS RFP要点/PCM供应单元/毒化物质作业标准生成）
+└── tools/           # 运维小工具（参数校验、钢瓶转换、安全浓度、尾气处理/LSC选型/GDS RFP要点/PCM供应单元/毒化物质作业标准/特气分级生成）
 ```
 
 ## 快速开始
@@ -43,7 +44,14 @@ gas-chem-ops/
    - **布点**：排风管测点距箱体 ≥3D（理想 6–10D）、多支管汇合必须测支管而非总管、吹扫排放接点上游、每个 VMB 按「每种气体 1 点」，含 8 类工艺布点指引
    - **双层包容**：Class I 必做、Class II 仅腐蚀性才做；Appendix 1 决策流程逐节点转写；伴热单层例外三条（单卷 316L EP 预置伴热／焊点只在源-箱-端／吹扫钝化）；液体化学品三类材质分层（TMA/HCD/TiCl4 → SS+真空惰气；酸碱/TMAH → PFA+PVC 透明外层；腐蚀性溶剂 PK-HUZ/SST-A47 → PFA+SS304）
    - 含与本仓库既有资料的 7 项差异分析（缺第四级切断点、撤离点 2×TWA 与 1×TLV、ceiling/STEL 口径、5% vs 10% LEL、双层包容新内容等）与 31 项现场查核清单；结构化数据见 `data/ehs_tgm_dc_standard.json`，可用 `python tools/build_ehs_standard.py` 重新生成
-11. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+11. 特气 TGO 分级与双层包容判定：查阅 `docs/toxic-gas-classification.md`——把仓库 50 种特气按 Appendix 1 流程图逐节点跑一遍，先分级（Class I / Class II / 非 TGO）、再判腐蚀、最后判伴热：
+   - **阈值**：Class I 为 LC50 ≤ 200 ppm、Class II 为 200–3000 ppm、>3000 ppm 或本无 LC50 者归非 TGO；Class II 再分腐蚀 / 非腐蚀，只有腐蚀性才继续走双层判定
+   - **结果**：Class I 11 种（NO、PH3、B2H6、AsH3、ClF、F2、WF6、TiCl4、SiH2Cl2、POCl3、PCl3）、Class II 腐蚀 6 种（BF3、Cl2、H2S、SO2、BCl3、SiHCl3）、Class II 非腐蚀 2 种（CO、GeH4）、非 TGO 25 种、分级待定 6 种；**双层名单 18 种**
+   - **简化判据**：流程图等价于「双层 = Class I ∪ (Class II ∩ 腐蚀)」；伴热支路只是给伴热管路留的例外通道（三条替代要求须同时满足 + MOC 批准），不申请例外时伴热与否不影响结论
+   - **三个口径陷阱**：① LC50 时长不可混用（WF6 4h 80 ppm 为 Class I、1h 217 ppm 为 Class II）；② 无 LC50≠低毒（硅烷 9600、NF3 6700、氨 4230、HCl 3124 皆判非 TGO，但自燃/腐蚀/刺激另管）；③ 腐蚀性须单独判，不能由毒性推导
+   - **五处需人工裁决**：锗烷「单层悖论」（单层来自 TGO 维度，自燃维度另判）、硅烷等落非 TGO 的含义、HCl 仅超阈 4% 的定级、BF3 两套文献差 10 倍、库内 ClF 实为 ClF3 的核实
+   - 结构化数据见 `data/toxic_gas_classification.json`，可用 `python tools/build_toxic_classification.py` 重新生成
+12. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 
