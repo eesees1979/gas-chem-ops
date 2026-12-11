@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MG 特气系统规范 · 材料品牌清单与施工关键要点</title>
+<style>
+  :root{
+    --ink:#101a26; --ink2:#3b4a59; --ink3:#66788a;
+    --line:#dfe5ec; --line2:#eef2f6;
+    --bg:#f6f8fa; --card:#ffffff;
+    --navy:#12283f; --navy2:#1b3a56;
+    --teal:#0d7c8a; --teal-l:#e6f4f6;
+    --amber:#a9660a; --amber-l:#fdf5e6;
+    --red:#a92a2a; --red-l:#fbeeee;
+    --green:#2b6b46; --green-l:#eef6f1;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1200px 400px at 12% -10%, #1d4568 0%, transparent 60%),
+      linear-gradient(160deg,#0d1d2e 0%,#12283f 55%,#17324a 100%);
+    color:#eaf1f7; padding:44px 40px 36px; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; right:-80px; top:-80px; width:420px; height:420px;
+    border:1px solid rgba(255,255,255,.07); border-radius:50%;
+    box-shadow:0 0 0 60px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.015);
+  }
+  .hero .tag{
+    display:inline-block; font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+    color:#7fd3dd; border:1px solid rgba(127,211,221,.4); padding:3px 10px; border-radius:2px;
+  }
+  .hero h1{font-size:30px; line-height:1.35; margin:16px 0 10px; font-weight:650; letter-spacing:.01em}
+  .hero .sub{color:#a9bdcd; font-size:14px; max-width:940px}
+  .hero .meta{margin-top:22px; display:flex; flex-wrap:wrap; gap:26px; font-size:12.5px; color:#8fa6b8}
+  .hero .meta b{color:#dce8f2; font-weight:500}
+  .stats{display:flex; flex-wrap:wrap; gap:1px; margin-top:26px; background:rgba(255,255,255,.08)}
+  .stat{flex:1 1 150px; background:rgba(255,255,255,.045); padding:14px 18px}
+  .stat .n{font-size:26px; font-weight:650; color:#fff; line-height:1.2; font-variant-numeric:tabular-nums}
+  .stat .n small{font-size:12px; font-weight:400; color:#9db3c5; margin-left:3px}
+  .stat .l{font-size:12px; color:#93a9bb; margin-top:3px}
+
+  /* ---------- Layout ---------- */
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px 80px}
+  .nav{
+    position:sticky; top:0; z-index:40; background:rgba(255,255,255,.94);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line);
+    display:flex; gap:4px; overflow-x:auto; padding:0 32px;
+  }
+  .nav a{
+    padding:12px 11px; font-size:13px; color:var(--ink3); white-space:nowrap;
+    border-bottom:2px solid transparent;
+  }
+  .nav a:hover{color:var(--teal); text-decoration:none; border-bottom-color:#bcd7db}
+
+  section{margin-top:46px; scroll-margin-top:56px}
+  h2{
+    font-size:20px; margin:0 0 6px; font-weight:650; letter-spacing:.01em;
+    display:flex; align-items:baseline; gap:10px;
+  }
+  h2 .no{
+    font-family:var(--mono); font-size:13px; color:var(--teal);
+    border:1px solid #cfe3e6; background:var(--teal-l); border-radius:2px; padding:1px 7px;
+  }
+  .lead{color:var(--ink2); font-size:14px; margin:8px 0 18px; max-width:1000px}
+  h3{font-size:15px; margin:26px 0 8px; font-weight:600; color:var(--navy)}
+  h3 .src{font-weight:400; font-size:11.5px; color:var(--ink3); font-family:var(--mono); margin-left:8px}
+
+  /* ---------- Cards ---------- */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:3px;
+    padding:20px 22px; margin:14px 0;
+  }
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media(max-width:900px){.grid2,.grid3{grid-template-columns:1fr}}
+
+  /* ---------- Tables ---------- */
+  .tbl-wrap{background:#fff; border:1px solid var(--line); border-radius:3px; overflow:auto; margin:12px 0}
+  table{border-collapse:collapse; width:100%; font-size:13px}
+  thead th{
+    background:#f0f4f8; color:var(--navy); font-weight:600; text-align:left;
+    padding:9px 11px; border-bottom:1px solid #d8e1ea; white-space:nowrap; font-size:12.5px;
+    position:sticky; top:0; z-index:2;
+  }
+  tbody td{padding:8px 11px; border-bottom:1px solid var(--line2); vertical-align:top}
+  tbody tr:nth-child(even){background:#fbfcfd}
+  tbody tr:hover{background:#f3f9fa}
+  tbody tr:last-child td{border-bottom:none}
+  .nowrap{white-space:nowrap}
+  .mono{font-family:var(--mono); font-size:12px}
+  .c{text-align:center}
+  .ok{color:var(--green); font-weight:600}
+  .na{color:#a3b0bd}
+  .no{color:var(--red); font-weight:600}
+  b.k{color:var(--navy)}
+
+  /* badges */
+  .bdg{display:inline-block; font-size:11px; padding:1px 6px; border-radius:2px; border:1px solid; line-height:1.6; white-space:nowrap}
+  .bdg-i{color:#8a3a12; background:#fdf1e9; border-color:#f0d3c0}
+  .bdg-ii{color:#8a6a12; background:var(--amber-l); border-color:#ecdcb8}
+  .bdg-ok{color:var(--green); background:var(--green-l); border-color:#cfe5d9}
+  .bdg-t{color:var(--teal); background:var(--teal-l); border-color:#cfe3e6}
+  .bdg-r{color:var(--red); background:var(--red-l); border-color:#efd0d0}
+  .bdg-g{color:#4b5563; background:#f3f4f6; border-color:#e2e5e9}
+
+  /* callouts */
+  .note{border-left:3px solid var(--teal); background:var(--teal-l); padding:12px 16px; margin:14px 0; font-size:13.5px; color:#0b4a53}
+  .warn{border-left:3px solid var(--amber); background:var(--amber-l); padding:12px 16px; margin:14px 0; font-size:13.5px; color:#6d4306}
+  .risk{border-left:3px solid var(--red); background:var(--red-l); padding:12px 16px; margin:14px 0; font-size:13.5px; color:#7a1f1f}
+  .note b,.warn b,.risk b{font-weight:650}
+
+  /* step list */
+  ol.steps{counter-reset:s; list-style:none; padding:0; margin:12px 0}
+  ol.steps > li{
+    counter-increment:s; position:relative; padding:0 0 14px 38px; margin:0;
+    border-left:1px solid var(--line); margin-left:11px;
+  }
+  ol.steps > li:last-child{border-left-color:transparent; padding-bottom:0}
+  ol.steps > li::before{
+    content:counter(s); position:absolute; left:-11px; top:0;
+    width:22px; height:22px; border-radius:50%; background:#fff; border:1px solid #c9d6e0;
+    color:var(--teal); font:600 11px/21px var(--mono); text-align:center;
+  }
+  ol.steps h4{margin:0 0 3px; font-size:13.5px; font-weight:620; color:var(--navy)}
+  ol.steps p{margin:0; font-size:13px; color:var(--ink2)}
+
+  ul.tight{margin:8px 0; padding-left:20px; font-size:13.5px; color:var(--ink2)}
+  ul.tight li{margin:4px 0}
+  ul.tight li b{color:var(--ink)}
+
+  .src-line{font-size:11.5px; color:var(--ink3); font-family:var(--mono); margin-top:-4px}
+  .foot{margin-top:56px; padding-top:20px; border-top:1px solid var(--line); font-size:12px; color:var(--ink3)}
+  .foot code{background:#eef2f6; padding:1px 5px; border-radius:2px; font-family:var(--mono); font-size:11.5px}
+
+  @media print{
+    body{background:#fff}
+    .nav{display:none}
+    .hero{padding:22px 0; background:#fff; color:#000; border-bottom:2px solid #000}
+    .hero h1{font-size:20px} .hero .tag,.hero .meta,.hero .sub{color:#333}
+    .hero::after{display:none}
+    .stats{display:none}
+    .wrap{padding:0}
+    section{break-inside:avoid}
+    .tbl-wrap{overflow:visible}
+    thead th{position:static}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="tag">Micron MTTW · FAC/GCS Specification</span>
+  <h1>MG 特气系统规范：材料品牌清单与施工关键要点</h1>
+  <p class="sub">源自 <b>20210310_MG 特气系统规范文件参考 / 140-7-1</b> 全套 21 份文件（气柜、VMB/VMP、特气主管、施工配管检测、仪控、安全、品管），抽取「用什么料、找谁买、怎么施工、怎么验」四类硬约束，并标出各文件之间互相矛盾的数字。</p>
+  <div class="meta">
+    <span>规范版本 <b>2.8.1 / 2.8.2 / 2.8.3 V1.3 (2020-10)</b></span>
+    <span>施工规范 <b>G02-4.0 V2.0 (2017-06)</b></span>
+    <span>工程案 <b>F11 140-7-1 Special &amp; Bulk Gas Expansion</b></span>
+    <span>整理日期 <b>2026-12-11</b></span>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">18<small>项</small></div><div class="l">气柜标准零件（含指定厂家）</div></div>
+    <div class="stat"><div class="n">6+<small>型</small></div><div class="l">气柜类型（Type 1 ~ 6、1-1、1-2）</div></div>
+    <div class="stat"><div class="n">5<small>级</small></div><div class="l">管材洁净等级（EP双熔 ~ AP）</div></div>
+    <div class="stat"><div class="n">6<small>项</small></div><div class="l">交叉核对发现的规格矛盾</div></div>
+  </div>
+</header>
+
+<nav class="nav">
+  <a href="#s1">01 判读须知</a>
+  <a href="#s2">02 管材等级</a>
+  <a href="#s3">03 管件品牌</a>
+  <a href="#s4">04 气柜18项</a>
+  <a href="#s5">05 各型型号</a>
+  <a href="#s6">06 安全装置矩阵</a>
+  <a href="#s7">07 施工要点</a>
+  <a href="#s8">08 测试标准</a>
+  <a href="#s9">09 规格矛盾</a>
+  <a href="#s10">10 出处索引</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ============ 01 ============ -->
+<section id="s1">
+  <h2><span class="no">01</span>读这份清单前必须知道的三件事</h2>
+  <p class="lead">这套文件不是一份规范，是<b>五份互相引用的规范叠在一起</b>。同一颗过滤器在三个地方写了三种精度，如果只抄其中一份，现场一定扯皮。先把口径理清，后面的表才有意义。</p>
+
+  <div class="grid3">
+    <div class="card">
+      <div class="bdg bdg-t">口径 A</div>
+      <h3 style="margin-top:10px">气柜零件总表</h3>
+      <p style="font-size:13.5px;color:var(--ink2);margin:0"><b>Parts List-GC</b>（1 页，18 项）。只写「零件名 / 参考厂家 / 材质 / 验收要点」，<b>不写型号</b>。是采购和来料检验的依据。</p>
+    </div>
+    <div class="card">
+      <div class="bdg bdg-t">口径 B</div>
+      <h3 style="margin-top:10px">按气体类型的型号表</h3>
+      <p style="font-size:13.5px;color:var(--ink2);margin:0"><b>G02-4.0 附表 p24~p35</b>。同一颗零件，Type1 用 AP1402TSHMA、Type4 用 AP1510T SHM，<b>型号随气体变</b>。是设计与备料的依据。</p>
+    </div>
+    <div class="card">
+      <div class="bdg bdg-t">口径 C</div>
+      <h3 style="margin-top:10px">分系统技术规格</h3>
+      <p style="font-size:13.5px;color:var(--ink2);margin:0"><b>2.8.1 / 2.8.2 / 2.8.3</b>。写 Cv、漏率、Ra、膜材、线色、尺寸。<b>最细，也最新（2020）</b>，冲突时以它为准。</p>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>取用规则：</b>先按 C 定技术门槛（漏率 2×10⁻¹⁰、Ra ≤10 μinch、Cv 分档），再用 B 选具体型号，最后用 A 做来料核对。三者冲突时，<b>以 2.8.x（2020 版）为准</b>；发包说明第 4.4.10 条也写明「工法、材料、型式及厂牌，概以本厂现有相同系统为准」。
+  </div>
+
+  <div class="warn">
+    <b>另一条容易漏的：</b>文件里所有厂家都是<b>「参考厂家」（Reference Vendor）</b>，不是唯一指定。4.0 附表 p37 Note 2 明确写：<span class="mono">"The makers be only for reference, the bidder can quoted other makers, but the specification shall be same as grade of above point our model no."</span> —— 可以换牌子，但不能降等级。
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section id="s2">
+  <h2><span class="no">02</span>管材与阀件等级：按气体分五档</h2>
+  <p class="lead">这是整套文件里最硬的一张表。管材等级由<b>气体性质</b>决定，不由管径或压力决定；一旦定错，后面的焊接、测漏、吹净全部白做。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>气体类别</th><th>代表气体</th><th>管材</th><th>洁净等级</th><th>表面粗糙度 Rmax</th><th>对应阀型</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b class="k">特殊气体（非惰性）</b></td>
+          <td>SiH4、DCS、ClF3、BCl3、WF6、PH3、AsH3、B2H6、F2、HF、HBr</td>
+          <td class="mono">SUS316L EP<br>VIM+VAR（双熔）</td>
+          <td><span class="bdg bdg-i">EP · Double Melt</span></td>
+          <td class="mono">&lt; 0.7 μm</td>
+          <td>膜片阀，本体 SUS316L EP</td>
+        </tr>
+        <tr>
+          <td><b class="k">特殊惰性气体</b></td>
+          <td>N2、Ar、He（特气系统内使用）</td>
+          <td class="mono">SUS316L EP<br>VOD（单熔）</td>
+          <td><span class="bdg bdg-ii">EP · Single Melt</span></td>
+          <td class="mono">&lt; 0.7 μm</td>
+          <td>&lt;3/4″ 膜片阀；&gt;25A 波纹管阀</td>
+        </tr>
+        <tr>
+          <td><b class="k">纯化气体</b></td>
+          <td>P-N2、P-O2、P-Ar、P-H2、P-He</td>
+          <td class="mono">SUS316L EP<br>VOD（单熔）</td>
+          <td><span class="bdg bdg-ii">EP · Single Melt</span></td>
+          <td class="mono">&lt; 0.7 μm</td>
+          <td>同上；G-N2 的 hook-up 取气阀用膜片阀</td>
+        </tr>
+        <tr>
+          <td><b class="k">大宗气体（高纯）</b></td>
+          <td>G-N2、G-O2、G-Ar、G-H2、G-He、N2(f)、N2(c)、Ar(c)</td>
+          <td class="mono">SUS316L<br>TP-A / TP-S</td>
+          <td><span class="bdg bdg-t">BA</span></td>
+          <td class="mono">≥25A：4.5 μm<br>1/4″~3/4″：4.5 μm（TP-S 3.0 μm）</td>
+          <td>波纹管阀，SUS316L BA（含分支阀）</td>
+        </tr>
+        <tr>
+          <td><b class="k">厂务气体（一般）</b></td>
+          <td>CDA、PCDA、Vw、SA、BA、NG、O2-S</td>
+          <td class="mono">SUS304<br>TP-A</td>
+          <td><span class="bdg bdg-g">AP</span></td>
+          <td class="mono">≥25 μm</td>
+          <td>球阀，SUS304 无油（Oil free）</td>
+        </tr>
+        <tr>
+          <td><b class="k">Purge N2（钢瓶供）</b></td>
+          <td>施工/吹净用 N2</td>
+          <td class="mono">SUS316L EP<br>VOD（单熔）</td>
+          <td><span class="bdg bdg-ii">EP · Single Melt</span></td>
+          <td class="mono">&lt; 0.7 μm</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-line">出处：G02-4.0 §3.11 parts reference list（p16）；G02-2.8.3 §A Tube（p1）</p>
+
+  <h3>三条容易被忽略的附加约束<span class="src">2.8.3 / 4.0 §3.11</span></h3>
+  <div class="grid3">
+    <div class="card">
+      <b class="k">壁厚</b>
+      <p style="font-size:13px;color:var(--ink2);margin:6px 0 0">一律 SCH 5S；管径 ≥200A 用 SCH 10S；<b>NG（埋地）与液气管</b>用 SCH 20S。</p>
+    </div>
+    <div class="card">
+      <b class="k">压力上限</b>
+      <p style="font-size:13px;color:var(--ink2);margin:6px 0 0">不锈钢管与管件的使用压力<b>不超过 10 kg/cm²</b>。超过就要另做设计，不能照这份规范套。</p>
+    </div>
+    <div class="card">
+      <b class="k">材质证明</b>
+      <p style="font-size:13px;color:var(--ink2);margin:6px 0 0">出厂记录须符合 <b>JIS G 3459</b>，载明材料规格、熔钢号、化学成分（C/Si/Mn/P/S/Ni/Cr/Mo）、机械性质（屈服、抗拉、伸长）。</p>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>特气主管的弯管限制：</b>特殊气体管路若现场弯管，<b>曲率半径 R ≥ 100 mm</b>。小于这个值必须改用弯头，不能硬弯。（4.0 §3.4）
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section id="s3">
+  <h2><span class="no">03</span>管材、管件、阀门品牌参考清单</h2>
+  <p class="lead">这份名单是按「同一个零件，不同气体等级给不同厂家」排列的。注意 <b>YHMCO 只做 AP 级</b>，不能拿它报 EP 的料；<b>KOBE / PLYMOUTH 只出现在 VMB 的双熔 EP 管</b>。</p>
+
+  <h3>管材与管件<span class="src">4.0 附表 p17~p23</span></h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>零件</th><th>规格 / 材质</th><th>洁净等级</th><th>参考厂家</th><th>适用气体</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="4"><b class="k">直管</b><br><span class="mono">≥25A</span></td>
+          <td class="mono">SUS304 TP-A</td><td><span class="bdg bdg-g">AP</span></td>
+          <td>YHMCO（<b>仅 AP</b>）、KUZE、Valex、New Best、SUMINKIN、PRIMET</td>
+          <td>CDA、PCDA、Vw、SA、BA、vent、NG、O2-S</td>
+        </tr>
+        <tr>
+          <td class="mono">SUS316L TP-A 单熔</td><td><span class="bdg bdg-t">BA</span></td>
+          <td rowspan="2">KUZE、Valex、New Best、SUMINKIN、PRIMET</td>
+          <td>G-N2、N2(f)、N2(c)</td>
+        </tr>
+        <tr>
+          <td class="mono">SUS316L TP-A 单熔</td><td><span class="bdg bdg-ii">EP</span></td>
+          <td>P-N2、P-O2、P-Ar、P-H2、P-He、Purge N2</td>
+        </tr>
+        <tr>
+          <td class="mono">SUS316L TP-S 双熔</td>
+          <td><span class="bdg bdg-i">EP 双熔</span></td>
+          <td>KUZE、SUMIKIN</td>
+          <td>可燃气体、腐蚀性气体（HF、BCl3、HBr）</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><b class="k">盘管</b><br><span class="mono">Coil tube 1/4″~1/2″</span></td>
+          <td class="mono">SUS316L TP-S 单熔</td><td><span class="bdg bdg-i">EP</span></td>
+          <td>KUZE、SUMIKIN</td>
+          <td>BCl3、PH3、AsH3、WF6、DCS</td>
+        </tr>
+        <tr>
+          <td class="mono">Teflon FEP 1/4″~3/4″</td><td><span class="bdg bdg-g">PFA</span></td>
+          <td>YODOGAWA、PILLAR</td>
+          <td>CDA、SA、BA、Vw</td>
+        </tr>
+        <tr>
+          <td rowspan="2"><b class="k">焊制管件</b><br>三通 / 弯头 / 异径</td>
+          <td class="mono">SUS304 TP-A（AP）</td><td><span class="bdg bdg-g">AP</span></td>
+          <td>KUZE、PRIMET、Valex、New Best、FUJIKIN、JSK</td>
+          <td>CDA、PCDA、Vw、SA、BA、vent、NG、O2-S</td>
+        </tr>
+        <tr>
+          <td class="mono">SUS316L TP-A（BA / EP）</td><td><span class="bdg bdg-ii">BA / EP</span></td>
+          <td>同上</td>
+          <td>G-N2、N2(f)、N2(c)、P 级气体</td>
+        </tr>
+        <tr>
+          <td><b class="k">Micro 弯头 / 三通 / Gland</b></td>
+          <td class="mono">SUS316L 双熔 EP，Rmax 0.7 μm</td><td><span class="bdg bdg-i">EP 双熔</span></td>
+          <td>KITZ、CAJON、PRIMET、FUJIKIN</td>
+          <td>VMB / 气柜内特气配管</td>
+        </tr>
+        <tr>
+          <td><b class="k">VCR 垫片</b></td>
+          <td class="mono">镍垫片（带 retainer）<br>SUS316 垫片（带 retainer）</td>
+          <td>—</td>
+          <td>KITZ、CAJON、JSK、PRIMET、FUJIKIN</td>
+          <td>不锈钢垫片<b>仅限 CO、PH3</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="risk">
+    <b>VCR 三件必须同一厂家。</b>4.0 附表 p37 Note 1 原文：<span class="mono">"VCR fittings, such as gland, nut, gasket, shall be same maker."</span> 混牌是现场最常见的泄漏源——不同厂家的锥面角度公差累积后，靠扭力压不回来。
+  </div>
+
+  <h3>气体专用件品牌<span class="src">4.0 附表 p36（VMB）</span></h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>零件</th><th>规格 / 型号</th><th>参考厂家</th><th>备注</th></tr></thead>
+      <tbody>
+        <tr><td>二通膜片阀</td><td class="mono">SPECIAL GAS STICKS / PURGE GAS STICKS</td><td>FUJIKIN、KITZ、AP-TECH、MOTOYAMA</td><td>特气支与吹净支分开</td></tr>
+        <tr><td>三通双阀</td><td class="mono">SPECIAL GAS STICKS</td><td>FUJIKIN、KITZ、AP-TECH、MOTOYAMA</td><td>—</td></tr>
+        <tr><td>压力传感器</td><td>—</td><td>NAGANO、SETRA</td><td>—</td></tr>
+        <tr><td>数字压力表</td><td>—</td><td>NAGANO、SETRA</td><td>—</td></tr>
+        <tr><td>止回阀</td><td class="mono">6L-CW4-VR4</td><td>SWAGELOK</td><td>可燃 / 毒性气体</td></tr>
+        <tr><td>止回阀</td><td class="mono">6L-CW4-VR4-NE</td><td>SWAGELOK</td><td><b>仅 NH3</b></td></tr>
+        <tr><td>止回阀</td><td class="mono">6L-CW4-VR4-AF-P</td><td>SWAGELOK</td><td>腐蚀性气体</td></tr>
+        <tr><td>管材</td><td class="mono">SUS316L TP-S 双熔 EP，Rmax 0.7 μm</td><td>KOBE、KUZE、PLYMOUTH(USA)、FUJIKIN、SUMINKIN</td><td>Super Clean 要求</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<!-- ============ 04 ============ -->
+<section id="s4">
+  <h2><span class="no">04</span>气柜标准零件 18 项（Parts List-GC）</h2>
+  <p class="lead">这是气柜来料检验的唯一依据表。原文只有一页，没有型号，只有「参考厂家 + 材质 + 验收要点」。<b>第 6 项 Purifier 的材质栏与第 5 项完全重复，是原文件的问题，见 §09。</b></p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr><th class="c" style="width:38px">#</th><th style="width:150px">零件</th><th style="width:180px">参考厂家</th><th style="width:210px">材质</th><th>验收要点（原文）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="c">1</td><td><b class="k">Shelf</b> 瓶架</td><td class="na">—</td><td class="mono">Stainless steel</td><td>可配合钢瓶大小调整固定位置</td></tr>
+        <tr><td class="c">2</td><td><b class="k">Connector</b> 钢瓶接头</td><td class="mono">PARKER / UMC</td><td class="mono">SUS316L</td><td>各气体选用接头形式，详见「气瓶柜钢瓶接头选用基准表」</td></tr>
+        <tr><td class="c">3</td><td><b class="k">Gasket filter</b> 垫片过滤器</td><td class="mono">PALL / Entegris</td><td class="na">配合气种</td><td>配合气种选用</td></tr>
+        <tr><td class="c">4</td><td><b class="k">Excess flow sensor</b> 限流器</td><td class="mono">SWAGELOK, APTECH</td><td class="mono">SUS316L</td><td>在保障安全的设计下，选用<b>限流流量最大</b>的型号</td></tr>
+        <tr><td class="c">5</td><td><b class="k">Final filter</b> 终端过滤器</td><td class="mono">PALL / Entegris</td><td class="mono">疏水 PTFE 膜</td><td>① 颗粒去除 99.999999%；② 流量 &gt;100 SLPM</td></tr>
+        <tr><td class="c">6</td><td><b class="k">Purifier</b> 纯化器</td><td class="mono">Matheson / Entegris</td><td class="mono">疏水 PTFE 膜</td><td class="na">原表未给验收要点（材质栏疑套用第 5 项，见 §09）</td></tr>
+        <tr><td class="c">7</td><td><b class="k">Manual valve</b> 手动阀</td><td class="mono">AP-TECH / FUJIKIN</td><td class="mono">内部 SUS316L EP 双熔<br>底座 KEL-F</td><td>① 内漏 &lt;2×10⁻¹⁰ atm·cc/s；② Cv ≥0.3</td></tr>
+        <tr><td class="c">8</td><td><b class="k">Pneu. Valve</b> 气动阀</td><td class="mono">AP-TECH / FUJIKIN</td><td class="mono">内部 SUS316L EP 双熔<br>底座 KEL-F</td><td>① 内漏 &lt;2×10⁻¹⁰；② Cv ≥0.3；③ 控制气源 <b>60–90 psi</b></td></tr>
+        <tr><td class="c">9</td><td><b class="k">Vacuum generator</b> 真空发生器</td><td class="mono">APTECH / SWAGELOK</td><td class="mono">SUS316L</td><td>① 3/8″ 型；② N2 60 psi、40 SLPM 时真空度须达 <b>26 inHg</b></td></tr>
+        <tr><td class="c">10</td><td><b class="k">Check valve</b> 止回阀</td><td class="mono">AP-TECH / FUJIKIN</td><td class="mono">SUS316L EP 双熔</td><td>Cv ≥0.3</td></tr>
+        <tr><td class="c">11</td><td><b class="k">Pressure transducer</b> 压力传感器</td><td class="mono">SETRA / BROOKS / NAGANO</td><td class="mono">SUS316L EP</td><td>① 漏率 &lt;2×10⁻¹⁰；② 误差 &lt;0.25%；③ 输出 4–20 mA</td></tr>
+        <tr><td class="c">12</td><td><b class="k">Door louver</b> 门百叶</td><td class="na">—</td><td class="mono">Stainless steel</td><td>可调整进入柜内的气体流量，并具防尘功能</td></tr>
+        <tr><td class="c">13</td><td><b class="k">Regulator</b> 调压器</td><td class="mono">AP-TECH</td><td class="mono">内部 SUS316L EP 双熔<br>底座 KEL-F</td><td>① 漏率 &lt;2×10⁻¹⁰；② 调压位置须<b>垂直于盘面</b>且易操作；③ Cv &gt;0.3</td></tr>
+        <tr><td class="c">14</td><td><b class="k">Scale</b> 秤</td><td class="mono">TEMTECH / SETRA</td><td class="mono">不锈钢平台，底座密封</td><td>① 精度 0.1% FS；② 输出 4–20 mA；③ 抗电子信号干扰</td></tr>
+        <tr><td class="c">15</td><td><b class="k">Dual-IR</b> 双红外火焰侦测</td><td class="mono">Det-tronics / Honeywell</td><td class="mono">PM-5MP (IR2)</td><td>能侦测 <b>H2 与 SiH4</b> 火焰，并有效避免闪光误动作</td></tr>
+        <tr><td class="c">16</td><td><b class="k">Emergency shut off valve</b> 紧急切断阀</td><td class="mono">TOMOE / KOMYO</td><td class="na">—</td><td>① 利用弹簧力自行动作；② 阀件气源 <b>70–120 psi</b></td></tr>
+        <tr><td class="c">17</td><td><b class="k">PLC</b></td><td class="mono">SIEMENS</td><td class="mono">S7-315-2DP</td><td>需提供满足报警信号需求的点数</td></tr>
+        <tr><td class="c">18</td><td><b class="k">Touch Panel</b> 触摸屏</td><td class="na">原表未填<br>2.8.1 推荐 HAKKO</td><td class="na">—</td><td>中/英文界面；含工艺流程图、手写板、报警清单、功能设定；旁设 F1~F7 快捷键</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-line">出处：Parts List-GC.pdf（1 页）；第 18 项补充自 G02-2.8.1 §J/K</p>
+
+  <div class="note">
+    <b>限流器（第 4 项）选型的真实含义：</b>原文写「选用限流流量最大的型号」，意思是<b>在能保证安全切断的前提下，尽量选阻流最小的规格</b>。选小了会限制正常供气流量，选大了失去保护意义——这一步必须用该气体在最大供气工况下的流量去对，不能按惯性拍一个。
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section id="s5">
+  <h2><span class="no">05</span>随气体变化的零件型号（Type 1 ~ 5）</h2>
+  <p class="lead">18 项里有 12 项是全型通用的固定型号，真正需要按气体逐一确认的只有 4 项：<b>钢瓶接头、限流器、压力传感器量程、调压器型号</b>。下面把这两类拆开。</p>
+
+  <h3>A. 全型通用（型号固定，不随气体变）<span class="src">4.0 附表 p24~p35</span></h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>零件</th><th>型号</th><th>厂家</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>限流器</td><td class="mono">6LFV4VR47525</td><td>SWAGELOK</td><td>部分气体标 NONE（不需装）</td></tr>
+        <tr><td>气体过滤器</td><td class="mono">WG3NS2RR2</td><td>INTEGRIS</td><td>个别气体标 N/A</td></tr>
+        <tr><td>垫片过滤器</td><td class="mono">WGPM0GGG2</td><td>INTEGRIS</td><td>部分气体标 NONE</td></tr>
+        <tr><td>手动阀 / 气动阀（HP、LP）</td><td class="mono">—</td><td>FUJIKIN</td><td>三处均为 FUJIKIN，无第二家</td></tr>
+        <tr><td>真空发生器</td><td class="mono">VG4-6F4</td><td>SWAGELOK</td><td>—</td></tr>
+        <tr><td>止回阀</td><td class="mono">6LCW4VR4</td><td>SWAGELOK</td><td>NH3 与腐蚀气另有专用型（见 §03）</td></tr>
+        <tr><td>低压压力传感器</td><td class="mono">-14.7 ~ 100 psig</td><td>SETRA</td><td>全型统一</td></tr>
+        <tr><td>安全泄压阀</td><td class="mono">SS-4CA-VCR-150</td><td>SWAGELOK</td><td>设定 150 psig</td></tr>
+        <tr><td>紧急切断阀</td><td class="mono">VS100MARK2</td><td>TOMOE / KOMYO</td><td>—</td></tr>
+        <tr><td>差压表</td><td class="mono">FR51HVT500D</td><td>YAMAMOTO / NAGANO</td><td>监视柜内负压</td></tr>
+        <tr><td>差压开关</td><td class="mono">MS61LV20-120</td><td>YAMAMOTO / NAGANO</td><td>负压丧失报警</td></tr>
+        <tr><td>PLC</td><td class="mono">S7-315-2DP</td><td>SIEMENS</td><td>Profibus 连触摸屏与 SCADA</td></tr>
+        <tr><td>Pigtail 软管</td><td class="mono">SUS316L EP 双熔</td><td>SUMIKIN / KUZE / KOBE</td><td>须符合 JIS G 3459；钢瓶侧 <b>60 cm</b>、N2 瓶侧 <b>80 cm</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>B. 随气体变化（必须逐一核对）<span class="src">4.0 附表 p24~p35</span></h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:130px">项目</th>
+          <th>Type 1（易燃液化）</th>
+          <th>Type 2（易燃压缩）</th>
+          <th>Type 3（腐蚀液化）</th>
+          <th>Type 4（腐蚀压缩）</th>
+          <th>Type 5（惰性液化）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b class="k">代表气体</b></td>
+          <td>SiH2Cl2、NH3、C4F6、CH2F2、CH3F</td>
+          <td>SiH4、0.7% AsH3/H2、5% B2H6/N2、1% PH3/H2、CO</td>
+          <td>HBr、BCl3、HCl、SO2</td>
+          <td>NF3、NO、F2/Ar/Ne、SiF4</td>
+          <td>CO2</td>
+        </tr>
+        <tr>
+          <td><b class="k">钢瓶规格</b></td>
+          <td class="mono">10 L / 47 L</td>
+          <td class="mono">47 L</td>
+          <td class="mono">10 L / 47 L</td>
+          <td class="mono">47 L</td>
+          <td class="mono">47 L</td>
+        </tr>
+        <tr>
+          <td><b class="k">瓶内压力</b></td>
+          <td class="mono">7 / 114 / 15 / 232 / 140 psi</td>
+          <td class="mono">1260 / 1800 / 1350 / 1350 / 1420 psi</td>
+          <td class="mono">320 / 4.4 / 613 / 34 psi</td>
+          <td class="mono">1300 / 1000 / 1000 / 800 psi</td>
+          <td class="mono">830 psi</td>
+        </tr>
+        <tr>
+          <td><b class="k">钢瓶接头<br><span class="mono" style="font-size:11px">EWAL</span></b></td>
+          <td class="mono">JIS 22 L / JIS 22 R</td>
+          <td class="mono">JIS 22 L；AsH3 混合气用 <b>DISS-632</b></td>
+          <td class="mono">JIS 22 L / 26 R / 26 R / 26 R</td>
+          <td class="mono">DISS-CGA640 / JIS 22 R / <b>CGA679</b> / JIS 22 R</td>
+          <td class="mono">DISS-CGA716</td>
+        </tr>
+        <tr>
+          <td><b class="k">高压 PT 量程</b></td>
+          <td class="mono">-14.7 ~ 100 / 250 psig</td>
+          <td class="mono">-14.7 ~ 2000 / 3000 psig</td>
+          <td class="mono">-14.7 ~ 100 / 1000 psig</td>
+          <td class="mono">-14.7 ~ 2000 / 1000 psig</td>
+          <td class="mono">-14.7 ~ 1000 psig</td>
+        </tr>
+        <tr>
+          <td><b class="k">调压器<br><span class="mono" style="font-size:11px">AP-TECH</span></b></td>
+          <td class="mono">AP1402TSHMA / AP1410T SHM / AP1402T SMA / AP1410T SM</td>
+          <td class="mono">AP1402TSHMA / AP1410T SMVS / AP1410T SHM</td>
+          <td class="mono">AP1402TSHMA / AP1410T SMVS / AP1410T SHM</td>
+          <td class="mono">AP1410T SM / AP1510T SM / AP1510T SHM</td>
+          <td class="mono">AP1410T SM / AP1402T SMA</td>
+        </tr>
+        <tr>
+          <td><b class="k">纯化器</b></td>
+          <td class="mono">NONE</td>
+          <td class="mono">NONE</td>
+          <td class="mono">INTEGRIS</td>
+          <td class="mono">INTEGRIS</td>
+          <td class="mono">NONE</td>
+        </tr>
+        <tr>
+          <td><b class="k">秤</b></td>
+          <td class="mono">SETRA 3211300P1110NN</td>
+          <td class="mono">SETRA 3211300P1110NN</td>
+          <td class="mono">SETRA 3211300P1110NN</td>
+          <td class="mono">NONE</td>
+          <td class="mono">SETRA</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="warn">
+    <b>型号里的字母是有意义的，不能互换。</b>AP1402 是<b>双级</b>、AP1410 / AP1510 是<b>单级</b>；后缀 <span class="mono">T</span> 表示带表、<span class="mono">S</span> / <span class="mono">SM</span> 为不同膜片与阀座组合、<span class="mono">H</span> 为高压型、<span class="mono">A</span> 为特规。2.8.3 §K 另有一条硬规定：<b>B2H6 必须用双级调压器</b>（推荐 AP1700 系列）。
+  </div>
+
+  <div class="note">
+    <b>液气与压缩气的调压器 Cv 要求不同：</b>压缩气 Cv ≥0.09、液化气 Cv ≥0.45（均不含 BSGS）；<b>低蒸气压气体（&lt;30 psi）须用负压型调压器</b>。这条和第 13 项「Cv &gt;0.3」并不冲突——0.3 是零件通用门槛，0.09 / 0.45 是分型要求。
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section id="s6">
+  <h2><span class="no">06</span>气柜类型与必备安全装置矩阵</h2>
+  <p class="lead">这张表决定了「这台柜子要不要装洒水、要不要装火焰侦测」。<b>惰性气体柜（Type 5 / 6）除了 EMO、远程切断、柜体、排风之外，其余全部 N/A</b>——这是最容易被过度配置或漏配的地方。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:210px">Cabinet Type</th>
+          <th class="c">Local<br>EMO</th>
+          <th class="c">Remote<br>S/D</th>
+          <th class="c">Enclosure</th>
+          <th class="c">Exhaust</th>
+          <th class="c">Sprinkler</th>
+          <th class="c">Flame<br>Detector</th>
+          <th class="c">Temp.<br>Sensor</th>
+          <th class="c">ERS</th>
+          <th class="c">Shut-boy</th>
+          <th class="c">ESOV</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b class="k">Type-1</b> 易燃 · 液化源</td>
+          <td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td>
+          <td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td>
+        </tr>
+        <tr>
+          <td><b class="k">Type-2</b> 易燃 · 压缩</td>
+          <td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td>
+          <td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td>
+        </tr>
+        <tr>
+          <td><b class="k">Type-3</b> 腐蚀 · 液化源</td>
+          <td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td>
+          <td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td>
+        </tr>
+        <tr>
+          <td><b class="k">Type-4</b> 腐蚀 · 压缩</td>
+          <td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td>
+          <td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td>
+        </tr>
+        <tr>
+          <td><b class="k">Type-5</b> 惰性 · 液化源</td>
+          <td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c na">N/A</td>
+          <td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td>
+        </tr>
+        <tr>
+          <td><b class="k">Type-6</b> 惰性 · 压缩</td>
+          <td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c ok">Yes</td><td class="c na">N/A</td>
+          <td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td><td class="c na">N/A</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-line">出处：氣瓶櫃安全裝置表.pdf（安全装置分类矩阵，与 2.8.1 Safety 段互为补充）</p>
+
+  <div class="grid2">
+    <div class="card">
+      <b class="k">装置缩写对照</b>
+      <ul class="tight">
+        <li><b>Local EMO</b> — 柜前紧急停止按钮</li>
+        <li><b>Remote S/D</b> — 远程切断（SCADA）</li>
+        <li><b>Enclosure</b> — 柜体包容（第二层）</li>
+        <li><b>Exhaust</b> — 排风（含风门）</li>
+        <li><b>Sprinkler</b> — 洒水头（仅易燃柜）</li>
+        <li><b>ERS</b> — 紧急排气系统</li>
+        <li><b>Shut-boy</b> — 防爆抑爆装置</li>
+        <li><b>ESOV</b> — 紧急切断阀</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b class="k">2.8.1 补充的硬性规定</b>
+      <ul class="tight">
+        <li>洒水头额定温度 <b>165 °F / 74 °C</b>，须加保护笼，规格符合 <b>FM</b></li>
+        <li>双 IR 火焰侦测须 <b>FM 认证</b></li>
+        <li>防火风门须<b>防爆型</b>，开闭可与 SCADA 联锁</li>
+        <li><b>SiH4 柜</b>两瓶之间须加隔板（1100 mm 宽柜）</li>
+        <li>Type 1~4 须在两侧盘面设<b>高压测漏阀</b>（钢瓶全压 &lt;100 psig 者可免）</li>
+        <li>出口阀须具备 <b>LOTO</b> 功能，推荐 Aptech AP 4657 系列</li>
+        <li>所有柜体（含 SiH4 BSGS 瓶架）须纳入<b>接地</b>范围</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section id="s7">
+  <h2><span class="no">07</span>施工关键注意事项</h2>
+  <p class="lead">以下按施工时序排列，全部来自《氣體施工配管及檢測規範 G02-4.0》与《廠務發包說明》正文，数字均为原文值。这份规范是 38 页的<b>作业级</b>文件——它管的不是「设计对不对」，而是「你有没有资格动手、手怎么动、动完怎么证」。</p>
+
+  <h3>7.1 施工前：没这三样东西不能开工</h3>
+  <ol class="steps">
+    <li>
+      <h4>人员与文件资格</h4>
+      <p>须提出「组织表」「施工计划书」，指派<b>专职联络人、工安人员、品检人员</b>并经业主认可；自动熔接机等设备入厂前须经工安部门检查合格。密封接头内<b>不得接线</b>或当接线盒使用。</p>
+    </li>
+    <li>
+      <h4>施工申请与明火管制</h4>
+      <p>依规定提「管制类施工申请单」，经监工与设备管理部门同意。明火须另提「明火申请单」、火警系统离线申请单、铣孔申请单；<b>MTTW 明火督导员须全程在场</b>，否则严禁明火作业。</p>
+    </li>
+    <li>
+      <h4>洁净环境</h4>
+      <p>无尘室未完成前，承商须<b>自组 clean booth</b> 并经 QA 检定合格，<b>clean booth 未完成前禁止焊接</b>；现场须铺 PVC 布并随时更换。作业区须排除易燃物，配置灭火器材与防火毯。</p>
+    </li>
+    <li>
+      <h4>材料进场检验</h4>
+      <p>核对出货明细的材质、尺寸、规格、数量；目视检查污损锈蚀；确认出厂记录符合 <b>JIS G 3459</b>（含熔钢号、化学成分、机械性质）。库房须每日检查，保持干燥，材料分类标示建档。</p>
+    </li>
+  </ol>
+
+  <h3>7.2 切管与倒角：全程朝下吹，绝不干切</h3>
+  <div class="card">
+    <ul class="tight">
+      <li>切管一律用自动或手动切管器，<b>所有作业在地面完成，严禁在管架上直接切</b>。</li>
+      <li>刀片须与管件垂直，握紧把手来回旋转 <b>1/2 圈</b>即可切断；用力过猛会造成歪斜或车牙，须重做。</li>
+      <li><b>切口朝下</b>，同时以高洁净 N2 冲吹（N2 须经 <b>removal rating ≥0.003 μm</b> 的过滤器）。</li>
+      <li>倒角用导角刀或锉刀：<b>1″ 以下用倒角机，1″ 以上用锉刀</b>；须检查切面是否垂直，否则重切。</li>
+      <li>倒角时在管的<b>另一端</b>以 N2 <b>15 L/min</b> 冲吹；完成后以 15 L/min <b>来回 5 次</b>不间断吹除粉尘。</li>
+      <li>不能立即焊接的，切口须以<b>管帽 + 塑料带双层包装</b>。</li>
+    </ul>
+  </div>
+  <div class="risk">
+    <b>最容易被跳过的一步：</b>导角后须检视管内有无刮伤。有刮伤要从「尺寸测量」整段重做，不能局部修。现场为了赶进度常常只吹不检，这是后续 particle 测试超标的头号原因。
+  </div>
+
+  <h3>7.3 焊接：试片不过，整批不许焊</h3>
+  <div class="grid2">
+    <div class="card">
+      <b class="k">试片合格标准（t = 管壁厚）</b>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>检查项目</th><th>合格标准</th></tr></thead>
+          <tbody>
+            <tr><td>内焊道幅度</td><td class="mono">2t ~ 2.5t</td></tr>
+            <tr><td>外焊道幅度</td><td class="mono">2.5t ~ 3t</td></tr>
+            <tr><td>内外焊道高度</td><td class="mono">10% t</td></tr>
+            <tr><td>内外焊道偏移量</td><td class="mono">≥10% t（原文如此，见 §09）</td></tr>
+            <tr><td>中心度偏移量</td><td class="mono">≥10% t（同上）</td></tr>
+            <tr><td>内焊道颜色变化</td><td>目视<b>完全观察不到</b></td></tr>
+            <tr><td>外焊道颜色变化</td><td>尽可能不要差异太大</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <b class="k">内吹氩气流量（按管径）</b>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>管径</th><th>流量 (L/min)</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">1/4″ ~ 1/2″</td><td class="mono">10 ~ 15</td></tr>
+            <tr><td class="mono">3/4″ ~ 40A</td><td class="mono">15 ~ 30</td></tr>
+            <tr><td class="mono">50A ~ 80A</td><td class="mono">30 ~ 50</td></tr>
+            <tr><td class="mono">100A 以上</td><td class="mono">50 以上</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink3);margin:8px 0 0">背覆气须用施工专用 <b>Ar(c)</b>，经 Purge box 引接，严禁改用其他 Ar 系统。</p>
+    </div>
+  </div>
+  <ul class="tight">
+    <li>同一规格、同一制造商的不同批次，因质量可能不同，<b>须视为不同材料分别做试片</b>。</li>
+    <li>先做<b>平焊</b>试片，合格后才能做<b>对焊</b>试片；全程戴无尘手套。</li>
+    <li>试片与「焊接参数纪录表」交 QA 存档，<b>当日工作结束前不得私自更改焊接参数</b>；未获 QA 认可不得正式焊接。</li>
+    <li>点焊：50A 以下按四象限、<b>每象限不超过 3 点</b>；50A 以上<b>不超过 8 点</b>；<b>点焊时 Purge 不可中断</b>，且「不可焊透」。</li>
+    <li>点焊氧化物以钢刷去除 + IPA 擦拭 + 无尘胶带封住；焊道宽度标准 <b>2.0 ~ 10.0 mm</b>。</li>
+    <li>容许断面错位量：<b>肉厚的 20%</b>（原文表按肉厚分档，统一填 20%）。</li>
+    <li>配管开口：自动焊为 <b>I 型</b>；管厚 ≥SCH10S 须填料者用 <b>V 型</b>。</li>
+    <li>手焊仅用于 <b>150A SCH10S 以上</b>；填料：SUS304 用 <b>Y308</b>、SUS316L 用 <b>Y316L</b>。</li>
+    <li>焊接过程中须持续确认 <b>Ar(c) 存量</b>，防止供气中断（钢瓶存量少于 1/10 建议更换）。</li>
+    <li>焊道氧化部分以不锈钢刷去除，纯水 + IPA 洗净，再以 N2 喷枪除尘。</li>
+  </ul>
+  <p class="src-line">自动熔接机参考机型：ARC 107 / 207 / 217 / 307；CAJON D100 / D75 / M100 / M200；POLY PS254 / PS204</p>
+
+  <h3>7.4 接头配接：圈数是硬规定</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>接头型式</th><th>上紧方法</th><th>要点</th></tr></thead>
+      <tbody>
+        <tr><td><b class="k">VCR</b></td><td>手紧螺帽 → 签字笔划线 → 扳手再转 <b>1/8 圈</b></td><td>确认管路无弯曲变形</td></tr>
+        <tr><td><b class="k">Swagelok</b></td><td>内牙直接插入固定 → 手紧 → 划线 → 扳手转 <b>1 1/4 圈</b></td><td>确认管路无弯曲变形</td></tr>
+        <tr><td><b class="k">NPT</b></td><td>锁紧后以胶带密封</td><td>—</td></tr>
+        <tr><td><b class="k">法兰</b></td><td>内部须有垫片，先确认无缺口变形，<b>螺丝须全部锁上</b></td><td>所有法兰螺丝须加垫圈（washer）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-line">出处：4.0 §3.3；发包说明 4.4.12</p>
+  <div class="note">
+    安装组合式阀件时，<b>阀体可拆卸端须装在入口侧</b>——否则二次施工时容易误拆阀体本体，把整颗阀报废。
+  </div>
+
+  <h3>7.5 管路布置与穿墙穿板</h3>
+  <div class="card">
+    <ul class="tight">
+      <li><b>固定间距</b>：2″（含）以下<b>每 1 m</b> 一个固定点；大于 2″ <b>每 2 m</b> 一个。</li>
+      <li>弯管曲率半径 <b>R ≥ 100 mm</b>。</li>
+      <li>穿墙穿孔后<b>立即做完整防水填缝</b>，避免单面填缝破损；每日巡检穿墙盲封，破损即修。</li>
+      <li>穿越不同<b>防火区域</b>须做防火填塞，工法材料遵循 <b>FM / UL / NFPA / CNS</b>，并送审同意。</li>
+      <li>穿越洁净室楼板或隔间板，须在<b>两侧</b>做气密措施；所用硅胶须为 <b>Low out-gassing</b> 材料：<b>SILOXAN D4~D10 &lt; 130 ppm、D4~D20 &lt; 270 ppm</b>。</li>
+      <li>所有支撑、螺栓与墙面地面之间的空隙须填缝剂填塞，<b>颜色与器具相符</b>。</li>
+      <li>C 型钢用万用夹具，须搭配<b>防滑脱舌片</b>；C 型钢护套须上胶防脱落。</li>
+      <li>管线遇动线须加可承受人员走动的<b>铁板防护</b>。</li>
+      <li>管路标示<b>每 2.4 m 一张</b>，上下两面都要标。</li>
+      <li>设备摆放不得阻挡动线，通道至少预留 <b>&gt;1.3 m</b>。</li>
+    </ul>
+  </div>
+
+  <h3>7.6 Tie-in：全套文件里风险最高的作业</h3>
+  <ol class="steps">
+    <li><h4>离线与检讨</h4><p>Tie in 至已上线系统须<b>事先申请系统离线</b>，并经 <b>SRPP</b> 检讨，避免误动作影响其他系统。</p></li>
+    <li><h4>现场隔离</h4><p>设安全围篱与标示挂牌；会同设备管理部门现场确认衔接点后标示，并以胶带固定阀件 handle，防止误开。</p></li>
+    <li><h4>确认</h4><p>确认待接管路已用 N2 小量 purge、确认衔接点设备阀已紧闭、挂牌正确。</p></li>
+    <li><h4>开盖</h4><p><b>Cap 微微松开</b>，提高警觉确认有无气体流出或异味；有异常立即反向上紧并通报。<b>严禁一人独自作业。</b></p></li>
+    <li><h4>接管与初测</h4><p>旋开 Cap 后旋紧 Tie in，以测漏液测试；泄漏则更换<b>新 Gasket</b> 重接。</p></li>
+    <li><h4>He 测漏</h4><p>移除 N2(c) purge 管，用 He 测漏机抽真空至标准，再对衔接点喷 He 观察读数；若上升，破真空、充正压、拆开换新 Gasket，重做测漏液 + He 测漏。</p></li>
+    <li><h4>挂牌与记录</h4><p>贴「测试完成」标签，填写《气体管路施工品质检测记录表》。</p></li>
+  </ol>
+  <div class="risk">
+    <b>防护与距离：</b>接危害性流体已供应系统时，须配<b>正压式空气呼吸面罩、乙级防护衣、防护手套、安全帽、安全带</b>。「狭窄空间」认定：tie in 点与隔离阀把手距离 <b>≤3 cm</b>，或手工具拆装有妨碍/误触之虞——此时把手须用<b>阀盖保护</b>，或以胶带（束带）固定。
+  </div>
+
+  <h3>7.7 吹净（Purge）与拆管</h3>
+  <div class="grid2">
+    <div class="card">
+      <b class="k">Purge 五条铁律</b>
+      <ul class="tight">
+        <li>只用 <b>N2(c)</b> 施工专用氮气，严禁使用其他 N2 系统；Purge box 平时上锁，由公用部门管制，申请后始可使用。</li>
+        <li>N2(c) 须经调压阀降至 <b>≤5 kg/cm²</b> 才可 purge（调压阀由施工厂商自备，装在 Purge box 引接处）。</li>
+        <li>吹净现场须设<b>氧气浓度侦测器</b>；大量 purge 时排气端加<b>消音器</b>并把排气口引至室外。</li>
+        <li>开关任何阀件前须<b>知会监工并获同意</b>；实气 purge 由业主操作，厂商不得擅自操作气体系统阀件。</li>
+        <li>顺序：保压 → He 测漏 → 连续 purge → cycle purge。</li>
+      </ul>
+    </div>
+    <div class="card">
+      <b class="k">拆管的四条底线</b>
+      <ul class="tight">
+        <li>设备权责单位先<b>关气源并 purge</b>，确认干净后才通知厂商施作。</li>
+        <li>拆除须会同设备经管或工程经办人员同意。</li>
+        <li>改管须<b>先拆旧管、先将原控制阀出口端盲封</b>，才可配新管。</li>
+        <li>旧管未完全拆除前<b>严禁擅离现场</b>；非暂离不可时，须确认出口端已盲封并标示警示。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>7.8 气柜与 VMB 本体安装要点</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:130px">项目</th><th>气柜（GC）</th><th>VMB / VMP</th></tr></thead>
+      <tbody>
+        <tr><td><b class="k">柜体</b></td><td>3 mm 钢、全焊接、环氧象牙白</td><td>不锈钢 3 mm、环氧象牙白</td></tr>
+        <tr><td><b class="k">视窗</b></td><td>安全玻璃 <b>300 × 300 mm</b></td><td>安全玻璃 <b>1000 × 500 mm</b></td></tr>
+        <tr><td><b class="k">外形尺寸</b></td><td>H 2100 × D 650（C2H2 用 700）× W 900 / 1100 / 1300<br>3 瓶 = 1100、2 瓶 = 900（Type 5/6）</td><td>Type1/2：1100 × 750 × 300<br>Type3：660 × 700 × 300</td></tr>
+        <tr><td><b class="k">盘面口径</b></td><td>元件 <b>1/4″</b>；隔离阀之后（含主管与出口阀）升为 <b>3/8″</b></td><td>同左</td></tr>
+        <tr><td><b class="k">气源管色</b></td><td>红 = AV1~AV3；白 = AV4~AV6；绿 = AV7、AV1N~AV3N、AV1H~AV2H</td><td>红手柄 = 特气阀；蓝手柄 = purge N2 阀</td></tr>
+        <tr><td><b class="k">出口端</b></td><td>出口阀开关不到位须<b>报警并回传 SCADA</b></td><td>所有出口以<b>金属 CAP</b> 封；安装前管内充 N2</td></tr>
+        <tr><td><b class="k">EMO</b></td><td>—</td><td>含气动 + 电磁阀，提供 <b>DO 接点</b>、可远程；按钮<b>加护盖</b>、高度 <b>&lt;1.5 m</b></td></tr>
+        <tr><td><b class="k">断路器</b></td><td>每柜控制箱内须设</td><td>Type1~3 与 Type4：<b>≤3 A</b>；Type1-1 与 Type4-1：<b>≤6 A</b></td></tr>
+        <tr><td><b class="k">气动阀</b></td><td>—</td><td>控制须用<b>双线圈</b>；Type1-1（GeH4 8 支）与设备端连动，接点为 <b>A 接点（常关）</b></td></tr>
+        <tr><td><b class="k">火焰侦测</b></td><td>易燃柜装 Dual-IR</td><td><b>SiH4 VMB / MVMB 必装</b> Dual-IR，可联锁关 VMB 进口或上游出口气动阀</td></tr>
+        <tr><td><b class="k">负压</b></td><td>—</td><td>须装排风（含风门）与<b>差压表</b>，确认柜内保持负压；负压表为负压量程</td></tr>
+        <tr><td><b class="k">秤</b></td><td>秤体高度 <b>&lt;5 cm</b>，防水型</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src-line">出处：G02-2.8.1（p1~p4）、G02-2.8.2（p1~p4）</p>
+
+  <div class="warn">
+    <b>加热与双层，本项目另有规定：</b>发包说明备注 2、6 写明——<b>SiH4 sub-main 采双层管（Double tube）</b>并装负压 sensor 回传 SCADA；<b>BCl3 / PH3 / DCS / BF3 的 sub-main 用 Coil tube</b>；低蒸气压气体（SiCl4、DCS、HF 等）新设气柜须<b>附加加热毯</b>，并设置盘面管路加热及信号。这三条不在 2.8.x 正文里，只在发包说明的备注，最容易漏。
+  </div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section id="s8">
+  <h2><span class="no">08</span>测试合格标准：五个数字定生死</h2>
+  <p class="lead">所有管路都要过持压、测漏、水分、微粒子四关，全部合格才能验收。测试报告须汇总为「测试报告总表 + 品质检查单（QA 巡检表）+ 各项测试数值」，作为<b>送气依据</b>。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:120px">测试</th><th>方法 / 条件</th><th style="width:250px">合格标准</th><th style="width:110px">依据</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b class="k">通气试验</b></td>
+          <td>管源头以 N2(c) 充入 <b>5~7 kg/cm²</b>，另一人在末端确认流通；<b>此时管路不得与设备连接</b></td>
+          <td>管路配置无误、起末端为同一管线</td>
+          <td class="mono">4.2</td>
+        </tr>
+        <tr>
+          <td><b class="k">气密（保压）</b></td>
+          <td>N2(c) 充至 <b>7.5~8.5 kg/cm²</b>（≥ 实际供气压力 1.1 倍），持压 <b>1 小时</b>；用圆盘压力计 + 温度计记录</td>
+          <td><b>ΔP &lt; 0.2 kg/cm²</b><br><span class="mono" style="font-size:11.5px">P1C=(T2+273)(P1+1.033)/(T1+273)−1.033</span></td>
+          <td class="mono">4.3</td>
+        </tr>
+        <tr>
+          <td><b class="k">氦测漏</b></td>
+          <td>He 测漏机<b>提前热机 30 分钟</b>，本底达 <b>2×10⁻¹⁰ atm·cc/s</b> 才可开始；对焊道与接头喷 He，两人配合（喷枪 / 读值）</td>
+          <td><b>&lt; 1×10⁻⁹ atm·cc/s</b></td>
+          <td class="mono">4.4</td>
+        </tr>
+        <tr>
+          <td><b class="k">微粒子</b></td>
+          <td>压力 <b>40~100 psi（2~5 kg/cm²，最高不超 8）</b>；热机 10 分钟并清洁光镜；每 10 分钟印一次，连续 30 分钟测 3 次取平均</td>
+          <td><b>≤0.1 μm：≤10 pcs</b><br><b>&gt;0.1 μm：0 pcs</b></td>
+          <td class="mono">4.6</td>
+        </tr>
+        <tr>
+          <td><b class="k">水分 / 露点</b></td>
+          <td>先做气源背景值采样；接露点机读取；未达标则重新 N2 purge 后再测</td>
+          <td>Bulk <b>&lt;50 ppb</b>；Purified <b>&lt;10 ppb</b>；Special <b>&lt;10 ppb</b></td>
+          <td class="mono">4.7</td>
+        </tr>
+        <tr>
+          <td><b class="k">管路吹净</b></td>
+          <td>N2(c) 充至 <b>5~7 kg/cm²</b> → 关进气 → 开出口泄至 <b>2 kg/cm²</b>，<b>重复 20 次以上</b></td>
+          <td>—</td>
+          <td class="mono">4.5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <b class="k">保压与最小吹净时数（Bulk / General 主管）</b>
+      <div class="tbl-wrap" style="margin:8px 0 0">
+        <table>
+          <thead><tr><th>系统</th><th class="c">保压</th><th class="c">最小 purge</th><th class="c">Particle</th><th class="c">Moisture</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">P-N2 / P-Ar / P-O2 / P-He</td><td class="c mono">24 h</td><td class="c mono">3 h</td><td class="c ok">●</td><td class="c ok">●</td></tr>
+            <tr><td class="mono">G-N2 / N2(f) / N2(c) / Ar(w)</td><td class="c mono">24 h</td><td class="c mono">2 h</td><td class="c ok">●</td><td class="c ok">●</td></tr>
+            <tr><td class="mono">NG</td><td class="c mono">24 h</td><td class="c mono">2 h</td><td class="c ok">●</td><td class="c na">—</td></tr>
+            <tr><td class="mono">CDA</td><td class="c mono">24 h</td><td class="c mono">1 h</td><td class="c ok">●</td><td class="c ok">●</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--ink3);margin:8px 0 0">He 测漏为全项必做；特气（Special gas）吹净时数另见《氣體管路測試檢驗標準》，4.0 只列表未给值。</p>
+    </div>
+    <div class="card">
+      <b class="k">测试机具参考型号</b>
+      <ul class="tight">
+        <li><b>保压</b> — 圆盘压力计 + 温度计 / 保压纪录器</li>
+        <li><b>Particle counter</b> — PMS</li>
+        <li><b>He 测漏</b> — HLT160</li>
+        <li><b>露点 D.P.</b> — Tracer、MIS2</li>
+        <li><b>O2</b> — Deltaf</li>
+      </ul>
+      <p style="font-size:12.5px;color:var(--ink3);margin:8px 0 0">H2 与 O2 管路做微粒子测试须用<b>防爆型机台</b>；雷射光学头 REF 值须 <b>≥5.9</b>。</p>
+    </div>
+  </div>
+
+  <div class="warn">
+    <b>两个例外要记住：</b>① <b>PCDA</b> 操作压力 9.0 kg/cm² 高于厂内 N2(c) 的 8.5，气密测试须改用 <b>PCDA 实际压力</b>；② 保压气体压力<b>不得大于管路组件最大容许值（10 kg/cm²）</b>——这两条互相牵制，做 PCDA 时要单独出一份测试方案。
+  </div>
+
+  <h3>氢气管路的特殊处理<span class="src">4.0 §3.5</span></h3>
+  <div class="card">
+    <p style="margin:0;font-size:13.5px;color:var(--ink2)">通过测漏试验后，须用<b>不含油的氮气（含氧量 &lt;0.5%）</b>吹驱干燥。若不立即投入运行，宜充入干燥氮气，保持内压 <b>0.12~0.15 MPa（绝对压力）</b>的干燥状态密封；否则须重新吹驱干燥。</p>
+  </div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section id="s9">
+  <h2><span class="no">09</span>交叉核对发现的 6 处规格矛盾</h2>
+  <p class="lead">同一套文件里，同一个参数在不同文件写了不同值。这些不是笔误级别的小事——直接影响选型、报价和验收判定。逐条列出，给出建议取值。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th class="c" style="width:44px">#</th><th style="width:150px">参数</th><th>文件 A 的说法</th><th>文件 B 的说法</th><th style="width:220px">建议</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="c">1</td>
+          <td><b class="k">终端过滤器效率</b></td>
+          <td>Parts List-GC：颗粒去除 <b>99.999999%</b>（8 个 9）</td>
+          <td>2.8.3 §L：<b>99.9999999%</b>（9 个 9），0.003 μm</td>
+          <td><span class="bdg bdg-ii">取严</span> 按 9 个 9 采购，报价差约一个数量级</td>
+        </tr>
+        <tr>
+          <td class="c">2</td>
+          <td><b class="k">紧急切断阀气源</b></td>
+          <td>Parts List 第 16 项：<b>70–120 psi</b></td>
+          <td>4.0 附表 p24 / 2.8.3 §N：<b>80–120 psig</b></td>
+          <td><span class="bdg bdg-ii">取严</span> 按 80–120 设计厂务仪表气</td>
+        </tr>
+        <tr>
+          <td class="c">3</td>
+          <td><b class="k">调压器 Cv</b></td>
+          <td>Parts List 第 13 项：<b>Cv &gt; 0.3</b></td>
+          <td>2.8.3 §K：压缩气 <b>≥0.09</b>、液化气 <b>≥0.45</b>（不含 BSGS）</td>
+          <td><span class="bdg bdg-t">分类取</span> 按气体状态分档，不能一律 0.3</td>
+        </tr>
+        <tr>
+          <td class="c">4</td>
+          <td><b class="k">纯化器材质</b></td>
+          <td>Parts List 第 6 项：<b>疏水 PTFE 膜</b>（与第 5 项过滤器完全同文）</td>
+          <td>无其他文件佐证；5.3 品管表亦未提</td>
+          <td><span class="bdg bdg-r">须澄清</span> 疑为套用模板。纯化器通常为金属吸气剂，PTFE 膜不能纯化</td>
+        </tr>
+        <tr>
+          <td class="c">5</td>
+          <td><b class="k">焊道偏移量符号</b></td>
+          <td>4.0 §3.2 试片表：内外焊道偏移量 <b>≧10% t</b>、中心度偏移量 <b>≧10% t</b></td>
+          <td>同表其余项目均为「不超过」型上限</td>
+          <td><span class="bdg bdg-r">须澄清</span> 逻辑上应为 <b>≤10% t</b>；照原文执行会变成「偏移越多越合格」</td>
+        </tr>
+        <tr>
+          <td class="c">6</td>
+          <td><b class="k">版本时差</b></td>
+          <td>4.0 施工规范 <b>V2.0 / 2017-06</b></td>
+          <td>2.8.1~2.8.3 <b>V1.3 / 2020-10</b></td>
+          <td><span class="bdg bdg-t">以新为准</span> 冲突时按 2.8.x；发包说明 4.4.10 也指向「现厂同系统」</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>另有三处「读起来没问题、做起来会踩坑」的地方</h3>
+  <div class="grid3">
+    <div class="card">
+      <b class="k">气柜宽度与瓶数</b>
+      <p style="font-size:13px;color:var(--ink2);margin:6px 0 0">2.8.1 写「3 瓶 1100 mm（Type1~4）、2 瓶 900 mm（Type5~6）」，但同段又列 1300 mm 规格（C2H2 用）。<b>1300 是 C2H2 特例</b>，不是通用尺寸。</p>
+    </div>
+    <div class="card">
+      <b class="k">VMB Type1 与 Type4-1 都列 SiH4/GeH4</b>
+      <p style="font-size:13px;color:var(--ink2);margin:6px 0 0">Type1 是末端 1 进 8 出 VMB，Type4-1 是<b>主 VMB（Main VMB）</b>。两者不是重复，是层级不同——报价时别当成两套末端阀箱。</p>
+    </div>
+    <div class="card">
+      <b class="k">Parts List 第 18 项空白</b>
+      <p style="font-size:13px;color:var(--ink2);margin:6px 0 0">触摸屏在原表无厂家无型号，只有 2.8.1 §K 推荐 <b>HAKKO</b>。签合同时须补齐，否则这项会成为变更增项。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="no">10</span>出处索引</h2>
+  <p class="lead">本页每一条都可回溯到下面某份文件的具体页。文件位于 <span class="mono">D:\ericwang\02_氣化系統\00. 知識庫\1. 建廠參考資料\20210310_MG特气系统规范文件参考\140-7-1-1215\</span>。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th style="width:330px">文件</th><th class="c" style="width:60px">页数</th><th>本页引用内容</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">Parts List-GC.pdf</td><td class="c">1</td><td><b>气柜 18 项零件清单</b>（厂家 / 材质 / 验收要点）</td></tr>
+        <tr><td class="mono">氣瓶櫃安全裝置表.pdf</td><td class="c">1</td><td><b>Type 1~6 安全装置矩阵</b>（10 项装置 × 6 型柜）</td></tr>
+        <tr><td class="mono">G02-2.8.1 Gas cabinet new.pdf</td><td class="c">5</td><td>气柜外形、尺寸、线色、盘面口径、喷淋、Dual-IR、LOTO、接地、高压测漏阀</td></tr>
+        <tr><td class="mono">G02-2.8.2 VMB_VMP new.pdf</td><td class="c">4</td><td>VMB 分型、尺寸、EMO、断路器、双线圈、红蓝手柄、CAP 封、SiH4 双 IR 联锁</td></tr>
+        <tr><td class="mono">G02-2.8.3 Specialty gas sub-main new.pdf</td><td class="c">4</td><td>管材 / 管件 / 垫片 / 限流器 / 阀 / PT / 调压器 / 过滤器 / 秤 / pigtail / PLC 规格</td></tr>
+        <tr><td class="mono">G02-4.0 氣體施工配管檢測規範 Ver2.8.pdf</td><td class="c">38</td><td><b>施工全流程</b>（§2~§3）、<b>测试标准</b>（§4）、<b>材料品牌附表</b>（p16~p37）</td></tr>
+        <tr><td class="mono">G02-2.9 new.pdf</td><td class="c">1</td><td>加热盘：每盘 4 柜 + 8 条 sub-main 伴热（24 点）、50 m 平均长度、PID + RS-Link</td></tr>
+        <tr><td class="mono">廠務發包說明 for F11 140-7-1.pdf</td><td class="c">7</td><td>管材等级、防火填塞、洁净室气密硅胶、固定间距、铁板防护、试俥、SiH4 双层 / Coil tube / 加热毯</td></tr>
+        <tr><td class="mono">G02-5.2 Specifications of Safety regulations.pdf</td><td class="c">14</td><td>高架作业、施工架、局限空间、防坠（通用工安，未在本页展开）</td></tr>
+        <tr><td class="mono">G02-2.2 ~ 2.7 new.pdf</td><td class="c">5</td><td>备件手册格式（Parts name / Maker / Model / Price / Spec / Catalog page）、图纸送审清单、检验工具清单</td></tr>
+        <tr><td class="mono">G02-2.10 Function Description new.pdf</td><td class="c">16</td><td>功能描述（本页未展开，可作控制逻辑补充）</td></tr>
+        <tr><td class="mono">G02-5.1 儀控標準規範(v2.1).pdf</td><td class="c">48</td><td>仪控标准（本页未展开，含 SCADA 点表与信号规范）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="foot">
+    <p><b>使用说明</b> — 本页为规范条文的二次整理，用于内部选型与审图对照，不替代原文件。凡标注「建议」「须澄清」的判断，均为跨文件比对后的推论，正式设计前应回原件确认或走 ECR/ECN。</p>
+    <p>生成路径 <code>E:/智能体/gas-ops/gas-chem-ops/exports/MG特气规范_材料品牌与施工要点.html</code> · 数据来源 21 份 PDF 全文抽取 · 整理于 2026-12-11</p>
+  </div>
+</section>
+</div>
+</body>
+</html>
