@@ -46,10 +46,11 @@ gas-chem-ops/
    - 含与本仓库既有资料的 7 项差异分析（缺第四级切断点、撤离点 2×TWA 与 1×TLV、ceiling/STEL 口径、5% vs 10% LEL、双层包容新内容等）与 31 项现场查核清单；结构化数据见 `data/ehs_tgm_dc_standard.json`，可用 `python tools/build_ehs_standard.py` 重新生成
 11. 特气 TGO 分级与双层包容判定：查阅 `docs/toxic-gas-classification.md`——把仓库 50 种特气按 Appendix 1 流程图逐节点跑一遍，先分级（Class I / Class II / 非 TGO）、再判腐蚀、最后判伴热：
    - **阈值**：Class I 为 LC50 ≤ 200 ppm、Class II 为 200–3000 ppm、>3000 ppm 或本无 LC50 者归非 TGO；Class II 再分腐蚀 / 非腐蚀，只有腐蚀性才继续走双层判定
-   - **结果**：Class I 11 种（NO、PH3、B2H6、AsH3、ClF、F2、WF6、TiCl4、SiH2Cl2、POCl3、PCl3）、Class II 腐蚀 6 种（BF3、Cl2、H2S、SO2、BCl3、SiHCl3）、Class II 非腐蚀 2 种（CO、GeH4）、非 TGO 25 种、分级待定 6 种；**双层名单 18 种**
+   - **结果**：Class I 11 种（NO、PH3、B2H6、AsH3、ClF、F2、WF6、TiCl4、SiH2Cl2、POCl3、PCl3）、Class II 腐蚀 6 种（BF3、Cl2、H2S、SO2、BCl3、SiHCl3）、Class II 非腐蚀 2 种（CO、GeH4）、非 TGO 25 种、分级待定 6 种；**TGO 双层名单 18 种，配管双层 21 种**
+   - **两个维度**：`dc` 只答 TGO（毒性）维度，`dc_final` 才是配管结论。自燃性气体（SiH4、GeH4、B2H6、PH3、SiH2Cl2）另有 GB 50646-2020 §6.3.5「自燃性…宜采用双套管」与本项目 RFP §2.4.20 的双层要求，而 Global EHS Rev.5 全文无 pyrophoric 条款——**拿 TGO 表直接下料会把 SiH4、GeH4 做成单层**。SiH4、GeH4、HCl 三种即两列不一致项，出图一律用 `dc_final`
    - **简化判据**：流程图等价于「双层 = Class I ∪ (Class II ∩ 腐蚀)」；伴热支路只是给伴热管路留的例外通道（三条替代要求须同时满足 + MOC 批准），不申请例外时伴热与否不影响结论
    - **三个口径陷阱**：① LC50 时长不可混用（WF6 4h 80 ppm 为 Class I、1h 217 ppm 为 Class II）；② 无 LC50≠低毒（硅烷 9600、NF3 6700、氨 4230、HCl 3124 皆判非 TGO，但自燃/腐蚀/刺激另管）；③ 腐蚀性须单独判，不能由毒性推导
-   - **五处需人工裁决**：锗烷「单层悖论」（单层来自 TGO 维度，自燃维度另判）、硅烷等落非 TGO 的含义、HCl 仅超阈 4% 的定级、BF3 两套文献差 10 倍、库内 ClF 实为 ClF3 的核实
+   - **三处待裁决 + 一处已裁决**：锗烷已裁决为双层（自燃维度，见 §5.1）；SiH4 同理但属非 TGO；HCl 仅超阈 4% 建议直接按双层；BF3 两套文献差 10 倍；库内 ClF 实为 ClF3 待核
    - 结构化数据见 `data/toxic_gas_classification.json`，可用 `python tools/build_toxic_classification.py` 重新生成
 12. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 

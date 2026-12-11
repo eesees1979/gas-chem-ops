@@ -31,7 +31,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "O2",
@@ -51,7 +54,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "Ar",
@@ -71,7 +77,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "H2",
@@ -91,7 +100,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "He",
@@ -111,7 +123,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "Ne",
@@ -131,7 +146,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "Kr",
@@ -151,7 +169,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "Xe",
@@ -171,7 +192,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "Air",
@@ -191,7 +215,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "CO",
@@ -211,7 +238,10 @@
    "heat_trace": "—",
    "dc": "单层足够",
    "dc_path": "Class II → 对主管路无腐蚀 → 流程图在此枝直接判单层",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "单层足够",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "NO",
@@ -231,7 +261,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class I → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "NF3",
@@ -251,7 +284,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "CF4",
@@ -271,7 +307,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C2F6",
@@ -291,7 +330,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C3F8",
@@ -311,7 +353,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "CHF3",
@@ -331,7 +376,10 @@
    "heat_trace": "—",
    "dc": "待定",
    "dc_path": "无可靠 LC50 → 无法定级",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "待定",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "CH2F2",
@@ -351,7 +399,10 @@
    "heat_trace": "—",
    "dc": "待定",
    "dc_path": "无可靠 LC50 → 无法定级",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "待定",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "CH3F",
@@ -371,7 +422,10 @@
    "heat_trace": "—",
    "dc": "待定",
    "dc_path": "无可靠 LC50 → 无法定级",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "待定",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C4F8",
@@ -391,7 +445,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C4F6",
@@ -411,7 +468,10 @@
    "heat_trace": "—",
    "dc": "待定",
    "dc_path": "无可靠 LC50 → 无法定级",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "待定",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C5F8",
@@ -431,7 +491,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "SF6",
@@ -451,7 +514,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "SiH4",
@@ -471,7 +537,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": true,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度不要求；按自燃性条款判双层（GB 50646 §6.3.5、RFP §2.4.20）"
   },
   {
    "f": "PH3",
@@ -491,7 +560,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class I → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": true,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "B2H6",
@@ -511,7 +583,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class I → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": true,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "GeH4",
@@ -525,13 +600,16 @@
    "corr": false,
    "bp": -88.5,
    "src": "厂商 SDS（310 ppm/4h）；EPA 临时 AEGL 引小鼠 2h 约 440 ppm",
-   "note": "★ 全表唯一「Class II 且非腐蚀」→ 流程图判单层；但自燃 + TLV 0.2 ppm，工程上不可据此放松，见 §6.1",
+   "note": "★ 全表唯一「Class II 且非腐蚀」→ 流程图判单层；**但配管按双层**（自燃 + TLV 0.2 ppm），推导见 §5.1、裁决见 §6.1",
    "no": 26,
    "tgo_class": "II",
    "heat_trace": "—",
    "dc": "单层足够",
    "dc_path": "Class II → 对主管路无腐蚀 → 流程图在此枝直接判单层",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": true,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度不要求；按自燃性条款判双层（GB 50646 §6.3.5、RFP §2.4.20）"
   },
   {
    "f": "AsH3",
@@ -551,7 +629,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class I → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "BF3",
@@ -571,7 +652,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class II 且腐蚀 → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "ClF",
@@ -591,7 +675,10 @@
    "heat_trace": "是",
    "dc": "双层（必做）",
    "dc_path": "Class I → 需伴热 → 未满足三条替代要求 → 双层（必做）",
-   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层"
+   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "F2",
@@ -611,7 +698,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class I → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "WF6",
@@ -631,7 +721,10 @@
    "heat_trace": "是",
    "dc": "双层（必做）",
    "dc_path": "Class I → 需伴热 → 未满足三条替代要求 → 双层（必做）",
-   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层"
+   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "CH4",
@@ -651,7 +744,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C2H4",
@@ -671,7 +767,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C2H2",
@@ -691,7 +790,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C3H8",
@@ -711,7 +813,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "C4H10",
@@ -731,7 +836,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "CO2",
@@ -751,7 +859,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "NH3",
@@ -771,7 +882,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "不适用",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "N2O",
@@ -791,7 +905,10 @@
    "heat_trace": "—",
    "dc": "待定",
    "dc_path": "无可靠 LC50 → 无法定级",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "待定",
+   "dc_final_basis": "与 TGO 维度一致"
   },
   {
    "f": "Cl2",
@@ -811,7 +928,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class II 且腐蚀 → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "HCl",
@@ -831,7 +951,10 @@
    "heat_trace": "—",
    "dc": "不适用",
    "dc_path": "LC50 > 3000 ppm → 不属 TGO，双层要求不适用",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "腐蚀性（遇水成盐酸）+ LC50 3124 仅超阈 4%，取严按双层"
   },
   {
    "f": "H2S",
@@ -851,7 +974,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class II 且腐蚀 → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "SO2",
@@ -871,7 +997,10 @@
    "heat_trace": "否",
    "dc": "双层（必做）",
    "dc_path": "Class II 且腐蚀 → 不需伴热 → 双层（必做）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "BCl3",
@@ -891,7 +1020,10 @@
    "heat_trace": "是",
    "dc": "双层（必做）",
    "dc_path": "Class II 且腐蚀 → 需伴热 → 未满足三条替代要求 → 双层（必做）",
-   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层"
+   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "TiCl4",
@@ -911,7 +1043,10 @@
    "heat_trace": "是",
    "dc": "双层（必做）",
    "dc_path": "Class I → 需伴热 → 未满足三条替代要求 → 双层（必做）",
-   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层"
+   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "SiCl4",
@@ -931,7 +1066,10 @@
    "heat_trace": "是",
    "dc": "双层（必做）",
    "dc_path": "无可靠 LC50 → 分级待定；腐蚀 + 沸点 57.6 °C 需伴热 → 双层（分级不确定但结论稳健）",
-   "dc_exception": ""
+   "dc_exception": "",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "SiH2Cl2",
@@ -951,7 +1089,10 @@
    "heat_trace": "边缘",
    "dc": "双层（必做）",
    "dc_path": "Class I → 需伴热 → 未满足三条替代要求 → 双层（必做）",
-   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层"
+   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层",
+   "pyrophoric": true,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "SiHCl3",
@@ -971,7 +1112,10 @@
    "heat_trace": "是",
    "dc": "双层（必做）",
    "dc_path": "Class II 且腐蚀 → 需伴热 → 未满足三条替代要求 → 双层（必做）",
-   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层"
+   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "POCl3",
@@ -991,7 +1135,10 @@
    "heat_trace": "是",
    "dc": "双层（必做）",
    "dc_path": "Class I → 需伴热 → 未满足三条替代要求 → 双层（必做）",
-   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层"
+   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   },
   {
    "f": "PCl3",
@@ -1011,7 +1158,10 @@
    "heat_trace": "是",
    "dc": "双层（必做）",
    "dc_path": "Class I → 需伴热 → 未满足三条替代要求 → 双层（必做）",
-   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层"
+   "dc_exception": "单层例外通道：须同时满足三条替代要求（单卷 316L EP 预置伴热 / 焊点与伴热带接头仅在源-箱-端三处 / 吹扫与钝化）并经 MOC 批准；未获批即为双层",
+   "pyrophoric": false,
+   "dc_final": "双层（必做）",
+   "dc_final_basis": "TGO 维度已判双层"
   }
  ]
 }
