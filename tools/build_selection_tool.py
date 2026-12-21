@@ -588,7 +588,7 @@ function renderGases(){
       :g.is9?'优先按推荐原理选型；微可燃气体（CHF3/CH2F2/CH3F）泄漏探测必配并联动紧急切断'
       : g.principle.includes('理研')?'理研小程序导出后按其产品矩阵确认专用传感器'
       :'按理研产品矩阵选配传感器（电化学/半导体/NDIR/催化），毒性腐蚀气体向厂商确认专用方案';
-    return `<div class="card"${g.is9?' style="border:2px solid var(--blue"':''}>
+    return `<div class="card"${g.is9?' style="border:2px solid var(--blue)"':''}>
     <h3>${g.is9?'<span class="tag9">核心</span> ':''}${esc(g.name)}<span class="f">${esc(g.formula)}</span></h3>
     <div class="chips">${riskHtml}${chip(g.category)}${g.is9?'<span class="chip g">九种核心</span>':''}</div>
     <div class="kv">

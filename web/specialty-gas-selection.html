@@ -1,1 +1,361 @@
-PLACEHOLDER_HTML
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特种气体选型速查工具</title>
+<style>
+:root{--blue:#006699;--blue2:#0e7fa8;--ink:#1b2733;--grey:#5b6b7a;--line:#dce5ec;--bg:#f4f7fa;--card:#fff;--red:#c0392b;--org:#e67e22;--grn:#1e8e5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:22px 28px}
+header h1{font-size:22px;letter-spacing:1px}
+header p{opacity:.92;margin-top:6px;font-size:12.5px}
+nav{display:flex;gap:4px;background:#fff;border-bottom:1px solid var(--line);padding:0 20px;position:sticky;top:0;z-index:9;flex-wrap:wrap}
+nav button{border:0;background:none;padding:13px 18px;font:600 14px inherit;color:var(--grey);cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:var(--blue);border-bottom-color:var(--blue)}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+section{display:none}
+section.on{display:block}
+h2{font-size:17px;color:var(--blue);margin-bottom:4px}
+.sub{color:var(--grey);font-size:12.5px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(16,42,67,.06)}
+.card h3{font-size:16px}
+.card .f{color:var(--blue2);font-weight:700;margin-left:8px;font-family:Consolas,monospace}
+.chips{margin:8px 0 10px;display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;padding:2px 10px;border-radius:20px;background:#e8f1f6;color:#0b5e86}
+.chip.r{background:#fdecea;color:var(--red)}
+.chip.o{background:#fdf1e3;color:#b35f14}
+.chip.g{background:#e9f7ef;color:var(--grn)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+th{background:var(--blue);color:#fff;padding:9px 10px;text-align:left;font-weight:600;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+input[type=search],select{padding:8px 12px;border:1px solid var(--line);border-radius:8px;font:13px inherit;background:#fff}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.toolbar label{font-size:12.5px;color:var(--grey)}
+.kv{display:grid;grid-template-columns:88px 1fr;gap:4px 10px;font-size:13px;margin-top:8px}
+.kv b{color:var(--grey);font-weight:600}
+.ok{color:var(--grn);font-weight:700}
+.warn{color:var(--org);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.hint{background:#fff8e8;border-left:4px solid var(--org);padding:9px 13px;border-radius:6px;font-size:12.5px;color:#7a5210;margin-top:10px}
+.note{font-size:12px;color:var(--grey);margin-top:8px}
+.ind-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.ind-card h3{font-size:15px;color:var(--blue)}
+.ind-card .procs{margin-top:8px}
+.ind-card .proc{margin:6px 0 2px;font-weight:600;font-size:13.5px}
+.ind-card .gas-line{font-size:12.5px;color:var(--grey);line-height:1.8}
+.tag9{display:inline-block;background:var(--blue);color:#fff;border-radius:4px;padding:0 6px;font-size:11.5px;margin-right:4px}
+footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--grey);font-size:12px}
+@media print{nav{display:none}section{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>特种气体选型速查工具</h1>
+  <p>特种气体全目录（50 种钢瓶气体统一纳入，<span style="background:#fff;color:#006699;border-radius:4px;padding:0 6px">九种核心高亮</span>）× 理研计器产品匹配 × <b>国产多厂商并列</b> × 行业工艺反查 · 数据源与免责声明见页脚</p>
+</header>
+<nav id="nav">
+  <button data-t="gases" class="on">气体速查</button>
+  <button data-t="products">产品匹配</button>
+  <button data-t="vendors">多厂商匹配</button>
+  <button data-t="industries">行业工艺反查</button>
+  <button data-t="cyl">钢瓶换算</button>
+  <button data-t="safety">安全浓度</button>
+  <button data-t="records">选型留痕</button>
+  <button data-t="about">数据来源与声明</button>
+</nav>
+<main>
+  <section id="t-gases" class="on">
+    <h2>特种气体全目录（50 种）</h2>
+    <p class="sub">九种核心在前并高亮；供应压力按充压/蒸气压填实，<br>风险分组与推荐检测原理均依照理研计器小程序口径（有毒/有害 · 可燃/爆炸 · O₂缺氧/富氧 · 半导体特殊气体）。</p>
+    <div class="toolbar"><input type="search" id="gSearch" placeholder="搜索气体名称 / 化学式，如 CHF3 或 氨"></div>
+    <div class="grid" id="gasGrid"></div>
+  </section>
+  <section id="t-products">
+    <h2>理研计器产品匹配</h2>
+    <p class="sub">按气体/形态/检测原理检索理研计器已核实产品（文章口径共 79 款，此处为已核实 8 款，其余待补）。</p>
+    <div class="toolbar">
+      <input type="search" id="pSearch" placeholder="搜索型号 / 气体 / 原理，如 C4F6 或 半导体式">
+      <select id="pType"><option value="">全部形态</option><option>固定式</option><option>便携式</option></select>
+      <select id="pGas"><option value="">全部气体</option></select>
+    </div>
+    <div style="overflow-x:auto"><table id="pTable"></table></div>
+    <p class="note" id="pNote"></p>
+  </section>
+  <section id="t-vendors">
+    <h2>多厂商匹配（国产电子特气）</h2>
+    <p class="sub">按气体反查各厂商供应情况，<b>多厂商并列、不做背书、不做排序</b>；全部条目来自公开资料并标注来源，规格以厂商官方规格书为准。</p>
+    <div class="toolbar">
+      <input type="search" id="vSearch" placeholder="搜索气体 / 厂商，如 C4F6 或 金宏">
+      <select id="vVendor"><option value="">全部厂商</option></select>
+    </div>
+    <div id="vCards" class="grid" style="margin-bottom:18px"></div>
+    <div style="overflow-x:auto"><table id="vTable"></table></div>
+    <p class="note" id="vNote"></p>
+  </section>
+  <section id="t-industries">
+    <h2>行业 × 工艺反查</h2>
+    <p class="sub">8 大行业场景展开工艺，<span class="tag9">蓝标</span>为九种特种气体（其余为文章示例气体）。</p>
+    <div id="indWrap"></div>
+  </section>
+  <section id="t-cyl">
+    <h2>50 种钢瓶换算</h2>
+    <p class="sub">输入容积/充压或充装量即得 Nm³（压缩气体：V×P÷1.01325；液化气体：kg×22.414÷摩尔质量）。</p>
+    <div class="card" style="max-width:560px;margin-bottom:16px">
+      <div class="kv">
+        <b>气体</b><select id="cSel"></select>
+        <b>钢瓶容积</b><input id="cylL" type="number" value="40" style="width:110px"> L
+        <b>充压 / 充装量</b><input id="fill" type="number" value="150" style="width:110px"> <span id="fillUnit">bar</span>
+        <b>换算结果</b><b id="cResult" class="ok">—</b>
+      </div>
+      <p class="note" id="cNote"></p>
+    </div>
+    <div style="overflow-x:auto"><table id="cTable"></table></div>
+  </section>
+  <section id="t-safety">
+    <h2>80 种气体安全浓度</h2>
+    <p class="sub">Tci / LEL / UEL（ISO 10156:2017 / GB/T 34710.3-2017；null = 公开资料未收录可靠数据）。</p>
+    <div class="toolbar"><input type="search" id="sSearch" placeholder="搜索气体名称 / 化学式"></div>
+    <div style="overflow-x:auto"><table id="sTable"></table></div>
+  </section>
+  <section id="t-records">
+    <h2>选型留痕（A1 席位订阅核心功能）</h2>
+    <p class="sub">记录每次选型动作（气体 + 产品 + 时间），本地保存、一键导出 CSV —— 供设计选型留档与合规自查追溯。</p>
+    <div class="card" style="max-width:720px">
+      <div class="kv">
+        <b>气体</b><select id="rGas"></select>
+        <b>记录类型</b><select id="rType"><option>理研产品匹配</option><option>国产厂商供应</option><option>钢瓶规格</option><option>安全浓度</option><option>其他</option></select>
+        <b>型号 / 产品</b><input id="rItem" type="text" placeholder="如 GD-81D 或 金宏 7N 超纯氨" style="width:280px">
+        <b>备注</b><input id="rNote" type="text" placeholder="工艺/项目/用途（选填）" style="width:280px">
+      </div>
+      <div style="margin-top:12px"><button id="rAdd" style="background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 22px;font:600 14px inherit;cursor:pointer">＋ 记入选型</button>
+        <button id="rExport" style="background:#fff;color:var(--blue);border:1px solid var(--blue);border-radius:8px;padding:9px 18px;font:600 14px inherit;cursor:pointer;margin-left:8px">导出 CSV</button>
+        <button id="rClear" style="background:#fff;color:var(--red);border:1px solid var(--red);border-radius:8px;padding:9px 18px;font:600 14px inherit;cursor:pointer;margin-left:8px">清空记录</button></div>
+      <p class="note" id="rMsg"></p>
+    </div>
+    <div style="overflow-x:auto;margin-top:14px"><table id="rTable"></table></div>
+  </section>
+  <section id="t-about">
+    <h2>数据来源与免责声明</h2>
+    <p class="sub">本工具为教学与选型线索用途；所有数据可溯源，产品规格以厂商官方规格书为准。</p>
+    <div class="card" style="max-width:860px">
+      <h3 style="font-size:15px;color:var(--blue);margin-bottom:8px">数据来源（可溯源）</h3>
+      <ol style="padding-left:22px;line-height:2">
+        <li>理研计器公众号《正式上线 | 理研计器微信小程序来了》（2026-12-18）：403 检测对象 / 79 产品 / 8 行业</li><li>global.rikenkeiki.co.jp/products/gd-81d、rikenkeiki.com.my GX-3R、GX-Force 样册等厂商公开资料</li><li>国产厂商公开资料（2026-12-21 检索）：华特气体官网 www.huategas.com、金宏气体 2023/2024 年年度报告、南大光电 natachem.com 电子特气页及 zbnata.com</li><li>仓库既有数据：gases.json / cylinders.json / gas_safety.json（ISO 10156、GB/T 34710.3）</li>
+      </ol>
+      <h3 style="font-size:15px;color:var(--blue);margin:16px 0 8px">免责声明与合规口径</h3>
+      <ul style="padding-left:22px;line-height:2">
+        <li>本工具为<b>教学与选型线索用途</b>，不构成工程选型结论；选型由用户结合工艺自行判断。</li>
+        <li>「推荐检测原理」与「风险分组」依照理研计器小程序口径标注（风险四分法：有毒/有害 · 可燃/爆炸 · O₂缺氧/富氧 · 半导体特殊气体）；理研公开清单未覆盖的气体标「待导出确认」。</li>
+        <li><b>多厂商并列、按公开参数匹配、非官方推荐、不做排序倾向</b>——厂商付费获得的是「出现在权威数据旁」的曝光位与线索，不是排名。</li>
+        <li>引用理研计器数据时明确标注出处，<b>不冒用理研名义</b>；产品规格以厂商官方规格书为准，钢瓶数值以钢瓶铭牌为准。</li>
+        <li>标「待补/待确认」条目需向厂商或小程序导出后补全；数据以最新官方标准为准。</li>
+        <li>选型留痕记录仅保存在本地浏览器（localStorage），不上传任何服务器；导出 CSV 由用户自行保管。</li>
+      </ul>
+      <h3 style="font-size:15px;color:var(--blue);margin:16px 0 8px">修订记录（changelog）</h3>
+      <table id="aboutLog" style="font-size:13px"></table>
+    </div>
+  </section>
+</main>
+<footer>
+  数据来源：① 理研计器公众号《正式上线｜理研计器微信小程序来了》（2026-12-18，403 检测对象 / 79 产品 / 8 大行业）；
+  ② 理研计器官网 GD-81D 公开目标气清单与 GX-3R / GX-Force 样册（推荐检测原理均按此口径）；
+  ③ 国产厂商公开资料（2026-12-21 检索）：华特气体官网、金宏气体 2023/2024 年年度报告、南大光电 natachem.com 电子特气页（多厂商匹配页全部条目带来源标注）；
+  ④ 供应压力：压缩气体按钢瓶充压、液化气体按 20 °C 饱和蒸气压（行业蒸气压表 / Sigma / 化源网）；
+  ⑤ 本仓库 gases.json / cylinders.json / gas_safety.json（ISO 10156、GB/T 34710.3）。
+  「推荐检测原理」与「风险分组」均依照理研计器小程序口径标注（风险四分法：有毒/有害 · 可燃/爆炸 · O₂缺氧/富氧 · 半导体特殊气体）；理研公开清单未覆盖的气体标「待导出确认」。
+  <b>多厂商并列、按公开参数匹配、非官方推荐、不做排序倾向</b>；本工具为教学与选型线索用途，产品规格以厂商官方规格书为准，钢瓶数值以钢瓶铭牌为准。
+</footer>
+<script>
+const DATA = {"meta":{"title":"特种气体选型速查工具","desc":"特种气体全目录（50 种钢瓶气体统一纳入，九种核心高亮）× 理研计器产品匹配 × 国产多厂商并列 × 行业工艺反查；风险分组与推荐检测原理均依照理研计器小程序口径（有毒/有害 · 可燃/爆炸 · O₂缺氧/富氧 · 半导体特殊气体）；多厂商并列按公开参数整理、非官方推荐、不做排序倾向。","updated":"2026-12-21","sources":["理研计器公众号《正式上线 | 理研计器微信小程序来了》（2026-12-18）：403 检测对象 / 79 产品 / 8 行业","global.rikenkeiki.co.jp/products/gd-81d、rikenkeiki.com.my GX-3R、GX-Force 样册等厂商公开资料","国产厂商公开资料（2026-12-21 检索）：华特气体官网 www.huategas.com、金宏气体 2023/2024 年年度报告、南大光电 natachem.com 电子特气页及 zbnata.com","仓库既有数据：gases.json / cylinders.json / gas_safety.json（ISO 10156、GB/T 34710.3）"],"disclaimer":"教学/选型线索用途；理研产品匹配以官方规格书为准，钢瓶数值以钢瓶铭牌为准；多厂商并列按公开参数整理、非官方推荐、不做排序倾向；标「待补/待确认」条目需向厂商或小程序导出后补全。"},"scope_gases":[{"name":"四氟化碳","formula":"CF4","category":"蚀刻气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["半导体特殊气体"],"principle":"理研公开清单未列 CF4 —— 小程序导出待确认（氟碳类通常 NDIR/半导体式）","cylinder":{"name":"四氟化碳","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":88.0,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"分解产物含氟，需监控管路密封","is9":true},{"name":"八氟环丁烷","formula":"C4F8","category":"蚀刻/沉积气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["半导体特殊气体"],"principle":"理研公开清单未列 C4F8 —— 小程序导出待确认（氟碳类通常 NDIR/半导体式）","cylinder":{"name":"八氟环丁烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":200.03,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"高压气源，注意减压阀状态","is9":true},{"name":"六氟丁二烯","formula":"C4F6","category":"蚀刻气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["半导体特殊气体"],"principle":"半导体式 / 热线半导体式 / NDIR（GD-81D 公开清单确认含 C4F6）","cylinder":{"name":"六氟丁二烯","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":160.03,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"高反应活性，监控流速稳定性","is9":true},{"name":"三氟甲烷","formula":"CHF3","category":"蚀刻/清洗气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["可燃/爆炸(微燃)","半导体特殊气体"],"principle":"理研公开清单未列 CHF3 —— 小程序导出待确认（微可燃，通常半导体式主探测）","cylinder":{"name":"三氟甲烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":70.44,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"微可燃，泄漏探测必配","is9":true},{"name":"二氟甲烷","formula":"CH2F2","category":"蚀刻气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["可燃/爆炸(微燃)","半导体特殊气体"],"principle":"理研公开清单未列 CH2F2 —— 小程序导出待确认（微可燃，通常半导体式主探测）","cylinder":{"name":"二氟甲烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":52.02,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"微可燃，监控泄漏","is9":true},{"name":"三氟甲烷(替代物)","formula":"CH3F","category":"蚀刻气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["可燃/爆炸(微燃)","半导体特殊气体"],"principle":"理研公开清单未列 CH3F —— 小程序导出待确认（微可燃，通常半导体式主探测）","cylinder":{"name":"氟甲烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":34.03,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"新型替代气体，资料以供应商为准","is9":true},{"name":"氩气","formula":"Ar","category":"大宗/载气","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["O₂缺氧/富氧"],"principle":"不设专用探测器：用 O₂ 传感器监测缺氧（恒电位电解式/隔膜伽伐尼电池，GD-81D ESF/OSU、GX 系列）","cylinder":{"name":"氩气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":39.95,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"窒息风险，通风确认","is9":true},{"name":"氧气","formula":"O2","category":"大宗气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["O₂缺氧/富氧(富氧助燃)"],"principle":"恒电位电解式 / 隔膜伽伐尼电池式（GD-81D ESF/OSU 双级 L-LL/L-H/H-HH；GX-3R O₂ 传感器）","cylinder":{"name":"氧气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":31.998,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"强氧化性，禁油脂","is9":true},{"name":"氢气","formula":"H2","category":"可燃气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["可燃/爆炸"],"principle":"接触燃烧式 / 热线半导体式（GD-81D NCF/SHF；GX-3R 经 HC 可燃传感器 27 种气体换算）","cylinder":{"name":"氢气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":2.016,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"极易燃，泄漏探测与紧急切断必配","is9":true}],"all_gases":[{"name":"四氟化碳","formula":"CF4","category":"蚀刻气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["半导体特殊气体"],"principle":"理研公开清单未列 CF4 —— 小程序导出待确认（氟碳类通常 NDIR/半导体式）","cylinder":{"name":"四氟化碳","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":88.0,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"分解产物含氟，需监控管路密封","is9":true},{"name":"八氟环丁烷","formula":"C4F8","category":"蚀刻/沉积气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["半导体特殊气体"],"principle":"理研公开清单未列 C4F8 —— 小程序导出待确认（氟碳类通常 NDIR/半导体式）","cylinder":{"name":"八氟环丁烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":200.03,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"高压气源，注意减压阀状态","is9":true},{"name":"六氟丁二烯","formula":"C4F6","category":"蚀刻气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["半导体特殊气体"],"principle":"半导体式 / 热线半导体式 / NDIR（GD-81D 公开清单确认含 C4F6）","cylinder":{"name":"六氟丁二烯","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":160.03,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"高反应活性，监控流速稳定性","is9":true},{"name":"三氟甲烷","formula":"CHF3","category":"蚀刻/清洗气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["可燃/爆炸(微燃)","半导体特殊气体"],"principle":"理研公开清单未列 CHF3 —— 小程序导出待确认（微可燃，通常半导体式主探测）","cylinder":{"name":"三氟甲烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":70.44,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"微可燃，泄漏探测必配","is9":true},{"name":"二氟甲烷","formula":"CH2F2","category":"蚀刻气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["可燃/爆炸(微燃)","半导体特殊气体"],"principle":"理研公开清单未列 CH2F2 —— 小程序导出待确认（微可燃，通常半导体式主探测）","cylinder":{"name":"二氟甲烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":52.02,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"微可燃，监控泄漏","is9":true},{"name":"三氟甲烷(替代物)","formula":"CH3F","category":"蚀刻气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["可燃/爆炸(微燃)","半导体特殊气体"],"principle":"理研公开清单未列 CH3F —— 小程序导出待确认（微可燃，通常半导体式主探测）","cylinder":{"name":"氟甲烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":34.03,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"新型替代气体，资料以供应商为准","is9":true},{"name":"氩气","formula":"Ar","category":"大宗/载气","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["O₂缺氧/富氧"],"principle":"不设专用探测器：用 O₂ 传感器监测缺氧（恒电位电解式/隔膜伽伐尼电池，GD-81D ESF/OSU、GX 系列）","cylinder":{"name":"氩气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":39.95,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"窒息风险，通风确认","is9":true},{"name":"氧气","formula":"O2","category":"大宗气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["O₂缺氧/富氧(富氧助燃)"],"principle":"恒电位电解式 / 隔膜伽伐尼电池式（GD-81D ESF/OSU 双级 L-LL/L-H/H-HH；GX-3R O₂ 传感器）","cylinder":{"name":"氧气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":31.998,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"强氧化性，禁油脂","is9":true},{"name":"氢气","formula":"H2","category":"可燃气体","supply_bar":15,"supply_text":"充压 150 bar → 减压供应典型 15 bar","risk":["可燃/爆炸"],"principle":"接触燃烧式 / 热线半导体式（GD-81D NCF/SHF；GX-3R 经 HC 可燃传感器 27 种气体换算）","cylinder":{"name":"氢气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":2.016,"nm3":5921.5,"convert_note":"压缩气体：Nm³ ≈ 容积(L)×充压(bar)÷1.01325"},"safety":null,"notes":"极易燃，泄漏探测与紧急切断必配","is9":true},{"name":"氮气","formula":"N2","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["O₂缺氧/富氧"],"principle":"惰性气体，不设探测器（缺氧环境用 O₂ 传感器监测）","cylinder":{"name":"氮气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":28.01,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"氦气","formula":"He","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["O₂缺氧/富氧"],"principle":"惰性气体，不设探测器","cylinder":{"name":"氦气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":4.003,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"氖气","formula":"Ne","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["O₂缺氧/富氧"],"principle":"惰性气体，不设探测器","cylinder":{"name":"氖气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":20.18,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"氪气","formula":"Kr","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["O₂缺氧/富氧"],"principle":"惰性气体，不设探测器","cylinder":{"name":"氪气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":83.8,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"氙气","formula":"Xe","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["O₂缺氧/富氧"],"principle":"惰性气体，不设探测器","cylinder":{"name":"氙气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":131.29,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"空气","formula":"Air","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":[],"principle":"不适用探测器","cylinder":{"name":"空气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":28.97,"nm3":5921.5},"safety":{"tci":null,"lel":null,"uel":null,"note":"Kk: GB/T 34710.3 表A.4（Air）"},"notes":"","is9":false},{"name":"一氧化碳","formula":"CO","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害"],"principle":"恒电位电解式（GD-81D ESF；GX-3R 四合一 CO 项）","cylinder":{"name":"一氧化碳","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":28.01,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"一氧化氮","formula":"NO","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害"],"principle":"恒电位电解式（GD-81D ESF）","cylinder":{"name":"一氧化氮","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":30.01,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"三氟化氮","formula":"NF3","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["半导体特殊气体"],"principle":"半导体式 / 热线半导体式（GD-81D SGF/SHF）","cylinder":{"name":"三氟化氮","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":71.0,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"六氟乙烷","formula":"C2F6","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["半导体特殊气体"],"principle":"理研公开清单未列 C2F6 —— 小程序导出待确认（氟碳类通常 NDIR/半导体式）","cylinder":{"name":"六氟乙烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":138.01,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"八氟丙烷","formula":"C3F8","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["半导体特殊气体"],"principle":"理研公开清单未列 C3F8 —— 小程序导出待确认（氟碳类通常 NDIR/半导体式）","cylinder":{"name":"八氟丙烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":188.02,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"全氟甲基环戊烯","formula":"C5F8","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["半导体特殊气体"],"principle":"NDIR / 半导体式（GD-81D IRF/SGF，公开清单含 C5F8）","cylinder":{"name":"全氟甲基环戊烯","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":264.04,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"六氟化硫","formula":"SF6","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["O₂缺氧/富氧"],"principle":"理研公开清单未列 SF6 —— 小程序导出待确认","cylinder":{"name":"六氟化硫","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":146.06,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"硅烷","formula":"SiH4","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 50 bar","risk":["可燃/爆炸","半导体特殊气体"],"principle":"半导体式 / 热线半导体式（GD-81D SGF/SHF）","cylinder":{"name":"硅烷","type":"compressed","cyl_l":40,"fill_bar":50,"fill_kg":null,"molar_mass":32.12,"nm3":1973.8},"safety":null,"notes":"特种气体，充压较低","is9":false},{"name":"磷化氢","formula":"PH3","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害","半导体特殊气体"],"principle":"半导体式 / 恒电位电解式（GD-81D SGF/ESF 专用传感器）","cylinder":{"name":"磷化氢","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":33.99,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"乙硼烷","formula":"B2H6","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害","可燃/爆炸","半导体特殊气体"],"principle":"半导体式 / 电化学（GD-81D 专用传感器）","cylinder":{"name":"乙硼烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":27.67,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"锗烷","formula":"GeH4","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害","半导体特殊气体"],"principle":"半导体式（GD-81D 专用传感器）","cylinder":{"name":"锗烷","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":76.62,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"砷化氢","formula":"AsH3","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害","半导体特殊气体"],"principle":"半导体式 / 电化学（TP-70D / GD-81D，文章 AsH3 关联 8 款）","cylinder":{"name":"砷化氢","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":77.95,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"三氟化硼","formula":"BF3","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害","半导体特殊气体"],"principle":"理研公开清单未列 BF3 —— 小程序导出待确认（半导体式为主）","cylinder":{"name":"三氟化硼","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":67.81,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"氯化氟","formula":"ClF","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害","半导体特殊气体"],"principle":"理研公开清单未列 ClF —— 小程序导出待确认","cylinder":{"name":"氯化氟","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":54.45,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"氟气","formula":"F2","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 150 bar","risk":["有毒/有害","半导体特殊气体"],"principle":"半导体式 / 热线半导体式（GD-81D SGF/SHF）","cylinder":{"name":"氟气","type":"compressed","cyl_l":40,"fill_bar":150,"fill_kg":null,"molar_mass":38.0,"nm3":5921.5},"safety":null,"notes":"","is9":false},{"name":"六氟化钨","formula":"WF6","category":"钢瓶气体","supply_bar":null,"supply_text":"充压 30 bar","risk":["有毒/有害","半导体特殊气体"],"principle":"理研公开清单未列 WF6 —— 小程序导出待确认（升华气，通常半导体式）","cylinder":{"name":"六氟化钨","type":"compressed","cyl_l":40,"fill_bar":30,"fill_kg":null,"molar_mass":275.83,"nm3":1184.3},"safety":null,"notes":"常温为固体，按升华气估算","is9":false},{"name":"甲烷","formula":"CH4","category":"钢瓶气体","supply_bar":null,"supply_text":"超临界气体（临界温度低于 20 °C），无饱和蒸气压，按充装量估算","risk":["可燃/爆炸"],"principle":"接触燃烧式 / 热线半导体式（GD-81D NCF/SHF；GX-3R 新陶瓷催化 HC 项）","cylinder":{"name":"甲烷","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":18,"molar_mass":16.04,"nm3":25.2},"safety":null,"notes":"","is9":false},{"name":"乙烯","formula":"C2H4","category":"钢瓶气体","supply_bar":null,"supply_text":"超临界气体（临界温度低于 20 °C），无饱和蒸气压，按充装量估算","risk":["可燃/爆炸"],"principle":"接触燃烧式（GD-81D NCF）","cylinder":{"name":"乙烯","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":40,"molar_mass":28.05,"nm3":32.0},"safety":null,"notes":"","is9":false},{"name":"乙炔","formula":"C2H2","category":"钢瓶气体","supply_bar":null,"supply_text":"溶解乙炔（丙酮多孔填料瓶），瓶压约 1.5 MPa","risk":["可燃/爆炸"],"principle":"接触燃烧式（GD-81D NCF）","cylinder":{"name":"乙炔","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":25,"molar_mass":26.04,"nm3":21.5},"safety":null,"notes":"溶解于丙酮的多孔填料瓶","is9":false},{"name":"丙烷","formula":"C3H8","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 8.5 bar（20 °C，行业蒸气压表 0.85 MPa）","risk":["可燃/爆炸"],"principle":"接触燃烧式（GD-81D NCF）","cylinder":{"name":"丙烷","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":21,"molar_mass":44.09,"nm3":10.7},"safety":null,"notes":"","is9":false},{"name":"丁烷","formula":"C4H10","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 2.3 bar（20 °C，行业蒸气压表 0.23 MPa）","risk":["可燃/爆炸"],"principle":"接触燃烧式（GD-81D NCF）","cylinder":{"name":"丁烷","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":21,"molar_mass":58.12,"nm3":8.1},"safety":null,"notes":"","is9":false},{"name":"二氧化碳","formula":"CO2","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 57.1 bar（20 °C，超临界高压液化 5.71 MPa）","risk":["O₂缺氧/富氧"],"principle":"非分散红外 NDIR（GD-81D IRF/IRU）","cylinder":{"name":"二氧化碳","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":20,"molar_mass":44.01,"nm3":10.2},"safety":null,"notes":"","is9":false},{"name":"氨","formula":"NH3","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 8.6 bar（20 °C，行业蒸气压表 0.857 MPa）","risk":["有毒/有害"],"principle":"半导体式 / 恒电位电解式（GD-81D SGF/ESF，按浓度选型）","cylinder":{"name":"氨","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":25,"molar_mass":17.03,"nm3":32.9},"safety":null,"notes":"","is9":false},{"name":"一氧化二氮","formula":"N2O","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 51.2 bar（20 °C，行业蒸气压表 5.12 MPa）","risk":["有毒/有害"],"principle":"恒电位电解式 / NDIR（GD-81D ESF/IRF）","cylinder":{"name":"一氧化二氮","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":20,"molar_mass":44.013,"nm3":10.2},"safety":null,"notes":"","is9":false},{"name":"氯气","formula":"Cl2","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 6.7 bar（20 °C，行业蒸气压表 0.671 MPa）","risk":["有毒/有害"],"principle":"恒电位电解式（GD-81D ESF）","cylinder":{"name":"氯气","type":"liquefied","cyl_l":500,"fill_bar":null,"fill_kg":500,"molar_mass":70.9,"nm3":158.1},"safety":null,"notes":"液氯大瓶","is9":false},{"name":"氯化氢","formula":"HCl","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 15.3 bar（20 °C，约 1.53 MPa）","risk":["有毒/有害"],"principle":"恒电位电解式 / 半导体式（GD-81D ESF/SGF）","cylinder":{"name":"氯化氢","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":25,"molar_mass":36.46,"nm3":15.4},"safety":null,"notes":"","is9":false},{"name":"硫化氢","formula":"H2S","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 17.6 bar（20 °C，行业蒸气压表 1.76 MPa）","risk":["有毒/有害"],"principle":"恒电位电解式（GD-81D ESF；GX-3R / HS-04 H2S 项）","cylinder":{"name":"硫化氢","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":25,"molar_mass":34.08,"nm3":16.4},"safety":null,"notes":"","is9":false},{"name":"二氧化硫","formula":"SO2","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 3.4 bar（20 °C，行业蒸气压表 0.345 MPa）","risk":["有毒/有害"],"principle":"恒电位电解式（GD-81D ESF）","cylinder":{"name":"二氧化硫","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":25,"molar_mass":64.07,"nm3":8.7},"safety":null,"notes":"","is9":false},{"name":"三氯化硼","formula":"BCl3","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 1.5 bar（20 °C，Sigma 1128 mmHg @20 °C）","risk":["有毒/有害","半导体特殊气体"],"principle":"理研公开清单未列 BCl3 —— 小程序导出待确认（清单含 TEB/TMB 等硼系前驱体）","cylinder":{"name":"三氯化硼","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":40,"molar_mass":117.17,"nm3":7.7},"safety":null,"notes":"常温液体","is9":false},{"name":"四氯化钛","formula":"TiCl4","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 0.013 bar（20 °C，Sigma 9.6 mmHg @20 °C）","risk":["有毒/有害"],"principle":"理研公开清单未列 TiCl4 —— 小程序导出待确认","cylinder":{"name":"四氯化钛","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":55,"molar_mass":189.69,"nm3":6.5},"safety":null,"notes":"常温液体","is9":false},{"name":"四氯化硅","formula":"SiCl4","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 0.26 bar（20 °C，ChemicalBook 26 kPa @20 °C）","risk":["有毒/有害"],"principle":"理研公开清单未列 SiCl4 —— 小程序导出待确认","cylinder":{"name":"四氯化硅","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":47,"molar_mass":169.9,"nm3":6.2},"safety":null,"notes":"常温液体","is9":false},{"name":"二氯硅烷","formula":"SiH2Cl2","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 1.64 bar（20 °C，163.6 kPa @20 °C）","risk":["有毒/有害","可燃/爆炸(微燃)","半导体特殊气体"],"principle":"理研公开清单未列 SiH2Cl2 —— 小程序导出待确认","cylinder":{"name":"二氯硅烷","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":38,"molar_mass":101.01,"nm3":8.4},"safety":null,"notes":"常温液体","is9":false},{"name":"三氯硅烷","formula":"SiHCl3","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 0.66 bar（20 °C，65.8 kPa @20 °C）","risk":["有毒/有害","可燃/爆炸(微燃)","半导体特殊气体"],"principle":"理研公开清单未列 SiHCl3 —— 小程序导出待确认","cylinder":{"name":"三氯硅烷","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":44,"molar_mass":135.45,"nm3":7.3},"safety":null,"notes":"常温液体","is9":false},{"name":"三氯氧磷","formula":"POCl3","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 0.053 bar（20 °C，化源网克劳修斯计算 5.33 kPa）","risk":["有毒/有害"],"principle":"理研公开清单未列 POCl3 —— 小程序导出待确认","cylinder":{"name":"三氯氧磷","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":52,"molar_mass":153.33,"nm3":7.6},"safety":null,"notes":"常温液体","is9":false},{"name":"三氯化磷","formula":"PCl3","category":"钢瓶气体","supply_bar":null,"supply_text":"蒸气压 0.13 bar（20 °C，Sigma 100 mmHg @20 °C）","risk":["有毒/有害"],"principle":"理研公开清单未列 PCl3 —— 小程序导出待确认","cylinder":{"name":"三氯化磷","type":"liquefied","cyl_l":40,"fill_bar":null,"fill_kg":45,"molar_mass":137.33,"nm3":7.3},"safety":null,"notes":"常温液体","is9":false}],"products":[{"model":"GD-81D","type":"固定式","form":"壁挂检测头，2-in1 双传感器","principle":"接触燃烧式 / 半导体式 / 热线半导体式 / 恒电位电解式 / 隔膜伽伐尼电池式 / NDIR / 热粒子化式","sampling":"泵吸入式（约 0.5 L/min），自动流量调节","targets":"300+ 传感器；公开清单含 C4F6、H2、O2、NF3、PH3、SiH4、AsH3、GeH4 等","scope_gas":["C4F6","H2","O2"],"other":"CF4/C4F8/CHF3/CH2F2/CH3F 待向厂商确认专用方案","use":"半导体厂房固定式监测，PoE/4-20mA，远程 Web 监控，静音泵","source":"global.rikenkeiki.co.jp/products/gd-81d"},{"model":"GX-3R","type":"便携式","form":"四合一（扩散式）","principle":"新陶瓷催化 + 恒电位电解","sampling":"扩散式，可选手动吸气","targets":"CH4/HC、CO、H2S、O₂（可燃气体 27 种切换）","scope_gas":["H2","O2"],"other":"H2 经 HC 传感器换算 readings","use":"约 100 g 全球最轻，IP66/68，巡检/受限空间","source":"rikenkeiki.com.my/product/gx-3r"},{"model":"GX-3R Pro","type":"便携式","form":"五合一（扩散式）","principle":"新陶瓷催化 + 恒电位电解","sampling":"扩散式","targets":"可燃、O₂、CO、H2S、SO₂ 或 CO₂ 选配","scope_gas":["H2","O2"],"other":"","use":"IP66/68（2 m/1 h），倒地/恐慌报警","source":"理研公众号文章"},{"model":"GX-Force","type":"便携式","form":"四合一","principle":"R 系列传感器（催化/电化学）","sampling":"扩散式","targets":"CH4/HC、O₂、CO、H2S；27 种可燃气体换算表","scope_gas":["H2","O2"],"other":"","use":"约 300 g，IP67，3 m 跌落，30 h 续航，USB-C","source":"product.rikenkeiki.co.jp GX-Force 样册"},{"model":"GX-6000","type":"便携式","form":"六合一（泵吸式）","principle":"催化/电化学/PID 选配","sampling":"泵吸式（远程取样）","targets":"HC、O₂、CO、H2S + 2 路毒性/VOC（PID 10.6/10.0/11.7 eV）","scope_gas":["H2","O2"],"other":"","use":"最小六气体泵吸式，巡检远程取样","source":"rikenkeiki-me.com"},{"model":"GX-9000","type":"便携式","form":"六合一（泵吸式）","principle":"催化/电化学/PID","sampling":"泵吸式","targets":"最多 6 气体（含 PID VOC）","scope_gas":["H2","O2"],"other":"","use":"蓝牙，IP66/68 等效，1.5 m 跌落","source":"理研公众号文章 + 经销商资料"},{"model":"HS-04","type":"便携式","form":"单一气体（H2S）","principle":"电化学","sampling":"扩散式","targets":"H2S","scope_gas":[],"other":"","use":"H2S 专用轻量机型（文章产品目录）","source":"理研公众号文章"},{"model":"TP-70D","type":"固定式","form":"毒性气体（AsH3 等特殊气体）","principle":"电化学/半导体（按气体选配）","sampling":"扩散/泵吸按配置","targets":"AsH3 等毒性特殊气体（文章：AsH3 关联 8 款之一）","scope_gas":[],"other":"","use":"半导体毒性气监测（文章示例：AsH3 → TP-70D）","source":"理研公众号文章"}],"vendors":[{"name":"华特气体（华特股份）","tags":["特种气体国产化领军","ASML/Gigaphoton 认证","客户覆盖率>90%"],"profile":"广东华特气体股份有限公司，特种气体国产化民族厂商，参与制定 28 项国家标准；半导体刻蚀/光刻用含氟气体为核心。","products":"6N 高纯氩气、C2F6、蚀刻用氟碳气体（CF4/C4F8 类）、含氟混合气、半导体光刻气","source":"www.huategas.com 公司官网及公开资料"},{"name":"金宏气体","tags":["科创板 688106","超纯氨市占率 50%+","7N 超纯氨国产化"],"profile":"苏州金宏气体股份有限公司，超纯氨打破国外垄断、填补国内空白并创立国家行业标准；电子级超高纯气体达替代进口水平。","products":"超纯氨（7N）、高纯氧化亚氮、高纯二氧化碳、高纯氢、八氟环丁烷 C4F8、六氟丁二烯 C4F6、一氟甲烷 CH3F、硅烷混合气、电子级氧/氮","source":"金宏气体 2023/2024 年年度报告"},{"name":"南大光电","tags":["创业板 300346","NF3 产能 4000 t/a","C4F6 产能 60 t/a"],"profile":"江苏南大光电材料股份有限公司，三大业务：前驱体材料、电子特气、光刻胶；高纯含氟电子特气供应台积电/中芯国际/华虹等。","products":"三氟化氮 NF3（4.6N）、六氟化硫 SF6（电子级 5N）、六氟丁二烯 C4F6、磷烷/砷烷/三氟化硼安全源","source":"natachem.com 电子特气产品页；南大光电（淄博）官网"}],"vendor_gases":[{"vendor":"华特气体（华特股份）","formula":"Ar","product":"6N 高纯氩气","grade":"6N","source":"华特官网公开产品"},{"vendor":"华特气体（华特股份）","formula":"C2F6","product":"C2F6 特气","grade":"—","source":"华特官网公开产品"},{"vendor":"华特气体（华特股份）","formula":"CF4","product":"蚀刻用氟碳气体（CF4 类）","grade":"—","source":"华特江苏基地公开项目信息（蚀刻用氟碳气体）"},{"vendor":"华特气体（华特股份）","formula":"C4F8","product":"蚀刻用氟碳气体（C4F8 类）","grade":"—","source":"同上口径，具体型号待厂商样册确认"},{"vendor":"金宏气体","formula":"NH3","product":"超纯氨","grade":"7N 电子级","source":"金宏 2023 年报"},{"vendor":"金宏气体","formula":"N2O","product":"高纯氧化亚氮","grade":"电子级","source":"金宏 2023 年报"},{"vendor":"金宏气体","formula":"CO2","product":"高纯二氧化碳","grade":"电子级","source":"金宏 2023 年报"},{"vendor":"金宏气体","formula":"H2","product":"高纯氢","grade":"电子级","source":"金宏 2023 年报"},{"vendor":"金宏气体","formula":"C4F8","product":"八氟环丁烷","grade":"电子级","source":"金宏 2024 年报"},{"vendor":"金宏气体","formula":"C4F6","product":"六氟丁二烯","grade":"电子级","source":"金宏 2024 年报"},{"vendor":"金宏气体","formula":"CH3F","product":"一氟甲烷","grade":"电子级","source":"金宏 2024 年报"},{"vendor":"金宏气体","formula":"SiH4","product":"硅烷混合气","grade":"电子级","source":"金宏 2023 年报"},{"vendor":"金宏气体","formula":"O2","product":"电子级氧（大宗载气）","grade":"电子级","source":"金宏 2023 年报"},{"vendor":"金宏气体","formula":"N2","product":"电子级氮（大宗载气）","grade":"电子级","source":"金宏 2023 年报"},{"vendor":"南大光电","formula":"NF3","product":"三氟化氮","grade":"4.6N；47L/440L/bundle/8800L/13200L/18800L","source":"natachem.com 电子特气页"},{"vendor":"南大光电","formula":"SF6","product":"六氟化硫","grade":"电子级 5N；47L/440L/880L","source":"natachem.com 电子特气页"},{"vendor":"南大光电","formula":"C4F6","product":"六氟丁二烯","grade":"淄博基地产能 60 t/a","source":"zbnata.com 公开资料"},{"vendor":"南大光电","formula":"PH3","product":"磷烷安全源 PH3 AGS / 磷化氢","grade":"5N7 / 6N、6N5；0.44–6.6 L","source":"natachem.com 电子特气页"},{"vendor":"南大光电","formula":"AsH3","product":"砷化氢 / 安全源砷烷 AsH3 AGS","grade":"6N、6N5 / 5N5；40L、0.44–6.6 L","source":"natachem.com 电子特气页"},{"vendor":"南大光电","formula":"BF3","product":"三氟化硼安全源 BF3 AGS","grade":"3N；0.44–6.6 L","source":"natachem.com 电子特气页"}],"industries":[{"name":"半导体/电子制造","icon":"◈","processes":[{"name":"特殊气体供应/气柜","gases":["PH3","AsH3","B2H6","SiH4","GeH4","NF3","HCl","HF","HBr","Cl2","F2","NH3","H2Se","BCl3"]},{"name":"CVD/ALD","gases":["SiH4","NH3","TEOS","TMA","TMB","TEB","GeH4","ALD 前驱体"]},{"name":"刻蚀","gases":["CF4","C4F8","C4F6","CHF3","CH2F2","CH3F","NF3","Cl2","BCl3","O2","Ar"]},{"name":"离子注入/扩散","gases":["BF3","PH3","B2H6","AsH3","GeH4","SiH4","O2","Ar","H2"]},{"name":"清洗/溶剂工艺","gases":["HF","NH3","NMP","IPA","HF 混酸"]},{"name":"洁净室/厂务","gases":["O2","N2","Ar","H2","CO2","VOC"]}]},{"name":"锂电池/新能源","icon":"▣","processes":[{"name":"涂布/烘干","gases":["NMP","甲苯","碳酸二甲酯"]},{"name":"NMP 回收","gases":["NMP"]},{"name":"化成","gases":["CO","CO2","H2","电解液挥发"]}]},{"name":"石油化工","icon":"⛽","processes":[{"name":"储罐/反应/输送/装卸/检维修","gases":["H2S","CO","CH4","NH3","Cl2","HCl","苯系物"]}]},{"name":"化工","icon":"⚗","processes":[{"name":"反应/储存/输送/检维修","gases":["Cl2","HCl","NH3","H2S","CO","甲苯"]}]},{"name":"船舶/海运","icon":"⚓","processes":[{"name":"机舱/货舱/泵舱/受限空间","gases":["H2S","CO","CH4","O2 缺氧"]}]},{"name":"污水/环境","icon":"≈","processes":[{"name":"污水池/污泥/沼气/受限空间","gases":["H2S","CH4","CO2","O2 缺氧"]}]},{"name":"氢能/燃料电池","icon":"H₂","processes":[{"name":"制氢/储氢/输氢/加氢","gases":["H2","O2"]}]},{"name":"钢铁/工业能源","icon":"⊞","processes":[{"name":"高炉/转炉/煤气/锅炉/检修","gases":["CO","CH4","H2S","O2 缺氧"]}]}],"cylinders":[{"name":"氮气","formula":"N2","molar_mass":28.01,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氧气","formula":"O2","molar_mass":31.998,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氩气","formula":"Ar","molar_mass":39.95,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氢气","formula":"H2","molar_mass":2.016,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氦气","formula":"He","molar_mass":4.003,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氖气","formula":"Ne","molar_mass":20.18,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氪气","formula":"Kr","molar_mass":83.8,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氙气","formula":"Xe","molar_mass":131.29,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"空气","formula":"Air","molar_mass":28.97,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"一氧化碳","formula":"CO","molar_mass":28.01,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"一氧化氮","formula":"NO","molar_mass":30.01,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"三氟化氮","formula":"NF3","molar_mass":71.0,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"四氟化碳","formula":"CF4","molar_mass":88.0,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"六氟乙烷","formula":"C2F6","molar_mass":138.01,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"八氟丙烷","formula":"C3F8","molar_mass":188.02,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"三氟甲烷","formula":"CHF3","molar_mass":70.44,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"二氟甲烷","formula":"CH2F2","molar_mass":52.02,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氟甲烷","formula":"CH3F","molar_mass":34.03,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"八氟环丁烷","formula":"C4F8","molar_mass":200.03,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"六氟丁二烯","formula":"C4F6","molar_mass":160.03,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"全氟甲基环戊烯","formula":"C5F8","molar_mass":264.04,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"六氟化硫","formula":"SF6","molar_mass":146.06,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"硅烷","formula":"SiH4","molar_mass":32.12,"type":"compressed","cyl_l":40,"fill_bar":50,"note":"特种气体，充压较低"},{"name":"磷化氢","formula":"PH3","molar_mass":33.99,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"乙硼烷","formula":"B2H6","molar_mass":27.67,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"锗烷","formula":"GeH4","molar_mass":76.62,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"砷化氢","formula":"AsH3","molar_mass":77.95,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"三氟化硼","formula":"BF3","molar_mass":67.81,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氯化氟","formula":"ClF","molar_mass":54.45,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"氟气","formula":"F2","molar_mass":38.0,"type":"compressed","cyl_l":40,"fill_bar":150},{"name":"六氟化钨","formula":"WF6","molar_mass":275.83,"type":"compressed","cyl_l":40,"fill_bar":30,"note":"常温为固体，按升华气估算"},{"name":"甲烷","formula":"CH4","molar_mass":16.04,"type":"liquefied","cyl_l":40,"fill_kg":18},{"name":"乙烯","formula":"C2H4","molar_mass":28.05,"type":"liquefied","cyl_l":40,"fill_kg":40},{"name":"乙炔","formula":"C2H2","molar_mass":26.04,"type":"liquefied","cyl_l":40,"fill_kg":25,"note":"溶解于丙酮的多孔填料瓶"},{"name":"丙烷","formula":"C3H8","molar_mass":44.09,"type":"liquefied","cyl_l":40,"fill_kg":21},{"name":"丁烷","formula":"C4H10","molar_mass":58.12,"type":"liquefied","cyl_l":40,"fill_kg":21},{"name":"二氧化碳","formula":"CO2","molar_mass":44.01,"type":"liquefied","cyl_l":40,"fill_kg":20},{"name":"氨","formula":"NH3","molar_mass":17.03,"type":"liquefied","cyl_l":40,"fill_kg":25},{"name":"一氧化二氮","formula":"N2O","molar_mass":44.013,"type":"liquefied","cyl_l":40,"fill_kg":20},{"name":"氯气","formula":"Cl2","molar_mass":70.9,"type":"liquefied","cyl_l":500,"fill_kg":500,"note":"液氯大瓶"},{"name":"氯化氢","formula":"HCl","molar_mass":36.46,"type":"liquefied","cyl_l":40,"fill_kg":25},{"name":"硫化氢","formula":"H2S","molar_mass":34.08,"type":"liquefied","cyl_l":40,"fill_kg":25},{"name":"二氧化硫","formula":"SO2","molar_mass":64.07,"type":"liquefied","cyl_l":40,"fill_kg":25},{"name":"三氯化硼","formula":"BCl3","molar_mass":117.17,"type":"liquefied","cyl_l":40,"fill_kg":40,"note":"常温液体"},{"name":"四氯化钛","formula":"TiCl4","molar_mass":189.69,"type":"liquefied","cyl_l":40,"fill_kg":55,"note":"常温液体"},{"name":"四氯化硅","formula":"SiCl4","molar_mass":169.9,"type":"liquefied","cyl_l":40,"fill_kg":47,"note":"常温液体"},{"name":"二氯硅烷","formula":"SiH2Cl2","molar_mass":101.01,"type":"liquefied","cyl_l":40,"fill_kg":38,"note":"常温液体"},{"name":"三氯硅烷","formula":"SiHCl3","molar_mass":135.45,"type":"liquefied","cyl_l":40,"fill_kg":44,"note":"常温液体"},{"name":"三氯氧磷","formula":"POCl3","molar_mass":153.33,"type":"liquefied","cyl_l":40,"fill_kg":52,"note":"常温液体"},{"name":"三氯化磷","formula":"PCl3","molar_mass":137.33,"type":"liquefied","cyl_l":40,"fill_kg":45,"note":"常温液体"}],"safety":[{"group":"flammable","category":"可燃","name":"乙炔","en":"Acetylene","tci":0.03,"lel":0.023,"uel":1.0,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"氨","en":"Ammonia","tci":0.401,"lel":0.154,"uel":0.302,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"砷化氢","en":"Arsine","tci":0.039,"lel":0.039,"uel":0.98,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"溴代甲烷","en":"Bromomethane","tci":0.139,"lel":0.086,"uel":0.16,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"1,2-丁二烯","en":"1,2-Butadiene","tci":0.02,"lel":0.014,"uel":0.115,"note":"UEL 参考 1,3-丁二烯"},{"group":"flammable","category":"可燃","name":"1,3-丁二烯","en":"1,3-Butadiene","tci":0.02,"lel":0.014,"uel":0.115,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"正丁烷","en":"n-Butane","tci":0.036,"lel":0.014,"uel":0.085,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"1-丁烯","en":"1-Butene","tci":0.033,"lel":0.015,"uel":0.093,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"顺丁烯","en":"cis-Butene","tci":0.033,"lel":0.015,"uel":0.093,"note":"UEL 参考丁烯"},{"group":"flammable","category":"可燃","name":"反丁烯","en":"trans-Butene","tci":0.033,"lel":0.015,"uel":0.093,"note":"UEL 参考丁烯"},{"group":"flammable","category":"可燃","name":"一氧化碳","en":"Carbon monoxide","tci":0.152,"lel":0.109,"uel":0.74,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"羰基硫","en":"Carbonyl sulfide","tci":0.065,"lel":0.065,"uel":0.285,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"二氟氯乙烷","en":"Chlorodifluoroethane","tci":0.264,"lel":0.063,"uel":0.164,"note":"UEL 为参考值"},{"group":"flammable","category":"可燃","name":"氯乙烷","en":"Chloroethane","tci":0.058,"lel":0.036,"uel":0.154,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"三氟氯乙烯","en":"Chlorotrifluoroethylene","tci":0.074,"lel":0.046,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"氰","en":"Cyanogen","tci":0.039,"lel":0.039,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"环丁烷","en":"Cyclobutane","tci":0.029,"lel":0.018,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"环丙烷","en":"Cyclopropane","tci":0.034,"lel":0.024,"uel":0.104,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"氘","en":"Deuterium","tci":0.067,"lel":0.067,"uel":0.75,"note":"UEL 参考氢气"},{"group":"flammable","category":"可燃","name":"乙硼烷","en":"Diborane","tci":0.009,"lel":0.009,"uel":0.88,"note":"ILO ICSC"},{"group":"flammable","category":"可燃","name":"二氯甲硅烷","en":"Dichlorosilane","tci":0.025,"lel":0.025,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"氟利昂(二氟乙烷)","en":"Difluoroethane","tci":0.087,"lel":0.04,"uel":0.21,"note":"UEL 为参考值"},{"group":"flammable","category":"可燃","name":"二氟乙烯","en":"Difluoroethylene","tci":0.066,"lel":0.047,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"二甲醚","en":"Dimethyl ether","tci":0.038,"lel":0.027,"uel":0.27,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"二甲胺","en":"Dimethylamine","tci":0.028,"lel":0.028,"uel":0.144,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"新戊烷","en":"Neopentane","tci":0.021,"lel":0.013,"uel":0.087,"note":"UEL 为参考值"},{"group":"flammable","category":"可燃","name":"乙烷","en":"Ethane","tci":0.045,"lel":0.024,"uel":0.155,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"甲基乙基醚","en":"Ethyl methyl ether","tci":0.028,"lel":0.02,"uel":0.101,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"乙基乙炔","en":"Ethylacetylene","tci":0.018,"lel":0.013,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"乙烯","en":"Ethylene","tci":0.041,"lel":0.024,"uel":0.32,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"环氧乙烷","en":"Ethylene oxide","tci":0.048,"lel":0.026,"uel":1.0,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"氟乙烷","en":"Fluoroethane","tci":0.061,"lel":0.038,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"氟甲烷","en":"Fluoromethane","tci":0.09,"lel":0.056,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"锗烷","en":"Germane","tci":0.01,"lel":0.01,"uel":0.98,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"氢气","en":"Hydrogen","tci":0.055,"lel":0.04,"uel":0.75,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"硒化氢","en":"Hydrogen selenide","tci":0.04,"lel":0.04,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"硫化氢","en":"Hydrogen sulfide","tci":0.089,"lel":0.039,"uel":0.45,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"异丁烷","en":"Isobutane","tci":0.034,"lel":0.015,"uel":0.084,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"异丁烯","en":"Isobutene","tci":0.04,"lel":0.016,"uel":0.096,"note":"UEL 参考丁烯"},{"group":"flammable","category":"可燃","name":"甲烷","en":"Methane","tci":0.087,"lel":0.044,"uel":0.15,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"氯甲烷","en":"Methyl chloride","tci":0.123,"lel":0.076,"uel":0.174,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"甲硫醇","en":"Methyl mercaptan","tci":0.057,"lel":0.041,"uel":0.218,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"亚硝酸甲酯","en":"Methyl nitrite","tci":0.053,"lel":0.053,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"甲基硅烷","en":"Methylsilane","tci":0.013,"lel":0.013,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"丙炔","en":"Propyne","tci":0.025,"lel":0.018,"uel":1.0,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"甲胺","en":"Methylamine","tci":0.069,"lel":0.049,"uel":0.207,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"3-甲基-1-丁烯","en":"3-Methyl-1-butene","tci":0.024,"lel":0.015,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"乙胺","en":"Ethylamine","tci":0.057,"lel":0.035,"uel":0.14,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"磷化氢","en":"Phosphine","tci":0.017,"lel":0.016,"uel":0.98,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"丙二烯","en":"Propadiene","tci":0.027,"lel":0.019,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"丙烷","en":"Propane","tci":0.037,"lel":0.017,"uel":0.095,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"丙烯","en":"Propene","tci":0.042,"lel":0.018,"uel":0.103,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"硅烷","en":"Silane","tci":0.01,"lel":0.014,"uel":0.98,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"四氟乙烯","en":"Tetrafluoroethylene","tci":0.105,"lel":0.105,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"三氟乙烷(R143a)","en":"Trifluoroethane","tci":0.113,"lel":0.07,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"三氟乙烯","en":"Trifluoroethylene","tci":0.131,"lel":0.105,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"三甲胺","en":"Trimethylamine","tci":0.032,"lel":0.02,"uel":0.116,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"三甲基硅烷","en":"Trimethylsilane","tci":0.013,"lel":0.013,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"溴乙烯","en":"Vinyl bromide","tci":0.09,"lel":0.056,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"氯乙烯","en":"Vinyl chloride","tci":0.061,"lel":0.038,"uel":0.31,"note":"Tci/LEL: GB/T 34710.3 表A.1"},{"group":"flammable","category":"可燃","name":"氟乙烯","en":"Vinyl fluoride","tci":0.047,"lel":0.029,"uel":null,"note":"UEL 未收录"},{"group":"flammable","category":"可燃","name":"乙烯基甲基醚","en":"Vinyl methyl ether","tci":0.036,"lel":0.022,"uel":null,"note":"UEL 未收录"},{"group":"inert","category":"不可燃(惰性)","name":"氮气","en":"Nitrogen","kk":1,"note":"Kk: GB/T 34710.3 表A.4（N2）"},{"group":"inert","category":"不可燃(惰性)","name":"二氧化碳","en":"Carbon dioxide","kk":1.5,"note":"Kk: GB/T 34710.3 表A.4（CO2）"},{"group":"inert","category":"不可燃(惰性)","name":"氦气","en":"Helium","kk":0.9,"note":"Kk: GB/T 34710.3 表A.4（He）"},{"group":"inert","category":"不可燃(惰性)","name":"氩气","en":"Argon","kk":0.55,"note":"Kk: GB/T 34710.3 表A.4（Ar）"},{"group":"inert","category":"不可燃(惰性)","name":"氖气","en":"Neon","kk":0.7,"note":"Kk: GB/T 34710.3 表A.4（Ne）"},{"group":"inert","category":"不可燃(惰性)","name":"氪气","en":"Krypton","kk":0.5,"note":"Kk: GB/T 34710.3 表A.4（Kr）"},{"group":"inert","category":"不可燃(惰性)","name":"氙气","en":"Xenon","kk":0.5,"note":"Kk: GB/T 34710.3 表A.4（Xe）"},{"group":"inert","category":"不可燃(惰性)","name":"二氧化硫","en":"Sulfur dioxide","kk":1.5,"note":"Kk: GB/T 34710.3 表A.4（SO2）"},{"group":"inert","category":"不可燃(惰性)","name":"六氟化硫","en":"Sulfur hexafluoride","kk":4,"note":"Kk: GB/T 34710.3 表A.4（SF6）"},{"group":"inert","category":"不可燃(惰性)","name":"四氟化碳","en":"Carbon tetrafluoride","kk":2,"note":"Kk: GB/T 34710.3 表A.4（CF4）"},{"group":"inert","category":"不可燃(惰性)","name":"八氟丙烷","en":"Octafluoropropane","kk":1.5,"note":"Kk: GB/T 34710.3 表A.4（C3F8）"},{"group":"inert","category":"不可燃(惰性)","name":"空气","en":"Air","kk":1,"note":"Kk: GB/T 34710.3 表A.4（Air）"},{"group":"inert","category":"不可燃(惰性)","name":"水蒸气","en":"Water vapor","kk":1.5,"note":"Kk: GB/T 34710.3 表A.4（H2O）"},{"group":"inert","category":"不可燃(惰性)","name":"其他三原子及以上惰性气体","en":"Other inert gas (>=3 atoms)","kk":1.5,"note":"Kk: GB/T 34710.3 表A.4（—）"},{"group":"oxidizing","category":"⚠氧化性","name":"氧气","en":"Oxygen","note":"标准不适用：氧化性气体"},{"group":"oxidizing","category":"⚠氧化性","name":"氧化亚氮(笑气)","en":"Nitrous oxide","note":"标准不适用：氧化性气体"},{"group":"oxidizing","category":"⚠氧化性","name":"氯气","en":"Chlorine","note":"标准不适用：氧化性气体"},{"group":"oxidizing","category":"⚠氧化性","name":"氟气","en":"Fluorine","note":"标准不适用：氧化性气体"}]};
+const $ = (s)=>document.querySelector(s);
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('main section').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); $('#t-'+b.dataset.t).classList.add('on');
+});
+const esc = (s)=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const chip = (t,cls='')=>`<span class="chip ${cls}">${esc(t)}</span>`;
+const sc = DATA.scope_gases;
+const ag = DATA.all_gases;
+
+/* ---- 气体卡片（50 种全目录，九种核心在前高亮） ---- */
+function renderGases(){
+  const q = $('#gSearch').value.trim().toLowerCase();
+  const list = ag.filter(g=>!q || (g.name+g.formula).toLowerCase().includes(q));
+  $('#gasGrid').innerHTML = list.map(g=>{
+    const c=g.cylinder, s=g.safety;
+    const riskHtml = g.risk.map(r=>chip(r,/可燃/.test(r)?'o':/缺氧/.test(r)?'g':/半导体/.test(r)?'b':'r')).join('');
+    const hint = g.formula==='Ar'?'氩气为窒息性气体，不设专用探测器，用 O₂ 传感器监测缺氧（双级 L-LL/L-H/H-HH）'
+      :g.formula==='O2'?'富氧环境助燃风险，O₂ 传感器双级报警，同时关注可燃气体传感器'
+      :g.formula==='H2'?'极易燃：接触燃烧式/热线半导体式主探测，泄漏探测与紧急切断必配'
+      :g.is9?'优先按推荐原理选型；微可燃气体（CHF3/CH2F2/CH3F）泄漏探测必配并联动紧急切断'
+      : g.principle.includes('理研')?'理研小程序导出后按其产品矩阵确认专用传感器'
+      :'按理研产品矩阵选配传感器（电化学/半导体/NDIR/催化），毒性腐蚀气体向厂商确认专用方案';
+    return `<div class="card"${g.is9?' style="border:2px solid var(--blue)"':''}>
+    <h3>${g.is9?'<span class="tag9">核心</span> ':''}${esc(g.name)}<span class="f">${esc(g.formula)}</span></h3>
+    <div class="chips">${riskHtml}${chip(g.category)}${g.is9?'<span class="chip g">九种核心</span>':''}</div>
+    <div class="kv">
+      <b>供应压力</b><span>${esc(g.supply_text)}</span>
+      <b>推荐原理</b><span>${esc(g.principle)||'<i style="color:#5b6b7a">理研小程序导出待确认</i>'}</span>
+      <b>钢瓶</b><span>${c?esc(c.name)+' · '+c.cyl_l+' L · '+(c.fill_bar?c.fill_bar+' bar':c.fill_kg+' kg'):'—'} ≈ <b>${c?c.nm3:'—'} Nm³</b></span>
+      <b>安全浓度</b><span>${s?`Tci ${s.tci==null?'—':(s.tci*100).toFixed(1)+'%'} · LEL ${s.lel==null?'—':(s.lel*100).toFixed(1)+'%'} · UEL ${s.uel==null?'—':(s.uel*100).toFixed(1)+'%'}`:'数据待补，见安全浓度页'}</span>
+      <b>备注</b><span>${esc(g.notes||'—')}</span>
+    </div>
+    ${g.is9||g.formula==='Ar'||g.formula==='O2'||g.formula==='H2'?`<div class="hint">选型提示：${esc(hint)}</div>`:''}
+  </div>`;
+  }).join('') || '<p class="sub">无匹配气体</p>';
+}
+$('#gSearch').addEventListener('input', renderGases);
+renderGases();
+
+/* ---- 产品匹配 ---- */
+const pGasSel=$('#pGas');
+sc.forEach(g=>{const o=document.createElement('option');o.value=g.formula;o.textContent=g.name+' '+g.formula;pGasSel.appendChild(o);});
+function renderProducts(){
+  const q=$('#pSearch').value.trim().toLowerCase(),
+        ty=$('#pType').value, gs=$('#pGas').value;
+  const rows=DATA.products.filter(p=>{
+    if(ty&&p.type!==ty)return false;
+    if(gs&&!p.scope_gas.includes(gs))return false;
+    if(!q)return true;
+    return (p.model+p.principle+p.targets+p.use).toLowerCase().includes(q);
+  });
+  $('#pTable').innerHTML=`<tr><th>型号</th><th>形态</th><th>检测原理</th><th>取样方式</th><th>覆盖气体(本工具范围)</th><th>应用要点</th></tr>`+
+    rows.map(p=>`<tr><td><b>${esc(p.model)}</b></td><td>${esc(p.type)}</td><td>${esc(p.principle)}</td><td>${esc(p.sampling)}</td>
+      <td>${p.scope_gas.length?p.scope_gas.map(f=>{const g=sc.find(x=>x.formula===f);return g?esc(g.name):f}).join('、'):'<span class="warn">不直接覆盖</span>'}${p.other?`<br><span class="warn">${esc(p.other)}</span>`:''}</td>
+      <td>${esc(p.use)}</td></tr>`).join('')||'<tr><td colspan="6">无匹配产品</td></tr>';
+  $('#pNote').textContent=`已核实 ${DATA.products.length} 款（理研小程序公告口径共 79 款；其余 71 款需小程序导出或厂商资料补全后追加到 data/riken_products.json）。`;
+}
+['input','change'].forEach(ev=>{$('#pSearch').addEventListener(ev,renderProducts);$('#pType').addEventListener(ev,renderProducts);pGasSel.addEventListener(ev,renderProducts);});
+renderProducts();
+
+/* ---- 多厂商匹配 ---- */
+const vNames = DATA.vendors.map(v=>v.name);
+const vSel=$('#vVendor');
+vNames.forEach(n=>{const o=document.createElement('option');o.value=n;o.textContent=n;vSel.appendChild(o);});
+const vMap = {};  // formula -> [{vendor, product, grade, source}]
+DATA.vendor_gases.forEach(v=>{(vMap[v.formula]=vMap[v.formula]||[]).push(v);});
+function gasName(f){const g=sc.find(x=>x.formula===f)||ag.find(x=>x.formula===f);return g?(g.name+' '+f):f;}
+function renderVendors(){
+  const q=$('#vSearch').value.trim().toLowerCase(), vf=$('#vVendor').value;
+  const gases=Object.keys(vMap).filter(f=>{
+    if(vf&&!vMap[f].some(v=>v.vendor===vf))return false;
+    if(!q)return true;
+    return f.toLowerCase().includes(q)||vMap[f].some(v=>(v.vendor+v.product+v.grade).toLowerCase().includes(q));
+  });
+  $('#vTable').innerHTML=`<tr><th>气体</th><th>${esc(vNames[0])}</th><th>${esc(vNames[1])}</th><th>${esc(vNames[2])}</th></tr>`+
+    gases.map(f=>{
+      const cell=v=>{const e=vMap[f].find(x=>x.vendor===v);return e?`<span class="ok">${esc(e.product)}</span><br><span style="font-size:11.5px;color:#5b6b7a">${esc(e.grade)}<br>来源：${esc(e.source)}</span>`:'<span style="color:#c8d2da">—</span>';};
+      return `<tr><td><b>${esc(gasName(f))}</b></td>${vNames.map(cell).join('')}</tr>`;
+    }).join('')||'<tr><td colspan="4">无匹配气体</td></tr>';
+  $('#vNote').textContent=`共 ${DATA.vendor_gases.length} 条供应记录、覆盖 ${Object.keys(vMap).length} 种气体；「—」= 公开资料未检索到该厂商该气体条目，欢迎厂商补充（AI 初筛 + 人工复核后入库）。`;
+}
+$('#vCards').innerHTML=DATA.vendors.map(v=>`<div class="card">
+  <h3>${esc(v.name)}</h3>
+  <div class="chips">${v.tags.map(t=>chip(t)).join('')}</div>
+  <div class="kv"><b>厂商定位</b><span>${esc(v.profile)}</span>
+    <b>代表产品</b><span>${esc(v.products)}</span>
+    <b>资料来源</b><span>${esc(v.source)}</span></div>
+</div>`).join('');
+['input','change'].forEach(ev=>{$('#vSearch').addEventListener(ev,renderVendors);vSel.addEventListener(ev,renderVendors);});
+renderVendors();
+
+/* ---- 行业工艺 ---- */
+$('#indWrap').innerHTML=DATA.industries.map(ind=>`<div class="ind-card">
+  <h3>${ind.icon} ${esc(ind.name)}</h3>
+  <div class="procs">${ind.processes.map(pr=>`<div class="proc">${esc(pr.name)}</div>
+    <div class="gas-line">${(pr.gases||[]).map(g=>{
+      const is9=sc.some(s=>s.name===g||s.formula===g||(g.includes('O₂')&&s.formula==='O2'));
+      return `<span class="${is9?'tag9':''}">${esc(g)}</span>`}).join(' ')}</div>`).join('')}</div>
+</div>`).join('');
+
+/* ---- 钢瓶换算 ---- */
+const cSel=$('#cSel');
+DATA.cylinders.forEach((c,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${c.name} ${c.formula} · ${c.cyl_l}L`;cSel.appendChild(o);});
+function recompute(){
+  const c=DATA.cylinders[cSel.value], L=parseFloat($('#cylL').value)||0, F=parseFloat($('#fill').value)||0;
+  $('#fillUnit').textContent=c.type==='compressed'?'bar':'kg';
+  if(isNaN(L)||isNaN(F)||L<=0||F<=0){$('#cResult').textContent='—';$('#cNote').textContent='';return;}
+  let nm3, note;
+  if(c.type==='compressed'){nm3=L*F/1.01325;note=`压缩气体：Nm³ ≈ ${L} L × ${F} bar ÷ 1.01325 ≈ ${nm3.toFixed(1)} Nm³（标准状态）`;}
+  else{nm3=F*22.414/c.molar_mass;note=`液化气体：Nm³ ≈ ${F} kg × 22.414 ÷ ${c.molar_mass} g/mol ≈ ${nm3.toFixed(1)} Nm³（按理想气体估算）`;}
+  $('#cResult').textContent=nm3.toFixed(1)+' Nm³';
+  $('#cNote').textContent=note+'。实际以钢瓶铭牌与供应商规格为准。';
+}
+cSel.onchange=recompute;$('#cylL').oninput=recompute;$('#fill').oninput=recompute;
+recompute();
+$('#cTable').innerHTML=`<tr><th>气体</th><th>化学式</th><th>类型</th><th>容积(L)</th><th>充压/充装量</th><th>满瓶约Nm³</th><th>备注</th></tr>`+
+  DATA.cylinders.map((c,i)=>{
+    const is9=sc.some(s=>s.formula===c.formula);
+    const fill=c.type==='compressed'?c.fill_bar+' bar':c.fill_kg+' kg';
+    const nm3=c.type==='compressed'?(c.cyl_l*c.fill_bar/1.01325).toFixed(1):(c.fill_kg*22.414/c.molar_mass).toFixed(1);
+    return `<tr${is9?' style="background:#e8f1f6"':''}><td><b>${esc(c.name)}</b>${is9?' <span class="tag9">特种气体</span>':''}</td>
+      <td style="font-family:Consolas,monospace">${esc(c.formula)}</td><td>${c.type==='compressed'?'压缩':'液化'}</td>
+      <td>${c.cyl_l}</td><td>${fill}</td><td><b>${nm3}</b></td><td style="font-size:12px;color:#5b6b7a">${esc(c.note||'')}</td></tr>`;
+  }).join('');
+
+/* ---- 安全浓度 ---- */
+function renderSafety(){
+  const q=$('#sSearch').value.trim().toLowerCase();
+  const rows=DATA.safety.filter(g=>!q||(g.name+g.en+g.formula||'').toLowerCase().includes(q));
+  const pct=v=>v==null?'—':(v*100).toFixed(1)+'%';
+  $('#sTable').innerHTML=`<tr><th>气体</th><th>化学式</th><th>分组</th><th>Tci</th><th>LEL</th><th>UEL</th><th>来源备注</th></tr>`+
+    rows.map(g=>`<tr><td><b>${esc(g.name)}</b>${g.en?'<br><span style="color:#5b6b7a;font-size:11.5px">'+esc(g.en)+'</span>':''}</td>
+      <td style="font-family:Consolas,monospace">${esc(g.formula||'')}</td><td>${esc(g.category)}</td>
+      <td>${g.tci==null?'—':(g.tci*100).toFixed(1)+'%'}</td><td>${pct(g.lel)}</td><td>${pct(g.uel)}</td><td style="font-size:12px;color:#5b6b7a">${esc(g.note||'')}</td></tr>`).join('')||'<tr><td colspan="7">无匹配气体</td></tr>';
+}
+$('#sSearch').addEventListener('input',renderSafety);renderSafety();
+
+/* ---- 选型留痕（localStorage + CSV 导出） ---- */
+const rGas=$('#rGas');
+ag.forEach(g=>{const o=document.createElement('option');o.value=g.formula;o.textContent=(g.is9?'【核心】':'')+g.name+' '+g.formula;rGas.appendChild(o);});
+const RKEY='sgst_records_v1';
+function loadRecs(){try{return JSON.parse(localStorage.getItem(RKEY))||[]}catch(e){return[]}}
+function saveRecs(rs){localStorage.setItem(RKEY,JSON.stringify(rs));}
+let recs=loadRecs();
+function renderRecs(){
+  $('#rTable').innerHTML=recs.length?`<tr><th>时间</th><th>气体</th><th>记录类型</th><th>型号 / 产品</th><th>备注</th><th>操作</th></tr>`+
+    recs.map((r,i)=>`<tr><td style="font-size:12px">${esc(r.time)}</td><td><b>${esc(r.gas)}</b></td><td>${esc(r.type)}</td><td>${esc(r.item)}</td><td style="font-size:12px;color:#5b6b7a">${esc(r.note||'')}</td>
+      <td><button data-del="${i}" style="border:0;background:none;color:var(--red);cursor:pointer;font-size:12.5px">删除</button></td></tr>`).join('')
+    :'<tr><td colspan="6" style="color:#5b6b7a">暂无选型记录——在上方「记入选型」记录每次选型动作，导出 CSV 留档。</td></tr>';
+  document.querySelectorAll('#rTable button[data-del]').forEach(b=>b.onclick=()=>{
+    recs.splice(+b.dataset.del,1);saveRecs(recs);renderRecs();
+    $('#rMsg').textContent='已删除 1 条记录。';
+  });
+}
+$('#rAdd').onclick=()=>{
+  const gas=rGas.value, type=$('#rType').value, item=$('#rItem').value.trim(), note=$('#rNote').value.trim();
+  if(!item){$('#rMsg').textContent='请填写「型号 / 产品」。';return;}
+  recs.push({time:new Date().toLocaleString('zh-CN'),gas,type,item,note});
+  saveRecs(recs);renderRecs();
+  $('#rItem').value='';$('#rNote').value='';
+  $('#rMsg').textContent=`已记录：${gas} · ${type} · ${item}（共 ${recs.length} 条）。`;
+};
+$('#rExport').onclick=()=>{
+  if(!recs.length){$('#rMsg').textContent='暂无记录可导出。';return;}
+  const head=['时间','气体','记录类型','型号/产品','备注'];
+  const lines=[head.join(',')].concat(recs.map(r=>[r.time,r.gas,r.type,r.item,(r.note||'').replace(/,/g,'，')].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')));
+  const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=`选型留痕_${new Date().toISOString().slice(0,10)}.csv`;a.click();URL.revokeObjectURL(a.href);
+  $('#rMsg').textContent=`已导出 ${recs.length} 条记录（CSV，Excel 可直接打开）。`;
+};
+$('#rClear').onclick=()=>{
+  if(!recs.length)return;
+  if(confirm(`确定清空全部 ${recs.length} 条选型记录？此操作不可恢复。`)){recs=[];saveRecs(recs);renderRecs();$('#rMsg').textContent='记录已清空。';}
+};
+renderRecs();
+
+/* ---- 数据来源与声明（changelog） ---- */
+$('#aboutLog').innerHTML=`<tr><th>版本</th><th>日期</th><th>更新内容</th></tr>`+
+  [['v1.2','2026-12-21','V1 完成：新增「选型留痕」页签（记录+CSV 导出，A1 付费核心）与「数据来源与声明」页签（来源可溯源+免责声明+changelog）'],
+   ['v1.1','2026-12-21','新增「多厂商匹配」页签（华特/金宏/南大光电 20 条供应记录，带来源）；修复厂商名口径与模板转义两处 bug'],
+   ['v1.0','2026-12-18','首次发布：50 种特种气体全目录 × 理研产品匹配 × 行业工艺反查 × 钢瓶换算 × 安全浓度（5 页签）']
+  ].map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('');
+</script>
+</body>
+</html>
