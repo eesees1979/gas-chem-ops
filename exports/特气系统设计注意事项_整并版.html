@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特气系统设计注意事项 · 整并版（七项技术要求 · 双规范择优）</title>
+<style>
+:root{
+  --ink:#15232e; --ink2:#4a5b68; --ink3:#7b8b96;
+  --line:#d8e0e6; --line2:#eaeff3;
+  --bg:#f6f8fa; --card:#ffffff;
+  --navy:#1c3a4e; --navy2:#2c5670;
+  --amber:#b45309; --amber-bg:#fdf6ec;
+  --red:#a52a2a; --red-bg:#fdf1f0;
+  --teal:#0f6b63; --teal-bg:#eef7f6;
+  --blue:#1f5673; --blue-bg:#eef4f8;
+  --plum:#6b3f5e; --plum-bg:#f8f0f5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.75; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px; margin:0 auto; padding:0 24px 80px}
+header.top{background:var(--navy); color:#fff; padding:44px 0 38px}
+header.top .wrap{padding-bottom:0}
+.eyebrow{font-size:12px; letter-spacing:.14em; color:#9fbed0; text-transform:uppercase; margin:0 0 12px}
+h1{font-size:29px; line-height:1.35; font-weight:600; margin:0 0 14px; letter-spacing:-.01em}
+.sub{font-size:14px; color:#c3d6e1; margin:0 0 20px; max-width:820px}
+.meta{display:flex; flex-wrap:wrap; gap:8px 24px; font-size:12.5px; color:#9fbed0; border-top:1px solid rgba(255,255,255,.16); padding-top:16px}
+.meta b{color:#e6f0f5; font-weight:500}
+
+.tldr{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:26px 28px; margin:-26px 0 34px; position:relative; box-shadow:0 1px 2px rgba(16,32,44,.05)}
+.tldr h2{font-size:15px; margin:0 0 14px; color:var(--navy); letter-spacing:.02em}
+.tldr ol{margin:0; padding-left:20px}
+.tldr li{margin:9px 0; font-size:14.5px}
+.tldr strong{color:var(--navy); font-weight:600}
+
+nav.toc{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 24px; margin-bottom:40px}
+nav.toc h2{font-size:13px; margin:0 0 12px; color:var(--ink3); letter-spacing:.1em; font-weight:500}
+nav.toc ul{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:5px 28px}
+nav.toc a{color:var(--ink); text-decoration:none; font-size:13.8px; display:flex; gap:10px; padding:3px 0}
+nav.toc a:hover{color:var(--navy2)}
+nav.toc a span{color:var(--ink3); font-variant-numeric:tabular-nums; min-width:22px}
+
+section.chap{margin:0 0 48px; scroll-margin-top:20px}
+.chap-head{display:flex; align-items:baseline; gap:14px; border-bottom:2px solid var(--navy); padding-bottom:10px; margin-bottom:8px}
+.chap-num{font-size:13px; color:#fff; background:var(--navy); padding:2px 9px; border-radius:4px; font-variant-numeric:tabular-nums}
+.chap-head h2{font-size:21px; margin:0; font-weight:600; letter-spacing:-.01em}
+.chap-intro{font-size:14px; color:var(--ink2); margin:12px 0 20px; max-width:900px}
+
+/* 强度矩阵 */
+.matrix{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px 22px 22px; margin:0 0 14px; overflow-x:auto}
+.matrix table{width:100%; border-collapse:collapse; font-size:13.5px; min-width:780px}
+.matrix th{text-align:left; font-weight:600; color:var(--ink2); padding:8px 10px; border-bottom:1px solid var(--line); font-size:12.5px; letter-spacing:.03em}
+.matrix td{padding:9px 10px; border-bottom:1px solid var(--line2); vertical-align:middle}
+.matrix tr:last-child td{border-bottom:none}
+.matrix .big{font-weight:600; color:var(--ink)}
+.dots{display:inline-flex; gap:3px; margin-right:8px; vertical-align:middle}
+.dots i{width:9px; height:9px; border-radius:2px; background:#e2e8ec; display:block}
+.dots i.on{background:var(--navy2)}
+.dots.zero i.on{background:#c0483f}
+.dots.zero i{background:#f3dfdd}
+.verdict{font-size:12px; padding:1px 8px; border-radius:3px; white-space:nowrap; font-weight:500}
+.v-t{background:var(--blue-bg); color:var(--blue); border:1px solid #cfe0ea}
+.v-m{background:var(--plum-bg); color:var(--plum); border:1px solid #e8d5e2}
+.v-both{background:var(--amber-bg); color:var(--amber); border:1px solid #f0dcbd}
+.v-none{background:var(--red-bg); color:var(--red); border:1px solid #efd3d0}
+
+/* 条款 */
+.item{background:var(--card); border:1px solid var(--line); border-radius:9px; margin:0 0 12px; overflow:hidden}
+.item-h{display:flex; gap:12px; align-items:flex-start; padding:14px 18px 0}
+.tag{font-size:11.5px; font-weight:600; color:var(--navy); background:var(--blue-bg); border:1px solid #cfe0ea; padding:1px 7px; border-radius:3px; white-space:nowrap; margin-top:3px; font-variant-numeric:tabular-nums}
+.tag.t{color:var(--blue); background:var(--blue-bg)}
+.tag.m{color:var(--plum); background:var(--plum-bg); border-color:#e8d5e2}
+.item-h h3{font-size:15px; margin:0; font-weight:600; line-height:1.55; flex:1}
+.item-b{padding:8px 18px 16px 18px}
+.req{margin:0 0 10px; font-size:14.5px; color:var(--ink)}
+.req em{font-style:normal; background:linear-gradient(transparent 62%, #fde9c8 62%); padding:0 1px}
+.meta-row{display:flex; gap:8px; font-size:13px; margin:5px 0; align-items:flex-start}
+.meta-row .k{color:var(--ink3); white-space:nowrap; min-width:44px; font-size:12.5px; padding-top:1px}
+.meta-row .v{color:var(--ink2); flex:1}
+.src{color:var(--teal)}
+.gap{color:var(--red)}
+.pend{color:var(--amber)}
+.cmp{color:var(--navy2)}
+
+/* 提示块 */
+.callout{border-radius:8px; padding:16px 20px; margin:18px 0; font-size:14px; border-left:3px solid}
+.callout.warn{background:var(--amber-bg); border-color:var(--amber)}
+.callout.danger{background:var(--red-bg); border-color:var(--red)}
+.callout.info{background:var(--blue-bg); border-color:var(--blue)}
+.callout.ok{background:var(--teal-bg); border-color:var(--teal)}
+.callout p{margin:6px 0}
+.callout .ttl{font-weight:600; font-size:13px; letter-spacing:.02em; display:block; margin-bottom:4px}
+.callout.warn .ttl{color:var(--amber)}
+.callout.danger .ttl{color:var(--red)}
+.callout.info .ttl{color:var(--blue)}
+.callout.ok .ttl{color:var(--teal)}
+
+.gate{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0 6px}
+.gate div{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; text-align:center}
+.gate b{display:block; font-size:22px; color:var(--navy); font-weight:600; line-height:1.2; margin-bottom:4px}
+.gate span{font-size:12.5px; color:var(--ink2)}
+
+/* 双栏对照 */
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 16px}
+.side{background:var(--card); border:1px solid var(--line); border-radius:9px; overflow:hidden}
+.side-h{padding:9px 16px; font-size:12.5px; font-weight:600; letter-spacing:.04em; display:flex; justify-content:space-between; align-items:center}
+.side-t .side-h{background:var(--blue-bg); color:var(--blue); border-bottom:1px solid #d8e5ee}
+.side-m .side-h{background:var(--plum-bg); color:var(--plum); border-bottom:1px solid #ecdae5}
+.side-b{padding:12px 16px 14px}
+.side-b p{margin:0 0 9px; font-size:13.8px; color:var(--ink2)}
+.side-b p:last-child{margin-bottom:0}
+.side-b b{color:var(--ink); font-weight:600}
+.who{font-size:11px; font-weight:500; opacity:.75}
+blockquote.src{margin:0 0 10px; padding:10px 14px; background:#f7f9fb; border-left:3px solid var(--navy2); font-size:13px; color:#33424e; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; line-height:1.65; border-radius:0 4px 4px 0}
+blockquote.src.zh{font-family:inherit; font-size:13.5px; color:var(--ink2)}
+blockquote.src:last-child{margin-bottom:0}
+
+table{width:100%; border-collapse:collapse; font-size:13.5px; margin:14px 0 6px; background:var(--card)}
+th{background:#eef3f6; text-align:left; padding:9px 12px; font-weight:600; font-size:13px; border:1px solid var(--line); color:var(--navy)}
+td{padding:9px 12px; border:1px solid var(--line); vertical-align:top; color:var(--ink2)}
+td b,td strong{color:var(--ink); font-weight:600}
+tr:nth-child(even) td{background:#fbfcfd}
+code{font-family:ui-monospace,"SF Mono",Consolas,monospace; font-size:12.5px; background:#eef2f5; padding:1px 5px; border-radius:3px; color:#274a5e}
+
+.chk td:first-child{width:34px; text-align:center; color:var(--ink3)}
+.chk .box{display:inline-block; width:13px; height:13px; border:1.5px solid #9fb0bc; border-radius:2px}
+.chk tr.p1 td:first-child{border-left:3px solid var(--red)}
+.chk tr.p2 td:first-child{border-left:3px solid var(--amber)}
+
+/* 裁决卡 */
+.ruling{background:var(--card); border:1px solid var(--line); border-radius:10px; margin:0 0 18px; overflow:hidden; border-top:3px solid var(--teal)}
+.ruling-h{padding:14px 20px 10px; border-bottom:1px solid var(--line2)}
+.ruling-h .rid{font-size:11.5px; font-weight:600; color:#fff; background:var(--teal); padding:1px 8px; border-radius:3px; margin-right:9px; font-variant-numeric:tabular-nums}
+.ruling-h h3{display:inline; font-size:15.5px; font-weight:600; margin:0}
+.ruling-b{padding:14px 20px 18px; font-size:14px}
+.ruling-b p{margin:0 0 9px}
+.ruling-b p:last-child{margin-bottom:0}
+.versus{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0 14px}
+.versus div{background:#f7f9fb; border:1px solid var(--line2); border-radius:7px; padding:11px 14px; font-size:13.5px}
+.versus .who2{display:block; font-size:11.5px; color:var(--ink3); letter-spacing:.05em; margin-bottom:4px; font-weight:600}
+.resolved{background:var(--teal-bg); border-left:3px solid var(--teal); border-radius:0 6px 6px 0; padding:11px 15px; font-size:14px; margin-top:10px}
+.resolved b{color:var(--teal)}
+
+/* 措辞卡 */
+.clause{background:var(--card); border:1px solid var(--line); border-radius:9px; margin:0 0 12px; overflow:hidden}
+.clause-h{display:flex; gap:12px; align-items:center; padding:12px 18px; background:#fbfcfd; border-bottom:1px solid var(--line2)}
+.clause-id{font-size:12px; font-weight:600; color:#fff; background:var(--teal); padding:1px 8px; border-radius:3px; font-variant-numeric:tabular-nums}
+.clause-h h4{margin:0; font-size:15px; font-weight:600; flex:1}
+.clause-from{font-size:11.5px; color:var(--ink3)}
+.clause-b{padding:14px 18px 16px; font-size:14.2px; color:#26343f}
+.clause-b p{margin:0 0 8px}
+.clause-b p:last-child{margin-bottom:0}
+.clause-b .mark{background:linear-gradient(transparent 62%, #d5eee9 62%); padding:0 1px}
+
+.p1{color:var(--red); font-weight:600}
+.p2c{color:var(--amber); font-weight:600}
+.p3c{color:var(--ink3); font-weight:600}
+
+footer{margin-top:56px; padding-top:22px; border-top:1px solid var(--line); font-size:12.5px; color:var(--ink3)}
+footer p{margin:5px 0}
+
+@media (max-width:820px){
+  h1{font-size:23px}
+  nav.toc ul{grid-template-columns:1fr}
+  .gate{grid-template-columns:repeat(2,1fr)}
+  .duo,.versus{grid-template-columns:1fr}
+  .wrap{padding:0 16px 60px}
+  table{font-size:12.5px}
+  th,td{padding:7px 8px}
+}
+@media print{
+  body{background:#fff; font-size:10.5pt}
+  header.top{background:#fff; color:#000; padding:0 0 16px; border-bottom:2px solid #000}
+  header.top .eyebrow,.sub,.meta{color:#333}
+  .meta{border-top:1px solid #ccc}
+  .meta b{color:#000}
+  .tldr{margin:18px 0 24px; box-shadow:none; border-color:#bbb}
+  nav.toc{display:none}
+  .item,.callout,.clause,.ruling,.side,.tldr{break-inside:avoid}
+  section.chap{break-inside:auto; margin-bottom:26px}
+  .matrix table{min-width:0}
+  a{color:#000; text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Design Notes · Specialty Gas System · Consolidated</p>
+    <h1>特气系统设计注意事项<br>七项技术要求 · 双规范比对与择优</h1>
+    <p class="sub">把 MG 140-7-1 的 42 条原文要求，与 TSMC F18P4 GDS RFP 的对应条款逐项并读，合并为一份可直接用于审图、采购与验收的条款集。每条标注原文出处、对方规范强弱、以及择优后的取值；两边都没写的，标为缺口并给出自立条款。</p>
+    <div class="meta">
+      <span>依据 A：<b>MG 140-7-1 特气系统规范 · 21 份 PDF</b></span>
+      <span>依据 B：<b>TSMC F18P4 GDS RFP · 15 份 · F-GBU-06-03-920 V1</b></span>
+      <span>条款：<b>42 条 + 29 项自查 + 7 段措辞</b></span>
+      <span>整并日期：<b>2026-12-11</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="tldr">
+  <h2>先看这六条</h2>
+  <ol>
+    <li><strong>两份规范都不能单独定稿。</strong>七项里，三项（电磁阀可维护性、VMB bulkhead、超温防护）两边都缺，四项需要交叉取值。任选一份招标，都会在另一半上吃亏。</li>
+    <li><strong>冗余：原则取 T，指标取 M。</strong>T 写「单点故障不得中断供应」（可验收的结果指标），M 写「不得存在单点故障」（设计导向）+ 10 ms / 20 ms 切换值 + 七类冗余对象。两者合并才闭环。</li>
+    <li><strong>双 PLC：覆盖取 M，指标取 T。</strong>T 只对 DIF 区炉管型 VMB 要求双 PLC，气柜与 VMB 被划入「小型 PLC 档」不要求冗余；M 是全特气系统 S7-400H。但 T 有内存 ≤50%、8 项诊断字、2-DO + 闭锁这些 M 没有的可验收指标。</li>
+    <li><strong>双电源：落地取 T，来源取 M。</strong>T 要求 24 VDC <em>并联</em>（ORing）+ 上下游断路器 + 逐路断电切换试验，是唯一真正解决「两路进线但盘内无切换」的写法；M 只有三种来源与报警上传，盘内没有切换装置。</li>
+    <li><strong>强制供应：fail-safe 取 T，force open 保留为受控例外。</strong>T 的三触发（失电、失气、<em>PLC 故障</em>）+ 手动复位，比 M 的「失电或失气断供」完整；但两边都没定「强制」与「安全事件」谁优先，必须补五格优先级表。</li>
+    <li><strong>超温防护是两份规范共同的最大空洞，而且叠加也补不上。</strong>T 全文零条；M 有条款但只覆盖可燃柜，而它自己要求加热的 BCl3 / SiCl4 / ClF3 / WF6 恰好是腐蚀柜。这一项必须自立，且范围要取两厂加热气体清单的并集（十一项）。</li>
+  </ol>
+</div>
+
+<nav class="toc">
+  <h2>目录</h2>
+  <ul>
+    <li><a href="#c0"><span>00</span>七项强度总览与两源定位</a></li>
+    <li><a href="#c1"><span>01</span>冗余设计与单点故障</a></li>
+    <li><a href="#c2"><span>02</span>控制器冗余与双 PLC</a></li>
+    <li><a href="#c3"><span>03</span>供电冗余与电源监视</a></li>
+    <li><a href="#c4"><span>04</span>气动阀与电磁阀可维护性</a></li>
+    <li><a href="#c5"><span>05</span>强制供应与安全优先级</a></li>
+    <li><a href="#c6"><span>06</span>VMB bulkhead 穿板密封</a></li>
+    <li><a href="#c7"><span>07</span>超温防护独立性</a></li>
+    <li><a href="#c8"><span>08</span>四处立场冲突的裁决</a></li>
+    <li><a href="#c9"><span>09</span>各自独有的强项</a></li>
+    <li><a href="#c10"><span>10</span>叠加后仍留的缺口</a></li>
+    <li><a href="#c11"><span>11</span>设计自查表 29 项</a></li>
+    <li><a href="#c12"><span>12</span>可直接引用的条款措辞</a></li>
+    <li><a href="#c13"><span>13</span>出处索引</a></li>
+  </ul>
+</nav>
+
+<section class="chap" id="c0">
+  <div class="chap-head"><span class="chap-num">00</span><h2>七项强度总览与两源定位</h2></div>
+  <p class="chap-intro">方块数表示「能否直接据此下料或验收」，不是重要性排序。红色空心表示该项在对应规范里完全不存在。</p>
+
+  <div class="matrix">
+    <table>
+      <thead>
+        <tr><th style="width:20%">技术点</th><th style="width:27%">T · TSMC RFP</th><th style="width:27%">M · MG 140-7-1</th><th style="width:26%">整并后取值</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="big">1 冗余设计</td>
+          <td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>原则更严</td>
+          <td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>指标更全</td>
+          <td><span class="verdict v-both">原则取 T，指标取 M</span></td>
+        </tr>
+        <tr>
+          <td class="big">2 双 PLC</td>
+          <td><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>仅 DIF 型 VMB</td>
+          <td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>全系统冗余</td>
+          <td><span class="verdict v-m">覆盖取 M，指标取 T</span></td>
+        </tr>
+        <tr>
+          <td class="big">3 双电源</td>
+          <td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>可验收</td>
+          <td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>来源更多</td>
+          <td><span class="verdict v-t">落地取 T，来源取 M</span></td>
+        </tr>
+        <tr>
+          <td class="big">4 电磁阀可维护性</td>
+          <td><span class="dots zero"><i></i><i></i><i></i><i></i><i></i></span>零命中</td>
+          <td><span class="dots zero"><i></i><i></i><i></i><i></i><i></i></span>零命中</td>
+          <td><span class="verdict v-none">必须自立条款</span></td>
+        </tr>
+        <tr>
+          <td class="big">5 强制供应</td>
+          <td><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>fail-safe 完整</td>
+          <td><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span>一句且冲突</td>
+          <td><span class="verdict v-t">fail-safe 取 T</span></td>
+        </tr>
+        <tr>
+          <td class="big">6 VMB bulkhead</td>
+          <td><span class="dots zero"><i></i><i></i><i></i><i></i><i></i></span>零命中</td>
+          <td><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span>仅点名</td>
+          <td><span class="verdict v-none">两边都不够</span></td>
+        </tr>
+        <tr>
+          <td class="big">7 超温防护</td>
+          <td><span class="dots zero"><i></i><i></i><i></i><i></i><i></i></span>零命中</td>
+          <td><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>条款有，范围错</td>
+          <td><span class="verdict v-none">范围重定，条款自立</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout info">
+    <span class="ttl">两源的性质差异，决定了两者不能互相替代</span>
+    <p><b>T（TSMC F18P4 GDS RFP）</b>是一份「工程可执行度高、体系完整性低」的请购书：I/O 点表、断电切换试验、内存使用率这些可直接写进 FAT 判据；但安全仪控的整体性几乎不涉及（零条超温、零条远程控制限制）。</p>
+    <p><b>M（MG 140-7-1）</b>是一份「体系完整、颗粒度不均匀」的技术规范：SPOF、冗余对象七项、切换指标、LOTO 都有，但关键细节在旧版章节里缺位（2.8.2 是 2018 年版本，bulkhead 只有一句），而且超温开关的覆盖范围与自己要求的加热清单对不上。</p>
+    <p>拿 T 招标，会漏掉安全仪控的整体性；拿 M 招标，会在供电与 PLC 的可验收性上吃暗亏。</p>
+  </div>
+</section>
+
+<section class="chap" id="c1">
+  <div class="chap-head"><span class="chap-num">01</span><h2>冗余设计与单点故障</h2></div>
+  <p class="chap-intro">这一章是全部条款的地基。两份规范在顶层都提出了要求，但一个是结果导向、一个是设计导向——差别在能否验收。</p>
+
+  <div class="duo">
+    <div class="side side-t">
+      <div class="side-h"><span>T · 2.4.1</span><span class="who">结果导向</span></div>
+      <div class="side-b">
+        <blockquote class="src">The system shall be design such that a single point failure must not shutdown the system supply.</blockquote>
+        <p><b>单点故障不得中断供应。</b>可测：任何单点失效下仍须保持供应。</p>
+      </div>
+    </div>
+    <div class="side side-m">
+      <div class="side-h"><span>M · 5.1 §1.11</span><span class="who">设计导向</span></div>
+      <div class="side-b">
+        <blockquote class="src zh">儀控系統設計應避免發生有單點故障造成整體故障的情形（SPOF）進行規劃</blockquote>
+        <p><b>不得存在单点故障。</b>只需论证无 SPOF，不要求失效后仍供气。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">R-01</span><h3>任何单点失效不得导致系统整体失效，且不得中断供应</h3></div>
+    <div class="item-b">
+      <p class="req">设计阶段须做 SPOF 分析，逐条列出「若此元件失效，会失去什么功能」，并对失去安全功能的项做消除或降级。<em>不以「加备用」代替分析</em>——先识别，再冗余。判据取两份的合集：既不得存在 SPOF，也不得因单点故障中断供气。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §1.11（p5）；T：2.4.1「single point failure must not shutdown the system supply」</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 的措辞更进一步：M 只要求「无 SPOF」，T 要求「失效后供气不中断」——后者可验收，前者只能论证。整并取 T 的判据、M 的分析要求</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">M 只有原则，未要求提交 SPOF 分析表，也未规定分析范围；T 同样无分析表要求</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">R-02</span><h3>停机、切断类信号禁止走通讯</h3></div>
+    <div class="item-b">
+      <p class="req">远程停机、EMO、联锁切断必须<em>点对点硬线</em>，不得通过 Ethernet / Modbus / 光纤链路下发。<em>SCADA 掉线时安全动作必须照常完成</em>。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §1.6（p4）：為避免通訊模組、線路（含光纖）等異常造成控制失效，設計時遠端控制嚴禁使用通訊模式進行傳輸，必要時採 I/O 點對點模式設計</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>M 独有。</b>T 仅在 I/O 点表的 DO 项隐含硬线，全文未禁止以通讯方式停机——方案商可合法地用一条 Modbus 写指令实现「远程切断」</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v pend">条款在，但 M 的 2.8.4 SCADA 架构与 VMB 的 RTU 上报均为通讯方式，需在图上逐点确认哪些是「控制」、哪些只是「监视」</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">R-03</span><h3>冗余范围要按七类对象逐项落实，并覆盖馈线与 I/O 卡分配</h3></div>
+    <div class="item-b">
+      <p class="req">操作员站、服务器（含批次）、历史记录、终端、系统总线控制器、现场网络、I/O 模块<em>或通道</em>——七类都要有冗余路径，不能只做 CPU 双机就算完。另须落实分配原则：冗余负荷分<em>两条以上不同馈线</em>、设备均分到不同 PDP、冗余 I/O 均分到不同 I/O 卡、有联锁关系的工艺置于同一控制器。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §2.9（p11~12）；T：2.4.8 / d05 §2.3.13（馈线、PDP、I/O 卡、联锁同控制器四项分配原则）</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两份恰好互补：M 点名「冗余哪些对象」，T 规定「冗余怎么分配到物理路径」。只取其一都会留下「对象有了但都挂在同一路电源上」的空子</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">M 文字完整但未给实现方式（如历史库是双写还是主备同步）；T 有分配原则但无对象清单</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">R-04</span><h3>切换指标按表验收，不接受「快速切换」这类描述</h3></div>
+    <div class="item-b">
+      <p class="req">CPU 故障切换须 <code>≤10 ms</code> 且无扰动、不丢报警或消息；冗余 I/O 组件故障切换须 <code>≤20 ms</code>。验收时看测试记录的时间戳，不看厂商文字。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §2.9（p12）：完整切換應在 10 ms 或更短時間內完成，並且不丟失任何警報或消息；復聯 I/O 組件必須在 20 ms 內切換</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>M 独有。</b>T 全文无任何切换时间指标；这也是整并时最不能丢的一条——没有数值，冗余就退化成「两台机器」，验收无从判定</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">指标有，但未列入 FAT/SAT 的必测项，也没规定测试方法（拔 CPU？断总线？）</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">R-05</span><h3>I/O 点数预留 10~20%，且要按类型分别留</h3></div>
+    <div class="item-b">
+      <p class="req">DI、DO、AI、AO 各自留余量，不能用 AO 的空点抵 DO 的缺口。<em>气体侦测、联锁、阀门状态三类要单独留</em>，因为它们后续追加最频繁。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §2.8（p11）：確定所需要的 I/O 點數，再增加 10%～20% 的備用量</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 只写「预留满足 STAGE 扩展」，无比例、无类型拆分——实际执行时厂商按 0 预留也能声称合规</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">条款清楚，按类型拆分是工程惯例，原文未强制</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">R-06</span><h3>控制类仪表本身也要冗余</h3></div>
+    <div class="item-b">
+      <p class="req">参与控制的仪表（压力、液位、温度、流量）单点失效不得导致控制失效。判断依据不是「重要不重要」，而是<em>该仪表失效后系统是否还有可用的控制手段</em>。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §3.9（p19）：具有控制功能的儀錶應有 redundant 設計</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 有「冗余 I/O 均分不同卡」，但那是通道级、不是仪表级；仪表本体是否双支，T 未要求</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">未定义哪些回路属于「具控制功能」，会导致厂商按最低配置理解</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">R-07</span><h3>程序与参数的备份、异地存放</h3></div>
+    <div class="item-b">
+      <p class="req">PLC 程序、PID 参数、HMI 组态须有最新版本备份，并<em>异地存放</em>。交付时提供恢复演练记录，而不只是给一个 U 盘。程序所有权归业主，须交源代码、I/O 映射表与通讯协议。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §1.8（p4）「PLC 程式及 PID controller 參數設定應有最新的備份及異地備援」；T：2.6 程序所有权与源代码交付</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 要求交源代码与培训（M 未提），M 要求异地备援（T 未提）。两条都要，缺任一条都会在故障恢复时卡住</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">条款在，恢复演练两份都未要求</span></div>
+    </div>
+  </div>
+
+  <div class="callout info">
+    <span class="ttl">为什么 R-02 比双 PLC 更值得盯</span>
+    <p>双 PLC 解决的是「控制器坏了怎么办」，R-02 解决的是「网络断了怎么办」。现场统计里后者频率高得多，而 M 只有一句话、T 一句都没有，最容易被厂商在图上悄悄改成走通讯。审图时把每一个停机指令的传递路径单独描一遍，比核对 CPU 型号有用。</p>
+  </div>
+</section>
+
+<section class="chap" id="c2">
+  <div class="chap-head"><span class="chap-num">02</span><h2>控制器冗余与双 PLC</h2></div>
+  <p class="chap-intro">这一项的差距不在要求强度，而在覆盖范围——两边差一个数量级。而且 M 自己内部就有两个互相矛盾的 CPU 型号。</p>
+
+  <div class="duo">
+    <div class="side side-t">
+      <div class="side-h"><span>T · 2.6.2</span><span class="who">仅一处</span></div>
+      <div class="side-b">
+        <blockquote class="src">Specific type VMBs/GIBs of DIF area furnace tool shall be designed in: Shutdown by stick / <b>Dual PLC</b> / Dual Solenoid Valve</blockquote>
+        <p>只有 <b>DIF 区炉管机台用的特定型号 VMB/GIB</b> 要求双 PLC。其余按三档表选型，<b>GC / VMB 被列入小型 PLC 档</b>，不要求冗余控制器。</p>
+      </div>
+    </div>
+    <div class="side side-m">
+      <div class="side-h"><span>M · 5.1 p25 架构表</span><span class="who">全系统</span></div>
+      <div class="side-b">
+        <blockquote class="src">Special gas &amp; Analyzer → <b>S7-400 Redundant</b><br>Bulk gas &amp; CDA → S7-400 Redundant<br>Chemical → S7-400 Redundant</blockquote>
+        <p>特气在<b>架构层</b>就是冗余，不是可选项。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">C-01</span><h3>特气主控按 S7-400H 冗余架构设计</h3></div>
+    <div class="item-b">
+      <p class="req">CPU 用 <code>417-5H</code>（6ES7417-5HT06-0AB0）或 <code>414-5H</code>（6ES7414-5HM06-0AB0），配冗余电源模块 <code>PS 407 10A</code>（<em>6ES7407-0KR02-0AA0</em>，注意 <code>-0KR02</code> 才是冗余版，<code>-0KA02</code> 是普通版）。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §2.4.2 / §2.4.3（p8~9）、p25 架构表：Special gas &amp; Analyzer — S7-400 Redundant</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 未指定型号，仅对 DIF 型 VMB 要求 Dual PLC；型号取 M</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">2.8.4 SCADA 章 p1 写的是 CPU <code>414-2XG04</code>，标准型、<b>不支持 H 冗余</b>，与本条冲突</span></div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="ttl">规格冲突 · 必须先发 RFI</span>
+    <p>2.8.4（V1.3 / 2020-10-30）指定 <code>414-2XG04</code>，5.1（V2.1 / 2020-12-10）要求 Redundant 并给出 414-5H。5.1 晚一个月且版本更高，应以 5.1 为准，2.8.4 的型号视为残留。</p>
+    <p>这条不定，厂商按 2.8.4 报单机 CPU，开箱即错，且差价会在变更单里要回来。</p>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">C-02</span><h3>热备优先级高于冷备</h3></div>
+    <div class="item-b">
+      <p class="req">优先 <em>Hot standby</em>：两 CPU 并行执行同一用户程序，故障时同步驱动、无扰动切换。冷备或软冗余不满足 §2.9 的 10 ms 指标。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §2.9（p14）「PLC 以 Hot standby 設計為優先」；§2.9（p12）熱備援定義</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 未区分热备与冷备，只写「Dual PLC」——按字面两台单体 PLC 也能满足</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">「優先」为建议性措辞，未写死；建议在采购规格改为「应」</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">C-03</span><h3>冗余要覆盖电源、机架、网络，不只是 CPU</h3></div>
+    <div class="item-b">
+      <p class="req">控制器冗余须同时包含：电源、以太网连接、机架、PROFIBUS 与 PROFINET 网络。<em>只做 CPU 双机而单电源单网，等于没做</em>。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §2.9（p12）：復聯控制器應提供復聯控制器、電源、以太網連接、機架、PROFIBUS 和 PROFINET 網絡</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 有更细的网络冗余（双环网、主备光纤与网线不同颜色），但未要求机架与电源同属冗余域</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">完整</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">C-04</span><h3>运行期可改组态、可在线升级固件</h3></div>
+    <div class="item-b">
+      <p class="req">须支持 <em>CiR</em>（运行中组态变更）与运行期固件更新。含义是：扩机、加点、升级都不用停机，这是判断「真冗余」还是「双机热备壳子」的硬指标。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §2.9（p12）：必須支持運行期間的可變性（CiR）；在持續運行期間，復聯系統的固件更新應該是可能的</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>M 独有。T 全文零条。</b>扩容必须停机，等于把「冗余」的价值打了折扣</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">明确</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">C-05</span><h3>PLC 模块的可用性要求（与热插拔无关）</h3></div>
+    <div class="item-b">
+      <p class="req">I/O 卡对外线路须经<em>带熔断保护的端子台</em>；模块须具备 I/O 点诊断并回传 SCADA；DO 与 AO 须有 <em>keep last value</em> 功能；安全相关 DI/DO 原则上取 <code>NC</code>。另须满足 T 的四项可验收指标：满容量内存使用率<em>冗余 ≤50% / 单体 ≤70%</em>；16/32 位诊断状态字含八项（硬件错误、电池低、机架 I/O、上电保护、看门狗、CPU 间通讯、掉电低压、内存高）；看门狗须有<em>预报警</em>；关键切断回路采用 <em>2-DO + 闭锁继电器</em>。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §2.9（p14）；T：d05 §4.3 / §4.4 控制器准则</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>这一条 T 比 M 细。</b>M 只到「有诊断、回传 SCADA」，T 给出字长、位定义、内存阈值、2-DO 冗余——可直接写进 FAT</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">两边都清楚。注意：M 这四条常被误读为「支持热插拔」，实际都不是</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">C-06</span><h3>柜级控制器不强制双机，但安全链必须独立于控制器</h3></div>
+    <div class="item-b">
+      <p class="req">「冗余 PLC」的强制对象是<em>系统主控层</em>（SCADA 冗余服务器、BSGS 区域控制器、化学品与大宗气体控制站）。气柜本体是触摸屏 + 本地控制器、VMB 只有 <code>RTU</code> 上传报警，<em>柜级不强制双机</em>，但必须满足：柜级控制器失效时，双 IR、EMO、超温开关、fail-safe 阀位这条<em>硬线安全链仍然有效</em>。DIF 区炉管型 VMB 按 T 的 2.6.2 保留双 PLC。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：2.8.1 p3（触摸屏，推荐 HAKKO）、附件 5（VMB 仅 RTU → SCADA）、5.1 p25（冗余要求落在系统层）；T：2.6.2（DIF 型 VMB 双 PLC）</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v gap"><b>★★ 两份规范在此直接冲突，整并时已裁决，见 §08 A-1。</b>T 把 GC/VMB 划入小型 PLC 档、M 的实际架构也是柜级单控制器，但比对稿的择优条款曾主张「一律冗余」——两者不可同时成立</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v pend">原文未明确「不要求」，属推论。若按柜级双机报价，单柜成本翻倍且无安全收益（柜级安全不靠 PLC 冗余）</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="c3">
+  <div class="chap-head"><span class="chap-num">03</span><h2>供电冗余与电源监视</h2></div>
+  <p class="chap-intro">M 的条文密度更高，一路加码到三种来源；T 的条文更少，但把「怎么接」和「怎么验」都写清了。这一项 T 更可落地。</p>
+
+  <table>
+    <thead><tr><th style="width:14%">层级</th><th style="width:43%">T 的要求</th><th style="width:43%">M 的要求</th></tr></thead>
+    <tbody>
+      <tr><td>顶层</td><td>须有<b>应急电源</b>；冗余负荷分 <b>2 条以上不同馈线</b>；任一元件故障不得导致输出能力<b>降级</b></td><td>机柜<b>三种来源</b>（仪表两路 + 风扇/插座/照明一路）</td></tr>
+      <tr><td>分配</td><td>设备尽量均分到<b>不同 PDP</b></td><td>动力电源<b>不可同盘</b>（§9h）</td></tr>
+      <tr><td>末端</td><td>气柜（含 Mixer）与 VMB 的 24 VDC 按<b>并联</b>设计，每路<b>上下游各设断路器</b>，电压与故障报警<b>上 FMCS</b></td><td>双输入、可加挂 DC UPS；<b>DC 盘只有 NFB/PS/UV/Fuse 报警上传，盘内无 A/B 切换、无母联、无 ORing/STS</b></td></tr>
+      <tr><td>验收</td><td><b>必须做断电切换试验</b>：失去任一馈线不得影响系统运行</td><td>无任何断电切换试验要求</td></tr>
+      <tr><td>电能质量</td><td>谐波 IEEE 519</td><td><b>SEMI F47</b> 电压骤降耐受</td></tr>
+    </tbody>
+  </table>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">P-01</span><h3>机柜、PLC 盘、仪表盘：两路来源，至少一路 UPS</h3></div>
+    <div class="item-b">
+      <p class="req">两路独立来源，其中至少一路为 UPS。<em>两路须来自不同低压配电段</em>，不能同一段母线的两个断路器。冗余负荷须分两条以上不同馈线，任一元件故障不得导致输出降级。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §1.5 d)（p4）；T：2.4.8 冗余负荷分配、d05 §2.3.13</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 多了「不得降级（de-rate）」这个可验收判据，M 只要求「不同来源」；「不同配电段」两份都是工程推论</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">明确</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">P-02</span><h3>机柜电源按三种来源设计，仪表电与辅助电分开</h3></div>
+    <div class="item-b">
+      <p class="req">仪表设备两路、盘内灯具/插座/风扇一路。<em>辅助回路必须独立</em>，否则一个风扇短路就能把仪表电一起拖掉——这类故障在夏天高发。三种来源中至少两路为 UPS。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-5.1 §7.1（p22）：機櫃電源需有三種不同來源設計（兩種 for 儀錶設備，一種 for 盤內燈具或插座、風扇）</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>M 独有。T 只有「2 条以上馈线」的通用要求，未区分仪表与辅助</b></span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v pend">与 M 自身 §1.5 d) 的「两种来源」数值不一致，取严按三种执行</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">P-03</span><h3>动力电源不得与仪表共用同一电盘</h3></div>
+    <div class="item-b">
+      <p class="req">动力回路与仪表回路物理分开，不共盘、不共母排。<em>这条同时约束了加热盘</em>——加热是大功率阻性负载，与仪表共盘会带来压降与干扰。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §9 h)（p48）「動力電源應該設計有不同來源，不可設計同一電盤」；T：设备均分不同 PDP</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两份同向，T 的「均分不同 PDP」是同一要求的不同表述</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">明确</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">P-04</span><h3>系统电源须具双输入，并按并联冗余设计</h3></div>
+    <div class="item-b">
+      <p class="req">控制器电源具备双路输入能力，按需加挂 DC UPS。<em>DC UPS 的续航时间要写进规格</em>，否则厂商配 10 分钟也能交差。末端 24 VDC 须为<em>并联冗余</em>（ORing 或等效），而非两路进线各自带一个电源。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §2.9（p12）「應具備雙電源輸入功能，可依需求可加掛 DC UPS」；T：2.6.1 24 VDC parallel connection</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>关键词差别：parallel（T）vs 双输入（M）。</b>并联意味着任一路失电由另一路顶住、不需切换动作；双输入只是「有两个接线口」，盘内不并联仍然单点</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">M 未规定续航时间；T 未规定 ORing 器件规格（见 §08 A-2）</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">P-05</span><h3>GC / VMB 必须按 Dual power source 规划</h3></div>
+    <div class="item-b">
+      <p class="req">发包阶段即按双电源设计，不接受「预留接口、以后再加」。每路电源<em>上下游各设断路器</em>，电压与故障报警须上传 FMCS。<em>这条在 M 只在发包说明的备注里，不在 2.8.1 / 2.8.2 正文</em>，最容易被漏读——T 则写在主文书正文里。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：廠務發包說明 备注 5（p1）「GC/VMB 電源設計皆須採用 Dual power source 形式規劃」；T：2.6.1（24 VDC 并联 + 上下游断路器 + 上 FMCS）</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 的写法比 M 多两项可验收细节：上下游客断路器、报警上 FMCS</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">M 正文未呼应，需在设备规格书里补写，否则厂商只看 2.8.x</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">P-06</span><h3>盘内要有电源监视，但监视不等于冗余</h3></div>
+    <div class="item-b">
+      <p class="req">VMB DC 电源盘须上传 <code>NFB Trip/Off</code>、<code>NFB Trip</code>、<code>DC Power Supply Alarm</code>、<code>UV</code>（欠压）、<code>Fuse Trip</code> 五类报警至 SCADA（Modbus TCP）。器件采用 ABB。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：附件 5《GCS VMB DC 電源盤盤內器具警報 to 圖控架構》（p1）；T：电压/故障报警上 FMCS</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两边都只有「报警」这一层，都没有切换装置——所以这一条必须与 P-04 的并联要求配套使用，否则报警只是通知人去现场</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">M 的盘内<b>无 A/B 路切换、无母联、无 ORing / STS</b></span></div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="ttl">缺口 · 双电源进了盘，但盘里没有切换</span>
+    <p>按现在附件 5 的架构，两路电源各自带 NFB 进来，任一路失电只能靠报警通知人，负载并不会自动转由另一路供给。真正的不间断完全压在上游 ATS 上。</p>
+    <p><b>整并后的处理：</b>不再保留「要么加切换、要么书面声明依赖 ATS」的二选一，直接采纳 T 的并联方案——盘内须设 ORing 或等效解耦。理由见 <a href="#c8">§08 A-2</a>。</p>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">P-07</span><h3>电压骤降容忍度按 SEMI F47，谐波按 IEEE 519</h3></div>
+    <div class="item-b">
+      <p class="req">设备须满足 SEMI F47 供电容忍曲线。<em>F47 管「暂降不误动」，双电源管「失电不断供」，两件事都要做</em>，不能互相替代。谐波畸变须满足 IEEE 519。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：廠務發包說明 4.6（p3）SEMI F47；T：IEEE 519 谐波限值</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两份各写一项，侧重点不同：M 管电压暂降（设备不误跳），T 管谐波（不污染电网）。整并后两项都写</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">明确</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">P-08</span><h3>断路器容量按柜型分级，别一律放大</h3></div>
+    <div class="item-b">
+      <p class="req">气柜 Type1~6 <code>≤6A</code>；VMB Type1~3 <code>≤3A</code>、Type1-1 <code>≤6A</code>、Type4 MVMB <code>≤3A</code>、Type4-1 <code>≤6A</code>。<em>上限不是目标值</em>，按实际负载选，容量过大会失去保护意义。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">2.8.1 p5 K；2.8.2 p3~p4 G</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 只要求「上下游各设断路器」，未给容量上限</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">完整</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="c4">
+  <div class="chap-head"><span class="chap-num">04</span><h2>气动阀与电磁阀可维护性</h2></div>
+  <p class="chap-intro">两边都没有「热插拔」这条要求，而且两边各有一个容易被误当成热插拔的条款。先把术语分清，采购才不会跑偏。</p>
+
+  <table>
+    <thead><tr><th style="width:38%">检索词</th><th style="width:31%">T</th><th style="width:31%">M</th></tr></thead>
+    <tbody>
+      <tr><td><code>hot swap / hot plug / 熱插拔 / 帶電更換</code></td><td>0（唯一命中是 SCADA 服务器硬盘的 <code>Hot Swap rack</code>）</td><td>0</td></tr>
+      <tr><td><code>swappable / 可抽換</code></td><td>0</td><td>0</td></tr>
+      <tr><td><code>solenoid</code></td><td><b>Dual Solenoid Valve</b>（仅 DIF 型 VMB，2.6.2）</td><td><b>double coil</b>（2.0 p1、2.8.2 p3）</td></tr>
+      <tr><td><code>LOTO</code> 上锁挂牌</td><td>0</td><td>有（2.8.1 p4、2.8.2 p3）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout danger">
+    <span class="ttl">术语纠正 · 「热插拔式电磁阀」在气体管路上不成立</span>
+    <p><b>两份规范都零命中。</b>「熱插拔 / hot swap / 带电更换」在 36 份文件里没有任何要求。</p>
+    <p><b>物理上也不成立。</b>带压拆阀体就是直接泄漏，必须先隔离、泄压、吹扫。真正能带电更换的只有<b>电磁先导部分（线圈 + 接线端子）</b>，且要求阀体为先导式、线圈可单独拆装。</p>
+    <p><b>正确表述：</b>「电磁线圈可带电更换（coil replaceable under power）」。写「热插拔电磁阀」会在询价时找不到对应产品，或被厂商用普通阀加个接线端子糊过去。</p>
+    <p><b>另外两个「双」也不是同一件事：</b>T 的 <code>Dual Solenoid Valve</code> 是两个先导阀并联驱动同一阀杆（动作冗余），M 的 <code>double coil</code> 是双电控脉冲保持（断电不失位）。详见 <a href="#c8">§08 A-3</a>。</p>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">V-01</span><h3>所有气动阀采用双线圈（双电控）</h3></div>
+    <div class="item-b">
+      <p class="req">气动阀控制须用 <em>double coil type</em>：开线圈励磁开、关线圈励磁关，<em>中间状态不耗电、断电不失位</em>。这是 stay-put 设计，与「能否带电拆装」无关。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-2.0 p1 Note；2.8.2 p3 N「Air operated valve control need use double coil type」（两处重复强调）</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>M 独有。</b>T 没有 double coil 要求，只有 DIF 型 VMB 的 Dual Solenoid Valve——那是两回事</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">明确</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">V-02</span><h3>DO 脉冲输出 + 现场自保持 + 双 DO 冗余</h3></div>
+    <div class="item-b">
+      <p class="req">阀门控制信号以<em>脉冲</em>输出，现场回路自保持，避免信号线断线导致阀门误动。<em>每个马达启停用两组独立 DO</em>，不得单点控制。关键切断回路采用 <em>2-DO + 闭锁继电器</em>（MUST 级）。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §2.10（p14）；T：2.6.1 关键切断 2-DO + latch relay</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两份同向，T 用「MUST」写死并加了闭锁继电器，比 M 更硬</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">明确</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">V-03</span><h3>维护安全靠 LOTO，不靠「可拆」</h3></div>
+    <div class="item-b">
+      <p class="req">气柜与 VMB 出口阀须满足 <em>Lock out / Tag out</em> 功能，参考 Aptech AP 4657 系列。<em>LOTO 点是阀门本体，不是电磁线圈</em>，两者不能混。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">2.8.1 p4 J；2.8.2 p3 F</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>M 独有，T 全文零条 LOTO。</b>整并时以 M 的 LOTO 作底，因为线圈更换作业必然要用到它</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">明确（参考型号，非唯一指定）</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">V-04</span><h3>若确需线圈带电更换，必须补四项</h3></div>
+    <div class="item-b">
+      <p class="req">两份规范都没有这条要求。要提就一次提全：① 线圈可单独拆装（不拆阀体、不破工艺侧密封）；② 接线端子可插拔且带防误插；③ 更换时阀位保持逻辑（不得因失电翻转）；④ <em>明确更换作业是否允许带压</em>——通常不允许，须先隔离。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v gap">无。属本次补充要求（自立条款）</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 与 M 均零命中，无一方可参照</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">空白</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="c5">
+  <div class="chap-head"><span class="chap-num">05</span><h2>强制供应与安全优先级</h2></div>
+  <p class="chap-intro">T 在这里给出了全套文件里质量最高的一条定义，M 只写了一半。但两份都没有回答最关键的那个问题：强制与安全事件谁优先。</p>
+
+  <div class="side side-t" style="margin-bottom:14px">
+    <div class="side-h"><span>T · 2.6.4 电气与仪表要求</span><span class="who">四要素齐全</span></div>
+    <div class="side-b">
+      <blockquote class="src">All signals to or within the system shall be fail-safe. Fail-safe is defined as if power or pneumatic supply is lost, or if the <b>PLC malfunctions</b>. In such a state, all valves will stay at safe position, the process system flow stops, and the system sounds an alarm. <b>Manual system reset is required.</b></blockquote>
+      <p><b>触发三种</b>（失电、失气、PLC 故障）→ <b>动作</b>（阀到安全位、工艺流停止）→ <b>报警</b> → <b>手动复位</b>。</p>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">F-01</span><h3>force open 是功能，不是模组</h3></div>
+    <div class="item-b">
+      <p class="req">M 的原文只有 <code>Pneumatic valve force open function</code>，要求在气柜盘体改造时纳入，做法「follow MTTW request」。<em>没有「强制供应模组」这个设备名词</em>，也没有指定由谁实现。T 侧对应的是 <code>PLC controlled with program override capability</code>——同样是功能概念，不是独立部件。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-2.0 p2 f)「Pneumatic valve force open function need to consider &amp; Include」；T：2.6.1「program override capability」</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两边都是「软件可强制」的表述，都没有定义触发条件、授权层级与时限</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">M 无触发条件、无授权层级、无时限、无留痕要求</span></div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="ttl">冲突 · force open 与「失电断供」直接对撞</span>
+    <p>M 的 Function Description p13 (2)：<b>All signal or equipment design for safety should act for the system or the device fail. It is defined as if Power or pneumatic supply is lost. The supply should be interrupted.</b></p>
+    <p>即失电或失气必须断供。而 force open 的语义是强制维持供气。两者在同一台柜子上并存，<b>资料没有给优先级</b>。T 侧多一个矛盾：<code>program override</code> 与 fail-safe 的「手动复位」并列，同样没说 override 期间是否豁免 fail-safe。</p>
+    <p>现场后果：火灾报警或 EMO 按下时，若 force open 仍在生效，气动阀被强制开着——这是不可接受的状态。而操作员为了「保生产」滥用这个功能，恰恰是最常见的误用路径。</p>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">F-02</span><h3>先定优先级表，再谈实现</h3></div>
+    <div class="item-b">
+      <p class="req">六种状态逐一表态：EMO 按下、火灾报警、气体探测报警、失电、失气、控制器故障。每一格都必须明确 <em>force open 是「被否决」还是「仍生效」</em>。缺一格就不能出图。</p>
+      <div class="meta-row"><span class="k">建议</span><span class="v">EMO 与火灾报警应<b>绝对否决</b>，且否决权在硬线层，不经软件判断</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>两边都缺。</b>T 有三级密码、M 有四级密码与工艺阀二次确认，都有现成的授权框架，但都没有规则说明「强制」与「安全事件」的先后</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">表不存在</span></div>
+    </div>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:22%">触发状态</th><th style="width:20%">建议结论</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td>EMO 按下</td><td><b>否决</b></td><td>EMO 的定义就是切断，任何强制供给都与其语义相反</td></tr>
+      <tr><td>火灾报警 / 柜内 Dual IR 动作</td><td><b>否决</b></td><td>2.8.1 p3 的 Dual IR 本身就是为切断而设，不能反被覆盖</td></tr>
+      <tr><td>气体探测报警</td><td><b>否决</b></td><td>泄漏时维持供气等于持续放大泄漏源</td></tr>
+      <tr><td>控制器故障</td><td><b>否决</b></td><td>T 明列 fail-safe 触发条件之一；PLC 不可信时不能依赖它执行强制</td></tr>
+      <tr><td>失电</td><td>否决（fail-close）</td><td>FD p13 明写失电断供；若强制开启依赖电力，失电时本就无法执行</td></tr>
+      <tr><td>失仪表气</td><td>否决（阀位由阀型决定）</td><td>气动阀无气源时不可控，不应宣称「强制」</td></tr>
+      <tr><td>生产需要临时维持（无安全事件）</td><td>允许，但受限</td><td>这才是 force open 的正当用途：换瓶、切换、短期保供</td></tr>
+    </tbody>
+  </table>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">F-03</span><h3>授权、时限、留痕三件套</h3></div>
+    <div class="item-b">
+      <p class="req">M 对 4 级密码体系（1 级改基本设定、2 级改参数、3 级操作、4 级监视）明确 force open 属哪一级；T 为三级密码，第二级才可执行手动、维护、应急操作或改参数。<em>取严按「二级以上 + 二次确认」</em>；<em>单次强制开启须有时限并自动复位</em>；每次动作产生独立报警等级与历史记录，交接班可见。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：Function Description p12 (2) Password 4 levels；p12 (5) process valve (V3) must double check；T：2.6.1 at least three levels of security codes</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两份的密码体系都现成可复用，差别只在级数。整并时取 T 的「二级才可操作」+ M 的「V3 二次确认」，两者叠加</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v pend">机制在，未与 force open 绑定</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">F-04</span><h3>实现方式要选边：软件强制还是硬件旁路</h3></div>
+    <div class="item-b">
+      <p class="req">软件强制（PLC 输出）灵活但依赖控制器与程序；硬件钥匙开关独立但易被长期置于开启位。<em>两者失效模式不同，必须二选一并写进设计说明</em>，不能「都做」——都做等于多一个可被滥用的入口。</p>
+      <div class="meta-row"><span class="k">建议</span><span class="v">优先软件强制 + 硬件许可（钥匙）串联，任一方不成立则不生效</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 明确是 <code>program override</code>（软件层），M 的 force open 落在气动阀上未指明层级。若两边都按软件实现，则 F-02 的否决权必须做到硬线层才能兜住</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">未规定</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">F-05</span><h3>别把 Back up Inlet 或 GN2 管网当成强制供应</h3></div>
+    <div class="item-b">
+      <p class="req">M 的 VMB <em>Back up Inlet</em> 是与 Process Inlet 并列的第二路进气，各带双隔离阀、中间加 PT 回传 SCADA。它是<em>双路气源</em>，靠管路切换，不承担「强制供给」职能。T 的 <code>GN2 piping network for force operate pneumatic control box</code> 是<em>驱动气源</em>，给气动控制箱供气，与「强制保持工艺供气」完全不同。三者在 P&amp;ID 上不能互替。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：F11 VMB PID p3~p5 设计说明第 5、6 条；T：2.5.3 气源</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 的这条最容易被误读成「强制供应模组」——按字面它有 force 两个字。整并时特意并列，避免同一份文件里两个 force 被混为一谈</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v">明确</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="c6">
+  <div class="chap-head"><span class="chap-num">06</span><h2>VMB bulkhead 穿板密封</h2></div>
+  <p class="chap-intro">T 连名都没点，M 点了一句。两边都缺同一组要素，也都没有把它纳入测试范围。</p>
+
+  <div class="duo">
+    <div class="side side-t">
+      <div class="side-h"><span>T · 全文零命中</span><span class="who">0 条</span></div>
+      <div class="side-b">
+        <p>检索 <code>bulkhead / bulk head / 隔艙 / feed-through / panel mount</code> 零结果。</p>
+        <p>唯一的「穿墙」出现在标签规范：管路穿墙两侧 <b>150 cm</b> 内须加标注——那是标注要求，不是 bulkhead 装置。界面表把 <code>Wall &amp; Floor Penetration</code> 划给承包商，那是土建套管与防火封堵。</p>
+      </div>
+    </div>
+    <div class="side side-m">
+      <div class="side-h"><span>M · 两处</span><span class="who">一句话</span></div>
+      <div class="side-b">
+        <blockquote class="src">Note 3: VMB need to install bulkhead on each outlet port</blockquote>
+        <p>另一处是 2.8.2 p2 的条目名 <code>Bulk head &amp; support</code>——有支撑，无规格。</p>
+        <p>2.8.2 是 <b>2018-03-29 的 V1.3</b>，比同套其他册早两年半，很可能沿用旧模板未更新。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">B-01</span><h3>每个出口端口都要装 bulkhead</h3></div>
+    <div class="item-b">
+      <p class="req">所有 VMB 出口端口逐一安装 bulkhead（穿板接头），并带支撑。<em>不是「有需要才装」，也不是只装大流量口</em>。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">G02-2.0 p6 Note 3「VMB need to install bulkhead on each outlet port」；2.8.2 p2 L「Bulk head &amp; support」</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>M 独有（仅此一句）。</b>T 零条，但 T 的五项测试（保压 / 氦检 / 颗粒 / 水分 / 氧）与 M 的 4.0 相同，所以验收方法可共用</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">全库仅此两处，无任何设计细则</span></div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="ttl">缺口 · bulkhead 五要素全空，且未纳入测试范围</span>
+    <p>按可施工、可验收的标准，一条 bulkhead 规范至少要写清：<b>材质</b>、<b>密封形式</b>（O-ring 材质/硬度/压缩率/是否双 O-ring）、<b>面板开孔尺寸与公差</b>、<b>拧紧扭矩</b>、<b>泄漏测试方法</b>。目前一项都没有，M 的 4.0 施工规范与 T 的 §4.3 五项测试里都没有 bulkhead 专项测点。</p>
+    <p>版本原因：<b>2.8.2 是 V1.3 / 2018-03-29</b>，比同套其他文件早两年半。同期 2.8.1 已细到「盘内元件 1/4"、面板隔离阀后 3/8"、出口双隔离阀」，2.8.2 明显是旧模板未更新。这不是「认为不重要」，是<b>没写</b>。</p>
+  </div>
+
+  <table>
+    <thead><tr><th style="width:24%">要素</th><th style="width:11%">T</th><th style="width:11%">M</th><th>可由其他条款推导的约束 / 缺失后果</th></tr></thead>
+    <tbody>
+      <tr><td>装设位置</td><td>—</td><td><b>有</b></td><td>每个出口端口（Note 3）；不是只装大流量口</td></tr>
+      <tr><td>材质与气体兼容</td><td>—</td><td>—</td><td>基线 SUS316L EP，与管路同系；腐蚀性气体（Cl2 / HCl / WF6 / BCl3 / SiCl4）须按兼容性另选，否则穿孔处最先失效。<b>见 §08 A-4</b></td></tr>
+      <tr><td>密封形式</td><td>—</td><td>—</td><td>无约束。须明确单/双 O-ring、材质（Viton / PTFE / 金属）与压缩率，否则面板穿孔成为泄漏路径</td></tr>
+      <tr><td>面板开孔与公差</td><td>—</td><td>—</td><td>Type1/2 箱体 1100×750×300；Type3 660×700×300；面板元件 1/4"、隔离阀后 3/8"</td></tr>
+      <tr><td>拧紧扭矩</td><td>—</td><td>—</td><td>无约束。必须给值——过紧压溃密封，过松泄漏，现场凭手感必出问题</td></tr>
+      <tr><td>承重与支撑</td><td>—</td><td>半</td><td>「&amp; support」只说明要支撑，不说明方式。管重落在接头上会造成弯矩</td></tr>
+      <tr><td>泄漏测试</td><td><b>无</b></td><td><b>无</b></td><td>两份的五项测试都未覆盖，须并入氦检并明确测点，测点编号与 P&amp;ID 对应</td></tr>
+      <tr><td>端口封堵</td><td>—</td><td><b>有</b></td><td>接管与供气前所有出口用金属 CAP 封堵，管内充 N2（2.8.2 p3 D/E）</td></tr>
+      <tr><td>维护隔离</td><td>—</td><td><b>有</b></td><td>出口阀须满足 LOTO，参考 Aptech AP 4657（2.8.2 p3 F）</td></tr>
+    </tbody>
+  </table>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">B-02</span><h3>bulkhead 不是装饰件，它承担三件事</h3></div>
+    <div class="item-b">
+      <p class="req">设计时要按三项功能校核：① 面板穿孔处的<em>气密</em>（柜内负压不能被破坏）；② 管路的<em>机械支撑</em>（避免接头承受弯矩）；③ 柜内外<em>电气/环境的隔离边界</em>。任一功能缺失都会在验收或运行期暴露。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">2.8.2 p3 B：VMB 需维持负压并装差压表；p2 L「bulk head &amp; support」并列</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两份都未说明功能，属工程推论</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">功能未在文件中说明</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="c7">
+  <div class="chap-head"><span class="chap-num">07</span><h2>超温防护独立性</h2></div>
+  <p class="chap-intro">这是两份规范共同的最大空洞，也是叠加后仍然补不上的一个洞。原则一句话：超温防护必须与温控系统彻底分离，传感器如此，被断电电路里的每一个断开装置同样如此。</p>
+
+  <div class="duo">
+    <div class="side side-t">
+      <div class="side-h"><span>T · 零条</span><span class="who">有加热，无保护</span></div>
+      <div class="side-b">
+        <p>检索 <code>overtemp / thermal protection / thermal cut / 超溫 / 溫度保護 / temperature switch / thermostat</code> <b>全部零命中</b>。</p>
+        <p><code>temperature</code> 只有 6 处，全与保护无关：钢瓶温控单元安装与供电、洒水头 68 ℃、室外管路压力试验的温度记录仪、VFD 温度报警、电池温度计。</p>
+        <p><b>它要求承包商供货、安装、供电「钢瓶温控单元」与「每 50 m 一个加热控制盘」，却没写任何超温保护。</b></p>
+      </div>
+    </div>
+    <div class="side side-m">
+      <div class="side-h"><span>M · 有条款，范围错</span><span class="who">覆盖可燃柜</span></div>
+      <div class="side-b">
+        <p>2.8.1 p4 C 有 <code>High temperature switch</code>，但只列 <code>type1 / type1-1 / type1-2 / type2 / type10</code>——<b>可燃气体柜</b>。</p>
+        <p>而 2.9 要求加热的 LVP 气体是 <code>WF6、DCS、C5F8、ClF3、C4F6、BCl3、SiCl4</code>，其中 BCl3、SiCl4、ClF3、WF6 属<b>腐蚀性柜（Type3/4）</b>。</p>
+        <p><b>需要加热的柜子大多不在超温开关清单内。</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="ttl">为什么这条在本项目是硬需求</span>
+    <p>M 的 2.9 规定加热控制盘的温控器为 <b>PID 型，带 RS-Link 通讯接口接至 CPU 盘</b>。也就是说温度控制是「可远程改参数、依赖通讯」的。</p>
+    <p>如果超温保护也走这台 PID、这条通讯、这组开关，那么<b>通讯中断、参数被误改、PID 失控</b>三种情况会同时让「控制」和「保护」一起失效——这正是共因失效的典型形态。这也是要求独立性的实际理由，而不只是标准条文。</p>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-01</span><h3>独立性四问：四个「否」才算合格</h3></div>
+    <div class="item-b">
+      <p class="req">判定一条超温回路是否独立，只问四句：<em>传感器是不是同一支？控制器是不是同一台？断开装置是不是同一只？电源是不是同一路？</em>任一句答「是」，就不独立。</p>
+      <div class="meta-row"><span class="k">用法</span><span class="v">审图时对每个加热回路逐条打勾，四问全否才放行。比看系统图更快，也更难糊弄</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>两份都没有这条。</b>它不来自任何一份规范，是把 T 的 fail-safe 精神与 M 的 PID 通讯风险结合后的推论</span></div>
+    </div>
+  </div>
+
+  <div class="gate">
+    <div><b>01</b><span>传感器<br>独立一支</span></div>
+    <div><b>02</b><span>控制器<br>独立一台</span></div>
+    <div><b>03</b><span>断开装置<br>独立一只</span></div>
+    <div><b>04</b><span>电源<br>独立一路</span></div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-02</span><h3>传感器必须独立，不得与温控共用</h3></div>
+    <div class="item-b">
+      <p class="req">超温检测元件须为<em>独立的测温元件</em>，不得与 PID 温控共用同一支 RTD / 热电偶，也不得共用同一变送器、同一 AI 通道。<em>「一支传感器分两路信号」不算独立</em>——断线、漂移、污染三种失效会同时命中两路。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v">通用工程准则（NFPA 86 / SEMI 体系同义）；M 的 5.1 p13 支持 PT100/PT500/PT1000 及 B/E/J/K/L/R/S/T/U 型热电偶，具备独立配置条件</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 与 M 均未规定，需自立</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">两份皆无</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-03</span><h3>断开装置必须独立——这是最容易被省掉的一环</h3></div>
+    <div class="item-b">
+      <p class="req">超温动作时被断电的那条电路里，<em>所有断开装置</em>（接触器、继电器、固态继电器、断路器、隔离开关）都必须独立于温控回路所用的那一只。不能「借用温控的接触器再断一次」，也不能把超温触点并在同一个线圈回路上。</p>
+      <div class="meta-row"><span class="k">理由</span><span class="v">共用断开装置有三种典型失效：① 触点粘连（weld）——温控侧长期通断使主触点熔焊，超温信号来了也断不开；② SSR 击穿短路——半导体失效模式恒为导通；③ 共用辅助触点导致状态误判，画面显示「已断开」而实际仍通电</span></div>
+      <div class="meta-row"><span class="k">做法</span><span class="v">超温回路驱动<b>独立接触器</b>，其主触点单独承载加热负载；或采用<b>独立隔离开关 + 独立熔断器</b>组合，与温控回路在物理上分开</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两份皆无。M 的 2.9 只写「每通道独立 On/Off 与 Heating/Stop 开关」，那是<b>人工操作开关</b>，不能兼任保护断开装置；T 的 fail-safe 只谈阀位，不涉及加热</span></div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="ttl">注意 2.9 的那两个开关不能拿来当保护</span>
+    <p>2.9 要求「每通道独立 On/Off 与 Heating/Stop 开关」。这是<b>人工操作开关</b>，不是超温保护的执行元件。若把超温触点串进这个开关回路，等于让保护依赖一个人手常在的开关——它可能被长期置于 Stop、被旁路、或触点本身已磨损。</p>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-04</span><h3>控制回路独立：不得由 PID 兼任</h3></div>
+    <div class="item-b">
+      <p class="req">超温限值装置应为<em>独立硬件</em>（限温器 / 高限开关 / 独立安全模块），不得由温控 PID 兼任，<em>也不得仅靠 PLC 软件比较</em>。软件比较可作预警，不能作唯一保护。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v">与 R-02 同源：安全动作不得依赖可被改参数、可被通讯中断的路径</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">M 的 2.8.1 p4 C 只写「High temperature switch」，未说明是否独立于 PID；T 零条</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">需在图中逐回路核实</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-05</span><h3>电源独立，且与 P-02 的三来源对齐</h3></div>
+    <div class="item-b">
+      <p class="req">超温回路供电应与温控回路分开，最好取自不同来源。若共一路，<em>电源故障会同时夺走控制与保护</em>。这与 M 的 §7.1「三种来源」天然吻合：仪表两路中取一路给保护、一路给温控。与 T 的 24 VDC 并联方案也兼容——并联后两路都可取，但仍须在末端分开馈出。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §1.5 d)（两路来源 + UPS）、§7.1（三种来源）；T：2.6.1 24 VDC 并联 + 上下游断路器</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 的并联方案让「失一路不断供」成立，但不解决「共因失效」——同一路馈出的两个负载仍会一起失电，所以末端仍须分开</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v pend">条款可支持，但两份都未明确要求超温回路单独取电</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-06</span><h3>故障导向安全：断线、短路、失电都停加热</h3></div>
+    <div class="item-b">
+      <p class="req">传感器开路、短路、信号断线、回路失电，四种故障<em>都必须使加热停止</em>（de-energize to trip），而不是保持加热。选型上优先<em>常闭型</em>超温开关。控制器故障也须导向停止——取 T 的 fail-safe 三触发定义。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：G02-5.1 §2.9（p14）「原則上 for safety 的應採用 NC」、Function Description p13 (2) 失電即斷供；T：2.6.4 fail-safe 含 PLC malfunction</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 的 fail-safe 定义多了「控制器故障」这一触发，是 M 缺失的第三种工况</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">未落到超温回路</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-07</span><h3>跳脱后手动复位，不得自动恢复</h3></div>
+    <div class="item-b">
+      <p class="req">超温跳脱须<em>人工确认后复位</em>，并记录复位人与时间。<em>自动复位会让故障反复循环</em>：加热—超温—跳—冷却—再加热，直至管材或加热带劣化。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">T：2.6.4「Manual system reset is required」；M：Function Description p13 (4) 氣櫃 shut down 後不能自動重啟</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">两份都有「手动复位」的要求，但都只写在气柜/系统层面，没有落到加热盘</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v pend">气柜有此逻辑，加热盘未明确</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-08</span><h3>设定值两级：预警 + 跳脱，且跳脱值低于许用温度</h3></div>
+    <div class="item-b">
+      <p class="req">一级预警（可复位、仅报警）、二级跳脱（切断加热）。跳脱值须<em>高于温控设定点、低于被加热对象许用温度</em>——加热带自身耐温、管路涂层耐温、柜内元件耐温三者取最低。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：4.0 p37 报警矩阵 <code>Temperature over setting → Shut down</code>（第 36 号动作）</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>M 独有（但只有动作、无数值）。</b>T 连报警矩阵都没有</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">有「超温设定→停机」的动作定义，但<b>没有给数值、没有两级、没说信号来源</b></span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-09</span><h3>旁路要上锁、限时、报警</h3></div>
+    <div class="item-b">
+      <p class="req">测试或检修需旁路时，须<em>钥匙开关 + MOC 批准 + 时限 + 显著报警</em>；旁路期间必须有替代监护手段（如人工测温频次）。<em>不接受软件里一个「enable/disable」勾选框</em>。</p>
+      <div class="meta-row"><span class="k">依据</span><span class="v src">M：Function Description p11 (5)「Basic setting 含 safety (able or enable)，全部项目须设计为可切换」——这条本身是旁路风险的来源</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp">T 有系统级 bypass（干泵替代 VGS、auto calibrate 旁通），但那是维保功能、有程序约束；超温旁路两份都无管理要求</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">「可切换」已写，但无旁路管理要求</span></div>
+    </div>
+  </div>
+
+  <div class="item">
+    <div class="item-h"><span class="tag">T-10</span><h3>证明测试要测到断开装置动作，不能只测传感器</h3></div>
+    <div class="item-b">
+      <p class="req">定期注入模拟信号验证，且验证链要<em>穿到底</em>：传感器 → 控制器 → 断开装置 → 加热实际失电。只测「画面报警了」不算通过。<em>记录须含动作时间与实测电流</em>。</p>
+      <div class="meta-row"><span class="k">建议周期</span><span class="v">投运前 100% 逐回路验证；运行期按季度抽测、年度全覆盖</span></div>
+      <div class="meta-row"><span class="k">对照</span><span class="v cmp"><b>两份都无。</b>T 的 §4.3 五项测试是管路测试（保压/氦检/颗粒/水分/氧），不含功能安全回路测试</span></div>
+      <div class="meta-row"><span class="k">现状</span><span class="v gap">无</span></div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <span class="ttl">覆盖缺口 · 加热最密集的柜子没有超温开关</span>
+    <p><b>M 的 2.8.1 p4 C</b> 的 High temperature switch 只列了 <code>type1、type1-1、type1-2、type2、type10</code>，即<b>可燃气体柜</b>。</p>
+    <p><b>M 的 2.9</b> 要加热的 LVP 气体是 <code>WF6、DCS、C5F8、ClF3、C4F6、BCl3、SiCl4</code>，其中 BCl3 / SiCl4 / ClF3 / WF6 属<b>腐蚀性气体（Type3 / Type4）</b>，不在超温开关清单内。</p>
+    <p>结果：<b>需要加热的柜子大多是腐蚀性柜，而腐蚀性柜没有超温开关</b>。加热毯与加热带恰恰是最容易超温的部件（贴合不良、局部干烧、控温失效），这个组合是本次整理发现的最实质的覆盖漏洞。</p>
+    <p>另注：2.8.1 引用的 <code>type1-2</code> 与 <code>type10</code>，在本章类型定义（Type1~6）中并不存在，条款本身有笔误，需一并澄清。</p>
+  </div>
+
+  <p class="chap-intro" style="margin-top:26px">两份规范的加热对象清单判定基准不同（T 按钢瓶凝露与蒸气压、M 按管路凝析），交集只有 SiCl4 与 DCS 两项。合并必须取并集，否则选型会漏。</p>
+
+  <table>
+    <thead><tr><th style="width:11%">来源</th><th>需加热的对象</th></tr></thead>
+    <tbody>
+      <tr><td><b>T</b></td><td>钢瓶加热套：<b>N2O、NH3、HF</b>、CO2（BSGS Y-cylinder）；管路伴热：cabinet → VMB，含电源盘与电缆，<b>每 50 m 一个加热控制盘</b></td></tr>
+      <tr><td><b>M</b></td><td>LVP 气体面板与管路：<b>WF6、DCS、C5F8、ClF3、C4F6、BCl3、SiCl4</b>；每通道独立 On/Off 与 Heating/Stop 开关；温控器 PID 型带 RS-Link 接 CPU 盘</td></tr>
+      <tr><td><b>并集</b></td><td><b>N2O、NH3、HF、CO2、WF6、DCS、C5F8、ClF3、C4F6、BCl3、SiCl4</b>（<b>11 项</b>）——超温保护的覆盖范围按此清单执行，不按任一份的原文清单</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chap" id="c8">
+  <div class="chap-head"><span class="chap-num">08</span><h2>四处立场冲突的裁决</h2></div>
+  <p class="chap-intro">前七章是条款正文，这一章处理「两份规范对同一件事给出不同答案」的情形。这些点如果只是并列保留，合并版就会自相矛盾，必须先裁决再成文。</p>
+
+  <div class="ruling">
+    <div class="ruling-h"><span class="rid">A-1</span><h3>柜级控制器到底要不要双机冗余</h3></div>
+    <div class="ruling-b">
+      <div class="versus">
+        <div><span class="who2">单边整理稿 · C-06 立场</span>「双 PLC」是<b>主控站层面</b>的概念。气柜是触摸屏 + 本地控制器、VMB 只有 RTU，柜级不做双机。<b>柜级安全靠硬线联锁、双 IR 与 EMO，不靠 PLC 冗余。</b>若按柜级双机报价，成本翻倍且无安全收益。</div>
+        <div><span class="who2">比对稿 · R-2 立场</span>特气系统（含气柜、VMB/VMP、BSGS）<b>一律采用冗余 PLC</b>，不得降级为单体控制器，<b>不接受以负荷大小为理由的分档豁免</b>——理由是 T 把 GC/VMB 划入小型 PLC 档属于缺陷，同一座厂并存两套控制标准会导致维保与备件分裂。</div>
+      </div>
+      <p>两个立场都有道理，但说的是不同层次的事，所以真正的答案是<b>把层次拆开</b>，而不是二选一。</p>
+      <table>
+        <thead><tr><th style="width:24%">层级</th><th style="width:30%">冗余要求</th><th>依据与理由</th></tr></thead>
+        <tbody>
+          <tr><td><b>系统主控层</b><br>SCADA 服务器、BSGS 区域控制器、化学品与大气体控制站</td><td><b>必须冗余</b>，不接受分档豁免</td><td>M 的 5.1 p25 架构表明定为 S7-400 Redundant；T 对此无异议。这一层失效影响整片区域供气，冗余收益最高</td></tr>
+          <tr><td><b>柜级控制器</b><br>气柜触摸屏 + 本地控制器、VMB 的 RTU</td><td><b>不强制双机</b>，但硬线安全链必须独立于控制器</td><td>M 的实际架构如此（2.8.1 p3 触摸屏、附件 5 仅 RTU 上传）；柜级安全的真正依靠是双 IR、EMO、超温开关、fail-safe 阀位这条硬线链，PLC 冗余不能替代它</td></tr>
+          <tr><td><b>DIF 区炉管型 VMB/GIB</b></td><td><b>保留双 PLC</b></td><td>T 的 2.6.2 明确要求（Shutdown by stick / Dual PLC / Dual Solenoid Valve），该场景对连续性有特殊要求，不在柜级通用规则内</td></tr>
+        </tbody>
+      </table>
+      <div class="resolved"><b>裁决结论：</b>按三层分级执行。「一律冗余」会带来柜级成本翻倍而无安全增益；「柜级一律不冗余」会让 DIF 区失去 T 已明确的要求。两层都写进条款（CL-2），并要求设计说明按柜型逐台标注所属层级，避免厂商自行选择。</div>
+    </div>
+  </div>
+
+  <div class="ruling">
+    <div class="ruling-h"><span class="rid">A-2</span><h3>DC 电源盘内要不要设切换装置</h3></div>
+    <div class="ruling-b">
+      <div class="versus">
+        <div><span class="who2">单边整理稿 · P-06 缺口</span>两路电源各自带 NFB 进来，盘内<b>没有 A/B 切换、没有母联、没有 ORing / STS</b>。要么明确「依赖上游 ATS、本盘不设切换」，要么加二极管解耦 / ORing 或 STS。<b>两句话差别很大，不能留空。</b></div>
+        <div><span class="who2">比对稿 · R-3 立场</span>气柜与 VMB 的 24 VDC 须为<b>并联冗余（ORing 或等效）</b>，每路上下游各设断路器。只有并联才不需要切换动作，任一路失电由另一路顶住。</div>
+      </div>
+      <p>单边稿给的是「二选一」，比对稿给的是「必须选并联」。后者更优，理由是<b>书面声明依赖 ATS 并不能消除单点</b>——它只是把责任转移给了上游，而 ATS 本身的可靠性并不在特气系统的可控范围内。</p>
+      <div class="resolved"><b>裁决结论：</b>采纳并联方案，取消「书面声明依赖上游 ATS」这个选项。盘内须设 ORing 二极管解耦模块或等效装置，并明确：① 单路失电时负载无扰动切换；② 反向馈电保护；③ 两路均失时由 DC UPS 顶住并报警。器件规格由厂商在送审图中给出。同时保留 T 的验收要求——逐路断电试验必须做。</div>
+    </div>
+  </div>
+
+  <div class="ruling">
+    <div class="ruling-h"><span class="rid">A-3</span><h3>「双线圈」与「双电磁阀」是不是同一件事</h3></div>
+    <div class="ruling-b">
+      <div class="versus">
+        <div><span class="who2">M · double coil（2.0 p1、2.8.2 p3）</span>双电控脉冲保持：开线圈励磁开、关线圈励磁关，<b>中间状态不耗电、断电不失位</b>。解决的是<b>失电保位</b>，是所有气动阀的控制方式要求。</div>
+        <div><span class="who2">T · Dual Solenoid Valve（2.6.2）</span>两个先导阀并联驱动同一阀杆，一个失效另一个仍能驱动。<b>解决的是动作可靠性</b>，仅对 DIF 型 VMB 的安全切断阀提出。</div>
+      </div>
+      <p>不是同一件事，也不冲突——它们在不同的轴上：一个是「控制方式」（单阀双线圈），一个是「冗余配置」（双阀并联）。混为一谈会出现两种错误：以为买了双线圈阀就有了动作冗余，或者以为双电磁阀就能断电保位。</p>
+      <div class="resolved"><b>裁决结论：</b>两者并存，适用场合分层——<b>所有气动阀</b>须为 double coil（断电不失位，M 要求）；<b>安全切断阀</b>（ESV / EMO 联动 / DIF 型 VMB）另加 dual solenoid 动作冗余（T 要求）。采购规格须分两行写，不得合并成「双电磁阀」一项，否则厂商只会配其中一种。另注意：两者都不等于「可带电更换」，那是线圈结构要求，见 V-04。</div>
+    </div>
+  </div>
+
+  <div class="ruling">
+    <div class="ruling-h"><span class="rid">A-4</span><h3>bulkhead 到底用 SUS316L 还是 PFA</h3></div>
+    <div class="ruling-b">
+      <div class="versus">
+        <div><span class="who2">单边整理稿 · 条款 C</span>bulkhead 材质应与管路同为 <b>SUS316L</b>——因为 M 的箱体是 SUS 3 mm、管路是 SUS316L EP，接头应同系。</div>
+        <div><span class="who2">比对稿 · R-6</span>材质与气体兼容，<b>腐蚀性气体用 PFA 或同等</b>——因为腐蚀性气体在穿孔处最先失效。</div>
+      </div>
+      <p>两者都对一半。只写 SUS316L 会漏掉强腐蚀气体；只写 PFA 会牺牲机械强度（PFA 接头承压与抗蠕变都弱于金属，不适合做承重穿板件）。</p>
+      <div class="resolved"><b>裁决结论：</b>按气体分档，不搞一刀切——<b>基线 SUS316L EP</b>（与管路同系，承担机械支撑与气密）；<b>腐蚀性气体</b>（Cl2、HCl、WF6、BCl3、SiCl4、ClF3 等）按厂商兼容性表选 <b>PFA 内衬、PTFE 密封或镍基合金</b>，由厂商提供该气体下的兼容性证明与使用案例。承重结构仍为金属，腐蚀防护做在内接触面。这样既满足兼容性，也不牺牲支撑功能。</div>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="c9">
+  <div class="chap-head"><span class="chap-num">09</span><h2>各自独有的强项</h2></div>
+  <p class="chap-intro">合并时最容易丢的就是这些——它们只出现在一边，容易被另一边的条款覆盖掉。采购规格里逐条对照勾选，可以避免「合了但合漏了」。</p>
+
+  <h3 style="font-size:16px; margin:22px 0 12px; color:var(--blue)">T 独有，M 未写</h3>
+  <table>
+    <thead><tr><th style="width:32%">条款</th><th style="width:68%">价值</th></tr></thead>
+    <tbody>
+      <tr><td>18 类设备 I/O 点表</td><td>气柜 2DI/1DO、SiH4 柜 3DI/1DO+UVIR、VMB A4/B4 为 2DI/5DO、GIB&amp;VDB 3DI/7DO，含信号内容与协议。可直接做接口冻结，M 只有文字描述</td></tr>
+      <tr><td>断电切换试验</td><td>逐路断开任一馈线，供应不得中断、不得降级、不得误报警——唯一能证明「双电源真的双电源」的验收动作</td></tr>
+      <tr><td>24 VDC 并联冗余</td><td>ORing 解耦，不需切换动作。从根上避开「两路进线但盘内无切换」</td></tr>
+      <tr><td>内存 ≤50% / 诊断字 8 项 / 看门狗预报警</td><td>可直接写进 FAT 判据的量化指标</td></tr>
+      <tr><td>2-DO + 闭锁继电器（MUST）</td><td>关键切断回路双输出冗余 + latch，防止瞬断自恢复</td></tr>
+      <tr><td>双环网</td><td>一环走控制数据、一环走采集封包；主备光纤与网线<b>不同颜色</b></td></tr>
+      <tr><td>网络安全</td><td>MAC 锁定、802.1x、RADIUS、TACACS、非法插拔与 IP/MAC 变更告警</td></tr>
+      <tr><td>接地体系</td><td>控制/动力接地分离、专用接地箱、黄绿条纹线、接地箱五色编码（N/T/C/S/L）</td></tr>
+      <tr><td>原产地限制</td><td>全部部件、制造、组装、测试、认证须来自<b>美、欧、日</b>；M 是可换品牌但不降级</td></tr>
+      <tr><td>程序源代码交付</td><td>+ 完整 I/O mapping + 通讯协议 + 软件培训，不得拒绝</td></tr>
+      <tr><td>加热控制盘密度</td><td><b>每 50 m 管路一个</b>；M 无量化</td></tr>
+      <tr><td>自动切换三判据</td><td>称重 + PT1 + PT2（液位净重与双压力），避免单一判据误切</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:16px; margin:26px 0 12px; color:var(--plum)">M 独有，T 未写</h3>
+  <table>
+    <thead><tr><th style="width:32%">条款</th><th style="width:68%">价值</th></tr></thead>
+    <tbody>
+      <tr><td>远程控制严禁通讯模式</td><td>必须 I/O 点对点——安全动作不依赖 SCADA。这一项里工程价值最高的一条</td></tr>
+      <tr><td>切换 10 ms / 20 ms</td><td>bumpless、不丢报警；唯一可量化的切换指标</td></tr>
+      <tr><td>CiR + 固件在线升级</td><td>扩容不停机，是判断「真冗余」还是「双机壳子」的硬指标</td></tr>
+      <tr><td>PLC 程序异地备援</td><td>T 只要求交源代码，无异地存放</td></tr>
+      <tr><td>机柜三种电源来源</td><td>仪表两路 + 辅助一路；动力电源不同盘</td></tr>
+      <tr><td>SEMI F47</td><td>电压骤降耐受，与 T 的 IEEE 519 谐波互补</td></tr>
+      <tr><td>冗余对象七项清单</td><td>操作站/服务器/历史/终端/总线/现场网络/I/O 模块</td></tr>
+      <tr><td>LOTO 上锁挂牌</td><td>气柜 p4、VMB p3；T 全文无</td></tr>
+      <tr><td>VMB 备用进气（Back up Inlet）</td><td>备用气源口 + 双隔离阀 + 中间 PT 回传 SCADA；T 无此设计</td></tr>
+      <tr><td>SPOF 分析要求</td><td>要求论证无单点，T 只给结果判据不给分析方法</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chap" id="c10">
+  <div class="chap-head"><span class="chap-num">10</span><h2>叠加后仍留的缺口</h2></div>
+  <p class="chap-intro">按「两份最强条款叠加」之后的剩余空洞排优先级。P1 未闭环不得出图，P2 须在采购前澄清，P3 可在施工阶段处理。</p>
+
+  <table>
+    <thead><tr><th style="width:8%">优先</th><th style="width:28%">缺口</th><th style="width:34%">影响</th><th style="width:30%">现状</th></tr></thead>
+    <tbody>
+      <tr><td class="p1">P1</td><td>超温保护与温控分离</td><td>加热毯/钢瓶温控失控无第二道防线</td><td>T 零条、M 范围错</td></tr>
+      <tr><td class="p1">P1</td><td>override 与安全事件的优先级</td><td>可能被当屏蔽联锁使用</td><td>两边都只有需求</td></tr>
+      <tr><td class="p1">P1</td><td>VMB bulkhead 五要素</td><td>面板穿孔泄漏、无法验收</td><td>T 零条、M 一句</td></tr>
+      <tr><td class="p1">P1</td><td>加热气体清单不一致（交集仅 2 项）</td><td>选型漏项，超温保护覆盖不到</td><td>各写各的，已取并集 11 项</td></tr>
+      <tr><td class="p2">P2</td><td>电磁线圈可带电更换</td><td>维护必须停气，可用率下降</td><td>两边零条</td></tr>
+      <tr><td class="p2">P2</td><td>DC 电源并联的器件规格（ORing/STS）</td><td>形式双路，实际仍单点</td><td>T 说并联未给规格，已裁决 A-2</td></tr>
+      <tr><td class="p2">P2</td><td>柜级控制器的层级归属</td><td>厂商可能按单机报价或过度报价</td><td>已裁决 A-1，须逐台标注</td></tr>
+      <tr><td class="p3">P3</td><td>bulkhead 未纳入五项测试</td><td>无验收依据</td><td>两边都没有</td></tr>
+      <tr><td class="p3">P3</td><td>T 的 DIF 型 VMB 双 PLC 与其他 VMB 单 PLC 并存</td><td>同厂两套标准，维保混乱</td><td>T 内部不一致，已裁决 A-1</td></tr>
+      <tr><td class="p3">P3</td><td>M 的 2.8.1 引用 type1-2 / type10 不存在</td><td>柜型清单有笔误，审图时易争议</td><td>条款笔误，需澄清</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chap" id="c11">
+  <div class="chap-head"><span class="chap-num">11</span><h2>设计自查表</h2></div>
+  <p class="chap-intro">29 项，按「出图前 / 采购前 / 验收前」三个时点分。左侧色条为优先级：红 = P1 未闭环不得出图，橙 = P2 须在采购前澄清。</p>
+
+  <table class="chk">
+    <thead><tr><th></th><th style="width:34%">检查项</th><th style="width:20%">时点</th><th>判定依据</th></tr></thead>
+    <tbody>
+      <tr class="p1"><td><span class="box"></span></td><td>已出具 SPOF 分析表，逐项列失效后果，且判据含「不得中断供应」</td><td>出图前</td><td>R-01 / M 5.1 §1.11 + T 2.4.1</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td>全部停机与切断指令为硬线，未走通讯</td><td>出图前</td><td>R-02 / M 5.1 §1.6</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>七类冗余对象 + 四项分配原则（馈线/PDP/IO 卡/联锁同控制器）已落实</td><td>出图前</td><td>R-03</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>切换时间 10 ms / 20 ms 已列入 FAT 必测项，并规定测试方法</td><td>验收前</td><td>R-04</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>DI/DO/AI/AO 分别留 10~20% 余量</td><td>出图前</td><td>R-05 / M 5.1 §2.8</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>参与控制的仪表已列清单并做冗余</td><td>出图前</td><td>R-06 / M 5.1 §3.9</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>程序与参数有异地备份 + 源代码交付，且有恢复演练记录</td><td>验收前</td><td>R-07</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td>CPU 型号已统一为 417-5H / 414-5H，2.8.4 的 414-2XG04 作废</td><td>采购前</td><td>C-01 冲突</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>冗余电源模块用 -0KR02 版本</td><td>采购前</td><td>C-01</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>冗余覆盖电源/机架/PROFIBUS/PROFINET，非仅 CPU</td><td>出图前</td><td>C-03</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>CiR 与在线固件更新已写入技术协议</td><td>采购前</td><td>C-04</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td><b>每台柜已按 A-1 三层分级标注</b>：主控冗余 / 柜级单机 + 硬线安全链 / DIF 型双 PLC</td><td>采购前</td><td>C-06 / §08 A-1</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>内存 ≤50%、8 项诊断字、看门狗预报警、2-DO + 闭锁已写入 FAT 判据</td><td>验收前</td><td>C-05</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td>两路进线来自不同低压配电段，且至少一路 UPS</td><td>出图前</td><td>P-01 / M 5.1 §1.5d</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>机柜按三种来源设计，辅助电独立</td><td>出图前</td><td>P-02 / M 5.1 §7.1</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>动力与仪表不共盘、不共母排</td><td>出图前</td><td>P-03 / M 5.1 §9h</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td><b>DC 盘已设 ORing 并联</b>（非仅两路进线 + 报警），器件规格已出图</td><td>出图前</td><td>P-04 / §08 A-2</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td><b>逐路断电切换试验已列入 SAT</b>：失任一路不得中断、降级或误报警</td><td>验收前</td><td>P-05 / T 2.2.2、3.2.3</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>GC/VMB 双电源写进设备规格书，非仅发包备注</td><td>采购前</td><td>P-05</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>SEMI F47 与 IEEE 519 均已写入，未互相替代</td><td>采购前</td><td>P-07</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>所有气动阀为 double coil；安全切断阀另加 dual solenoid，两行分开写</td><td>采购前</td><td>V-01 / §08 A-3</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>线圈可拆换（不拆阀体）已写入，更换须执行 LOTO</td><td>采购前</td><td>V-04 / V-03</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td>force open 优先级表六格填满，EMO 与火警为硬线否决</td><td>出图前</td><td>F-02 冲突</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>force open 的授权层级、时限、留痕已定义</td><td>出图前</td><td>F-03</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>bulkhead 五要素已补，材质按气体分档（SUS316L 基线 / 腐蚀气体另选）</td><td>采购前</td><td>B-01 / §08 A-4</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td>每个加热回路通过「独立性四问」，四问全否</td><td>出图前</td><td>T-01</td></tr>
+      <tr class="p1"><td><span class="box"></span></td><td>超温保护覆盖并集 11 项（含 Type3/4 腐蚀柜），原清单未覆盖</td><td>出图前</td><td>T 覆盖缺口</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>超温两级设定值已给数值，跳脱值低于三项许用温度取最低</td><td>出图前</td><td>T-08</td></tr>
+      <tr class="p2"><td><span class="box"></span></td><td>超温证明测试计划已定：投运前 100%、运行期季度抽测</td><td>验收前</td><td>T-10</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="chap" id="c12">
+  <div class="chap-head"><span class="chap-num">12</span><h2>可直接引用的条款措辞</h2></div>
+  <p class="chap-intro">七段，与七章一一对应，可直接贴进采购规格或设计说明。措辞按「应 / 不得」写，避免「宜 / 优先」被厂商打折；<span class="mark" style="background:linear-gradient(transparent 62%, #d5eee9 62%)">绿色标记</span>处为整并时新增或加强的部分。</p>
+
+  <div class="clause">
+    <div class="clause-h"><span class="clause-id">CL-1</span><h4>冗余与单点故障</h4><span class="clause-from">T 原则 + M 指标</span></div>
+    <div class="clause-b">
+      <p>系统不得因任何单点故障中断供气，亦不得存在可导致整体功能丧失的单点失效。供方应提交 SPOF 分析表，逐项列出元件、失效后果与消除措施。<span class="mark">不以增加备用件替代失效分析。</span></p>
+      <p>冗余控制器切换时间 <span class="mark">≤10 ms</span>，冗余 I/O 切换 <span class="mark">≤20 ms</span>，切换过程不得丢失报警与事件记录。冗余范围至少覆盖：操作员站、服务器（含批次与历史）、终端、总线控制器、现场网络、I/O 模块或通道、电源。</p>
+      <p>冗余负荷应分配至两条以上不同馈线，设备应均分至不同配电盘；冗余 I/O 应均分至不同 I/O 卡；存在联锁关系的工艺应置于同一控制器。I/O 点预留在最终点数基础上增加 <span class="mark">10~20%</span>，且按 DI/DO/AI/AO 分别计算。<span class="mark">远程停机与安全联锁不得依赖通讯，必须采用点对点硬线。</span></p>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-h"><span class="clause-id">CL-2</span><h4>控制器与 PLC 冗余</h4><span class="clause-from">M 覆盖 + T 指标 + A-1 分层</span></div>
+    <div class="clause-b">
+      <p>控制器冗余按三层执行：<b>系统主控层</b>（SCADA 冗余服务器、BSGS 区域控制器、化学品与大气体控制站）<span class="mark">必须采用冗余 PLC</span>，不接受以负荷大小为由的分档豁免；<b>柜级控制器</b>（气柜本地控制器、VMB 的 RTU）不强制双机，但<span class="mark">其失效不得导致双 IR、EMO、超温开关与 fail-safe 阀位这条硬线安全链失效</span>；<b>DIF 区炉管型 VMB/GIB</b> 按双 PLC 配置。供方应在设计说明中逐台标注所属层级。</p>
+      <p>冗余架构取 <code>417-5H</code> / <code>414-5H</code> 热备（hot standby），冗余电源模块为 <code>PS 407 10A</code>（<code>6ES7407-0KR02-0AA0</code>）。冗余须同时覆盖电源、机架、以太网、PROFIBUS 与 PROFINET，并支持运行中组态变更（CiR）与在线固件更新。</p>
+      <p>冗余 PLC 满容量内存使用率 <span class="mark">≤50%</span>；须提供 16/32 位诊断状态字，含硬件错误、电池低、机架 I/O 故障、上电保护、看门狗、CPU 间通讯、掉电低压、内存高八项；看门狗须具备预报警。关键切断回路采用 <span class="mark">2-DO + 闭锁继电器</span>。程序源代码、I/O 映射表、通讯协议一并交付，并应提供恢复演练记录与异地备援。</p>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-h"><span class="clause-id">CL-3</span><h4>供电冗余</h4><span class="clause-from">T 落地 + M 来源 + A-2 ORing</span></div>
+    <div class="clause-b">
+      <p>仪表电源采用<span class="mark">三种独立来源</span>（两路仪表 + 一路辅助），至少两路为 UPS，且两路须来自不同低压配电段。机柜内仪表回路与灯具、插座、风扇回路应分别供电，不得共用。动力电源不得与仪表电源同盘、同母排。</p>
+      <p>气柜（含 Mixer）与 VMB 的 24 VDC 须为<span class="mark">并联冗余</span>，盘内应设 ORing 二极管解耦或等效装置，具备反向馈电保护，任一路失电时负载无扰动切换；两路均失时应由 DC UPS 维持并报警。<span class="mark">不得以「依赖上游 ATS」的书面声明替代盘内切换装置。</span>每路电源上下游各设断路器，电压与故障报警上传 FMCS。电源系统须满足 SEMI F47，谐波须满足 IEEE 519。</p>
+      <p><b>验收须做断电切换试验：</b>逐路断开任一馈线，系统供应不得中断、不得降级、不得产生误报警。</p>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-h"><span class="clause-id">CL-4</span><h4>强制与安全优先级</h4><span class="clause-from">T fail-safe + M force open</span></div>
+    <div class="clause-b">
+      <p>系统默认 fail-safe：<span class="mark">失电、失气、控制器故障</span>三种工况下，全部阀门回安全位、工艺流停止、发出报警，且<span class="mark">必须人工复位</span>，不得自动重启。</p>
+      <p>强制开启（force open / program override）仅允许用于无安全事件状态下的换瓶、切换与维保保供，须二级以上授权并经二次确认，单次设定时限、到期自动复位，全过程产生独立报警与历史记录，且应在交接班界面可见。</p>
+      <p><b>优先级：</b>EMO 动作、火灾报警或柜内 Dual IR 动作、气体探测报警、控制器故障、失电、失去仪表气源，<span class="mark">均绝对否决</span>强制。否决应在<span class="mark">硬线层</span>实现，不经软件判断。</p>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-h"><span class="clause-id">CL-5</span><h4>气动阀与电磁线圈可维护性</h4><span class="clause-from">自立 + M LOTO + A-3 分层</span></div>
+    <div class="clause-b">
+      <p>所有气动阀须采用双线圈（double coil）双电控形式，<span class="mark">断电不失位、中间状态不耗电</span>。安全切断阀应另配双电磁阀（dual solenoid）动作冗余，一路先导失效时仍能驱动阀杆。<span class="mark">上述两项为不同要求，须分别列项，不得合并为「双电磁阀」一项。</span></p>
+      <p>电磁线圈须为可拆换结构，<span class="mark">更换时不拆阀体、不破坏工艺侧密封</span>；接线端子可插拔并带防误插；更换过程中阀位保持逻辑不得因失电翻转。线圈更换作业须执行 LOTO 与阀门隔离程序，作业期间该支路供应中断须提前通报。<span class="mark">不得以「热插拔」表述该项要求。</span></p>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-h"><span class="clause-id">CL-6</span><h4>VMB bulkhead</h4><span class="clause-from">M 强制项 + 五要素自立 + A-4 材质</span></div>
+    <div class="clause-b">
+      <p>VMB 每一出口端口均应安装 bulkhead 穿板接头并提供机械支撑，不得仅在部分端口设置。bulkhead 材质与所输送气体兼容：<span class="mark">基线为 SUS316L EP（与管路同系，承担气密与支撑）</span>；腐蚀性气体（Cl2、HCl、WF6、BCl3、SiCl4、ClF3 等）应选用 PFA 内衬、PTFE 密封或镍基合金，并由供方提供该气体下的兼容性证明。<span class="mark">承重结构应为金属，腐蚀防护做在内接触面。</span></p>
+      <p>密封形式、O-ring 材质与硬度、压缩率、面板开孔尺寸及公差、拧紧扭矩值，均应由供方在送审图中明确并经业主确认。bulkhead 安装后应<span class="mark">逐点进行氦检漏</span>，测试方法与合格判据并入本工程管路测试范围，测点编号应与 P&amp;ID 对应。</p>
+    </div>
+  </div>
+
+  <div class="clause">
+    <div class="clause-h"><span class="clause-id">CL-7</span><h4>超温防护</h4><span class="clause-from">范围取并集 + 独立性自立</span></div>
+    <div class="clause-b">
+      <p>所有加热回路（钢瓶加热套、加热毯、管路伴热、加热控制盘）均应设独立超温保护，且与温控系统在<span class="mark">传感器、控制器、断开装置、电源</span>四个方面完全分离——四项中任一项共用即视为不独立。超温检测元件不得与温控回路共用同一测温元件、同一变送器或同一模拟量输入通道；超温限值装置应为独立硬件，不得由温控 PID 兼任，亦不得仅以 PLC 软件比较作为唯一保护。</p>
+      <p>超温动作时应被断电的电路中，<span class="mark">所有断开装置（含接触器、继电器、固态继电器、断路器及隔离开关）均应独立设置</span>，不得与温控回路共用，亦不得共用辅助触点。超温回路供电应独立取自仪表电源，不得与温控回路同一路。</p>
+      <p>传感器开路、短路、信号断线、回路失电或控制器故障时，加热应导向停止（de-energize to trip）。超温跳脱后应手动复位，不得自动恢复。超温设定分预警与跳脱两级，跳脱值应低于被加热对象的最低许用温度。旁路应经授权、上锁、限时并产生报警。投运前应逐回路完成「传感器→控制器→断开装置→加热实际失电」的全程验证，记录含动作时间与实测电流。</p>
+      <p><b>覆盖范围：</b>N2O、NH3、HF、CO2、WF6、DCS、C5F8、ClF3、C4F6、BCl3、SiCl4 共 <span class="mark">11 项</span>，<span class="mark">涵盖 Type3 / Type4 腐蚀性气体柜</span>，不限于可燃气体柜。</p>
+    </div>
+  </div>
+</section>
+
+<section class="chap" id="c13">
+  <div class="chap-head"><span class="chap-num">13</span><h2>出处索引</h2></div>
+
+  <h3 style="font-size:15px; margin:20px 0 10px; color:var(--plum)">M · MG 140-7-1（21 份 PDF）</h3>
+  <table>
+    <thead><tr><th style="width:30%">文件</th><th style="width:18%">版本 / 日期</th><th>本次引用</th></tr></thead>
+    <tbody>
+      <tr><td>G02-2.0 System Description to 2.1</td><td>V1.3 / 2020-10-31</td><td>p1 双线圈；p2 force open、双隔离阀；p6 Dual IR、bulkhead（Note 3）</td></tr>
+      <tr><td>G02-2.8.1 Gas cabinet</td><td>V1.3 / 2020-10-30</td><td>p2 面板尺寸；p3 Dual IR、触摸屏；p4 High temperature switch、LOTO；p5 出口双隔离阀、breaker</td></tr>
+      <tr><td>G02-2.8.2 VMB_VMP</td><td><b>V1.3 / 2018-03-29</b></td><td>p2 EMO、bulkhead；p3 双线圈、CAP、LOTO；p4 Dual IR、breaker</td></tr>
+      <tr><td>G02-2.8.4 SCADA</td><td>V1.3 / 2020-10-30</td><td>p1 CPU 414-2XG04（<b>与 5.1 冲突</b>）、LVP 加热状态收集；p2 RIO、光纤 HUB</td></tr>
+      <tr><td>G02-2.9 Others · 加热控制盘</td><td>V1.3 / 2020-10-30</td><td>p1 LVP 气体清单、每盘 4 柜 + 8 条 50 m、PID + RS-Link、每通道独立开关</td></tr>
+      <tr><td>G02-5.1 仪控标准规范</td><td><b>V2.1 / 2020-12-10</b></td><td>p4 §1.5d / §1.6 / §1.8；p5 §1.11；p8 §2.4；p9 PS407、CPU 型号；p11~12 §2.8 / §2.9；p14 Hot standby、§2.10；p19 §3.9；p22 §7.1；p25 架构表；p30/36/37 SCADA 冗余；p48 §9h</td></tr>
+      <tr><td>G02-2.10 Function Description</td><td>V1.3 / 2020-10-30</td><td>p11 密码与 able/enable；p12 手动操作、V3 二次确认；p13 失电断供、不可自动重启</td></tr>
+      <tr><td>G02-4.0 气体施工配管检测规范</td><td>V2.8</td><td>p37 报警矩阵 <code>Temperature over setting → Shut down</code></td></tr>
+      <tr><td>廠務發包說明</td><td>2020-11-30</td><td>p1 备注 5 双电源、备注 6 加热毯；p3 SEMI F47</td></tr>
+      <tr><td>GCS VMB DC 电源盘 附件 5</td><td>—</td><td>p1 NFB / PS / UV / Fuse 报警架构、ABB；<b>无切换装置</b></td></tr>
+      <tr><td>F11 VMB PID</td><td>2018</td><td>p3~p5 Back up Inlet、双隔离阀、中间 PT</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:15px; margin:26px 0 10px; color:var(--blue)">T · TSMC F18P4 GDS RFP（15 份，有效技术条款集中在前两份）</h3>
+  <table>
+    <thead><tr><th style="width:34%">文件</th><th style="width:20%">章节</th><th>本次引用</th></tr></thead>
+    <tbody>
+      <tr><td>01-18P4 GDS RFP PART 1-4.docx</td><td>F-GBU-06-03-920 V1 / 2020-01-02</td><td>2.4.1 单点故障；2.4.8 / 2.5.3 气源与分配；2.6.1 气柜与 24 VDC 并联；2.6.2 双 PLC / 双电磁阀；<b>2.6.4 fail-safe 与手动复位</b></td></tr>
+      <tr><td>05-18P4 GDS RFP GENERAL ELECTRICAL.docx</td><td>V0 / 2018-11-27</td><td>§2.2.2 / §2.3.13 / §3.2.3 馈线分配与断电切换试验；§4.3 五项测试与内存阈值；§4.4 诊断字与控制器准则；§4.6 服务器与网络安全</td></tr>
+      <tr><td>其 13 份</td><td>—</td><td>02 机械振动、03 耐震、04 标签、07 CAD&amp;5D、08 LEED、10 送审、11 施工 ESH、12 质量、13 施工用电、14/15 安保、16 PART5 图纸清单——与七项无直接技术条款，已排除</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout info" style="margin-top:20px">
+    <span class="ttl">本页与另两份文件的关系</span>
+    <p>本页是<b>整并版，作为唯一现行版本</b>。此前的《特气系统设计注意事项 · 冗余供电与超温防护》（单边、42 条）与《GDS 规格比对择优 · 七项技术要求》（双边对照）内容已全部并入，两份旧稿<b>已移入 <code>exports/archive/</code> 并在页面顶部加「已归档」横幅</b>，不再维护、不再对外发送，仅用于追溯单边原文措辞。</p>
+    <p>旧稿《比对择优》的 R-2 写「一律采用冗余 PLC」，与本页 <b>A-1</b> 的三层分级裁决相反。R-2 已由 A-1 取代——<b>如曾把 R-2 原句贴进采购文件，须按 A-1 改写</b>。</p>
+    <p>逐条原文与页码索引见仓库 <code>docs/gds-rfp-vs-mg-spec-comparison.md</code>（比对稿）与 <code>docs/mg-spec-redundancy-review.md</code>（M 侧完整调研）。</p>
+  </div>
+</section>
+
+<footer>
+  <p>本页为设计注意事项整理，非受控文件。条款编号 R/C/P/V/F/B/T 对应七章，A-1~A-4 为立场裁决，CL-1~CL-7 为可引用措辞，自查表序号与条款号相互引用。</p>
+  <p>标注「缺口」的条目表示两份规范均无对应要求，属本次补充建议，正式采用前应经设计审查与 MOC 确认。标注「冲突」的条目须先发 RFI 澄清，未澄清前不得据此下料。</p>
+  <p>来源 M：<code>D:\ericwang\02_氣化系統\00. 知識庫\1. 建廠參考資料\20210310_MG特气系统规范文件参考\140-7-1-1215</code>（21 份 PDF）。来源 T：<code>E:\桌面\T厂气化资料\彦博\GDS RFP_F18P4</code>（15 份）。</p>
+</footer>
+
+</div>
+</body>
+</html>
