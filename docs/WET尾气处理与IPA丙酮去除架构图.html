@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WET 湿式清洗尾气处理系统与 IPA/丙酮去除架构图</title>
+<style>
+:root{
+  --bg:#f5f7fa; --card:#ffffff; --ink:#1a2b3c; --sub:#5a6b7d;
+  --blue:#006699; --blue-l:#e6f1f7; --red:#c0392b; --green:#1e8449;
+  --amber:#b9770e; --line:#d5dde5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--ink);padding:24px;line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:linear-gradient(135deg,#006699,#004a73);color:#fff;border-radius:12px;padding:28px 32px;margin-bottom:20px}
+header h1{font-size:22px;margin-bottom:6px}
+header p{opacity:.85;font-size:13px}
+section{background:var(--card);border-radius:12px;padding:24px;margin-bottom:20px;box-shadow:0 1px 4px rgba(20,40,60,.08)}
+section h2{font-size:17px;color:var(--blue);border-left:4px solid var(--blue);padding-left:10px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:var(--blue-l);color:var(--blue);padding:8px 10px;text-align:left;border:1px solid var(--line)}
+td{padding:7px 10px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fafcfe}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;color:#fff;margin-right:4px}
+.tag-b{background:var(--blue)} .tag-r{background:var(--red)} .tag-g{background:var(--green)} .tag-a{background:var(--amber)}
+.arch{display:flex;flex-direction:column;gap:0;margin:14px 0}
+.layer{display:flex;align-items:stretch;gap:12px;margin-bottom:0}
+.layer-label{min-width:86px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;border-radius:8px;padding:10px 6px;font-size:13px;writing-mode:vertical-lr;text-orientation:upright;letter-spacing:4px}
+.content{flex:1;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.content h3{font-size:14px;margin-bottom:8px;color:var(--blue)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.box{flex:1;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:12.5px}
+.box b{display:block;color:var(--blue);margin-bottom:4px;font-size:13px}
+.box .val{font-size:20px;font-weight:800;color:var(--red)}
+.box .val.g{color:var(--green)}
+.box .unit{font-size:11px;color:var(--sub)}
+.arrow{text-align:center;color:var(--sub);font-size:18px;padding:2px 0}
+.callout{border-left:4px solid var(--amber);background:#fdf6e9;padding:12px 16px;border-radius:0 8px 8px 0;font-size:13px;margin:12px 0}
+.callout.blue{border-color:var(--blue);background:var(--blue-l)}
+.formula{background:#1a2b3c;color:#e8f0f6;border-radius:8px;padding:14px 18px;font-family:Consolas,monospace;font-size:14px;text-align:center;margin:12px 0}
+.footer{font-size:12px;color:var(--sub);text-align:center;padding:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<h1>WET 湿式清洗尾气处理系统与 IPA / 丙酮去除架构图</h1>
+<p>资料勾兑：Micron F11《20211215_WET Tool 介绍》× 台积电厂务季刊 VOL.39 × Issue 30 ｜ 2026-12-23</p>
+</header>
+
+<section>
+<h2>01 工艺排气三段式处理架构</h2>
+<div class="arch">
+
+<div class="layer">
+<div class="layer-label" style="background:#006699">L1 机台侧</div>
+<div class="content">
+<h3>机台排气收集（F11 口径）</h3>
+<div class="row">
+<div class="box"><b>DNS SU3000/3100</b>exhaust → Fab2 F 层 XAE / XAL / XOG 三管共管</div>
+<div class="box"><b>DNS SU3200</b>exhaust box 切换阀切换去处，重力排 WD1</div>
+<div class="box"><b>DNS SU3300</b>直接抽至 <b>DAS 水洗式 scrubber</b> → XOG，排水 WD7/2N</div>
+</div>
+</div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="layer">
+<div class="layer-label" style="background:#1e8449">L2 洗涤塔侧</div>
+<div class="content">
+<h3>水洗式洗涤塔（Salix）＋ 循环水系统 —— 台积电 VOL.39 验证三件套</h3>
+<div class="row">
+<div class="box"><b>降温（亨利定律增溶）</b><span class="val g">-60%</span><span class="unit">循环水 23℃→14℃，IPA 出口 29→11.3 ppm</span></div>
+<div class="box"><b>提水（增大溶解量）</b><span class="val g">-60%</span><span class="unit">500→1800 LPH，IPA 出口 32→12 ppm</span></div>
+<div class="box"><b>UPW 补水（水质越净溶得越多）</b><span class="val g">+35%</span><span class="unit">IPA 出口 20800→13500 µg/m³，丙酮同步改善 85%</span></div>
+</div>
+<div class="callout blue">落地配置：5℃ 冷却水将循环水降至 ~10℃；RO＋活性炭水质控制 IPA+丙酮 &lt;10 ppm；定期水质查；低酸浓度 IPA 管转移至沸石转轮燃烧。</div>
+</div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="layer">
+<div class="layer-label" style="background:#c0392b">L3 末端</div>
+<div class="content">
+<h3>沸石转轮浓缩 ＋ 直燃焚化（TO）—— Issue 30 设计参数</h3>
+<div class="row">
+<div class="box"><b>双转轮串联</b>第一段 20:1 ＋ 第二段 30:1<span class="unit">入口 300.4 ppm → 出口 1.3 ppm，吸附效率 ~99%</span></div>
+<div class="box"><b>高温脱附 300℃</b>无水产出，替代水洗再生<span class="unit">脱附出口 ~200℃；新型基材 VMC：压损 -10~14%、浓缩 15→20 倍、燃料 -25%</span></div>
+<div class="box"><b>燃烧 700~760℃</b>滞留 0.75~1 s<span class="val">-99%+</span><span class="unit">700℃ 总破坏 99.01%；760℃ 达 99.84%；丙酮需 729~771℃</span></div>
+</div>
+<div class="callout">LEL 安全核算：入口 300 ppm 时 1/4 LEL = 4082 ppm，最高浓缩比 13.6:1；设备设计 ≤25% LEL。排放特性：低浓度（100~800 ppm@CH₄）高风量（80,000~120,000 CMH）、22~25℃。</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2>02 IPA → 丙酮衍生物问题链</h2>
+<div class="formula">C₃H₈O + H₂O₂ → C₃H₆O + 2H₂O　（IPA + 双氧水 + 无机酸混排氧化，季刊实测出口丙酮 90 → 2100 µg/m³，约 20 倍）</div>
+<table>
+<tr><th>环节</th><th>问题</th><th>后果</th></tr>
+<tr><td><span class="tag tag-r">源头</span>10nm 制程清洗步骤大增</td><td>IPA 用量 10 → 300 吨/月（30 倍），BVWE 之外全部机台用 IPA 干燥</td><td>机台排放大量 IPA 至尾气系统</td></tr>
+<tr><td><span class="tag tag-a">混排</span>IPA 尾氣混排至酸性洗涤塔</td><td>现有化学滤网对小分子、低沸点有机物吸附差（活性碳对丙酮亲合力弱于甲苯）</td><td>洁净室 IPA 浓度超标，28nm 制程工程师对浓度极敏感，良率风险</td></tr>
+<tr><td><span class="tag tag-r">衍生物</span>洗涤塔循环水中 IPA + H₂O₂ + 无机酸</td><td>氧化反应持续生成丙酮，再由水中曝气逸出</td><td>洁净室丙酮浓度升高，化学滤网费用 1000 万 → 3000 万/月</td></tr>
+<tr><td><span class="tag tag-b">外气回灌</span>VOL.39 王威凯溯源</td><td>污染源实为冷却塔 / CUP scrubber 补水 RCW01（丙酮 1.86%、IPA 0.15%），西南风+静风时被 Penthouse 吸入</td><td>外部丙酮污染 2017 年造成 OOW 16 次，更换天花板滤网 22 次</td></tr>
+</table>
+<div class="callout"><b>AOR 加热去除（VOL.39 王威凯实测）</b>：AOR（原水 25℃、含 IPA 16%）加热至 80℃ 保温 60 分钟 → IPA 降至 1.41%，去除效率 <b>91.2%</b>；60℃/30min 仅 59.12%。最终方案：AOR 切废水处理，从源头根除补水 IPA/丙酮。</div>
+</section>
+
+<section>
+<h2>03 排水路由速查（单片式机台）</h2>
+<table>
+<tr><th>化学品 / 排水</th><th>去向</th><th>备注</th></tr>
+<tr><td>DHF (HF:H₂O 1:100/1:300)</td><td>WD1（DNS）</td><td>—</td></tr>
+<tr><td>SC1 (NH₄OH:H₂O₂:H₂O)</td><td>WD2N</td><td>—</td></tr>
+<tr><td>IPA</td><td>WD71</td><td>高浓度 IPA 回收点；DIW/IPA 混合步骤导致收集率 &lt;60%</td></tr>
+<tr><td>SPM 后 DI 水洗</td><td>WD2N</td><td>—</td></tr>
+<tr><td>SWCA SPM (H₂SO₄:H₂O₂:H₂O)</td><td>WD6D</td><td>—</td></tr>
+<tr><td>SWCZ LAL30/800 &amp; LA6500</td><td>WD1N</td><td>—</td></tr>
+<tr><td>SWCH (HCl:H₂O₂:H₂O)</td><td>WD2</td><td>—</td></tr>
+<tr><td>SWCE &amp; SWCS（TEL/LAM）HF+IPA</td><td><b>WD1S 共管</b></td><td>DHF 与 IPA dry 同在 Level3，管中残留 IPA 污染 WWT-HF 的 COD</td></tr>
+<tr><td>SWCK（A47，主成分 NMP）</td><td>WD77</td><td>—</td></tr>
+</table>
+<div class="callout blue"><b>与氢氟酸回收链路勾兑</b>：WET 的 DHF/BHF 排水（WD1/WD1S）→ WWT-HF → 冰晶石（Na₃AlF₆）结晶回收，WET 是 HF 废液最大上游；季刊 Issue 30 提到"水洗产生有机废水委外处理成本逐年提高"，正是膜法/CDI 回收的动因。</div>
+</section>
+
+<section>
+<h2>04 结论</h2>
+<table>
+<tr><th>#</th><th>建议</th><th>依据</th></tr>
+<tr><td>1</td><td><b>源头减量优先</b>：DNS DAD 干空气干燥（VOC 零排放、成本 1/8）、LAM DICO₂、BVWE 已验证 N₂ 干燥</td><td>F11 PPT 第 25/12 页</td></tr>
+<tr><td>2</td><td><b>洗涤塔三件套</b>：降温 ＋ 提水 ＋ UPW 补水，叠加降 IPA 出口 60%+，化学滤网费用砍半</td><td>VOL.39 杨尊中实测</td></tr>
+<tr><td>3</td><td><b>丙酮是衍生物问题</b>：必须分流（低酸 IPA 管转沸石转轮燃烧）＋ 补水水质双管齐下</td><td>VOL.39 两篇互证</td></tr>
+<tr><td>4</td><td><b>末端选型</b>：低浓度高风量选沸石转轮＋TO；双转轮 20:1+30:1＋高温脱附 300℃ 为台积电 2018 新建厂标准</td><td>Issue 30 杨翔</td></tr>
+<tr><td>5</td><td><b>新厂设计输入</b>：尾氣混排是根本问题，有效分流才是根本解；再生回收水高品质是下一阶段挑战</td><td>季刊作者结论原话</td></tr>
+</table>
+</section>
+
+<div class="footer">资料来源：Micron F11《20211215_WET Tool 介绍.pptx》· 台积电厂务季刊 VOL.39（杨尊中/陈民轩、王威凯）· Issue 30（杨翔）｜ 2026-12-23 整理</div>
+
+</div>
+</body>
+</html>

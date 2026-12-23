@@ -12,7 +12,7 @@
 
 ```text
 gas-chem-ops/
-├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型、GDS RFP要点、PCM低压供应单元、毒化物质作业标准、特气TGO分级与双层包容）
+├── docs/            # 运维文档（架构、巡检、应急、钢瓶转换、安全浓度计算、侦测器选型、换瓶尾气处理、LSC厂牌选型、GDS RFP要点、PCM低压供应单元、毒化物质作业标准、特气TGO分级与双层包容、WET湿式清洗设备与尾气处理深度调查）
 ├── data/            # 气体物性参数（gases.json、cylinders.json、gas_safety.json）
 │   ├── tailgas_treatment_matrix.json # 50种气体换瓶尾气处理(吸附为主)矩阵
 │   ├── lsc_selection_matrix.json   # LSC厂牌选型矩阵（五区/105机台对照）
@@ -65,7 +65,8 @@ gas-chem-ops/
    - **超温防护独立性**（T-01~10）：传感器、控制器、断开装置、电源四问，四项全「否」才算独立；断开装置不得与温控共用（触点粘连 / SSR 击穿 / 共用辅助触点三种典型失效）
    - **加热对象取并集 11 项**：TSMC 为 N2O/NH3/HF/CO2、MG 为 WF6/DCS/C5F8/ClF3/C4F6/BCl3/SiCl4，交集仅 SiCl4 与 DCS，单取一边会漏项
    - 旧单边稿《特气系统设计注意事项_冗余供电与超温防护》与《GDS规格比对择优_七项技术要求》**已移入 `exports/archive/`**，页面顶部加「已归档」横幅，不再维护；旧 R-2「一律冗余 PLC」已由 A-1 取代
-14. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
+14. WET 湿式清洗设备深度调查（尾气系统与 IPA/丙酮去除）：查阅 `docs/2026-12-23_WET湿式清洗设备深度调查报告_尾气系统与IPA丙酮去除.md`——基于 Micron F11《WET Tool 介绍》31 页 + 台积电厂务季刊三篇勾兑：WET 四类设备（bench 61 台/single 54 台/scrubber/ASHA 干式）、RCA 化学品体系、单片式三大厂牌七型号（DNS SU3000-3300/TEL CELLESTA-I/LAM DVP/EOS）、排水路由全表（WD1/WD2N/WD6D/WD71/WD1S 共管原因）、DNS 尾气去向（XAE/XAL/XOG 共管、SU3200 exhaust box 切换阀、SU3300 DAS 水洗 scrubber）；台积电实测：洗涤塔降温 23→14℃ = IPA -60%、提水 500→1800LPH = -60%、UPW 补水 +35%、AOR 加热 80℃/60min 去除 IPA 91.2%、双沸石转轮 20:1+30:1 + TO 700℃ 破坏效率 99%+；IPA→丙酮衍生物反应链（C₃H₈O+H₂O₂→C₃H₆O+2H₂O）；配套可视化架构图 `docs/WET尾气处理与IPA丙酮去除架构图.html`
+15. 数据维护：所有参数以现场 SOP 与供应商 MSDS 为准
 
 ## 免责说明
 
