@@ -279,10 +279,11 @@ python efds_check.py <UM表.csv/.xlsx> [--out 输出目录] [--vendor auto|stand
 
 ## 5. 与知识库/仓库的双向索引
 
-- **条件式归档总览**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\README.md`（A 可公开自产 / B 受控派生输出 / C 受控原档仅路径索引）
-- **知识库入口**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\2026-12-30_EFDS_Hook-up_P&ID流程归档与配套索引.md`
-- **数据源与亮点索引**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\04_数据源与亮点索引\`（全机 **52 项**路径索引 + 94_TUM 五大亮点 + `GDS气体侦测器_本机资料与常规做法.md` 详读调研）
+- **条件式归档总览与知识库入口**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\Hook_up_Project_总档案.md`（A 可公开自产 / B 受控派生输出 / C 受控原档仅路径索引 + EFDS 流程原文 + 本方案全文；2026-12-30 同类档案揉合版，共 11 文件）
+- **数据源与调研索引**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\Hook_up_Project_数据源与调研索引.md`（全机 **52 项**路径索引 + 94_TUM 五大亮点 + GDS 详读调研三篇合一）
+- **设计指引与受控条件**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\Hook_up_Project_特气系统设计指引与受控条件.md`
+- **本机校验报告汇编（受控不外发）**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\Hook_up_Project_本机校验报告_受控不外发\Hook_up_Project_校验报告汇编.md`（3 组 × 5 文件 = 15 → 1，完整内嵌 CSV）
 - **仓库规则与数据源索引**：`tools/efds_hookup/rules.json`（`cross_references` + `local_data_sources`）
 - **仓库列名映射**：`tools/efds_hookup/column_map.json`
-- **企业蓝导览页**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\EFDS_Hook-up配套方案导览.html`
+- **企业蓝导览页**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\Hook_up_Project_导览.html`
 - **94_TUM 真实样本索引**：`D:\ericwang\01_项目\01_Project-H\94_TUM`（11 项逐条登记于 `rules.json :: local_data_sources.micron_lighthouse_h_tum`，含 VMB 等级库/分配算法、17 条 UM↔Layout 对账问答、20 气体侦测矩阵、24+7 份 SDS、Rev 1.1→2.3/Rev 28.1 版本链；Micron Confidential，仅路径索引）
