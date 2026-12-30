@@ -291,6 +291,7 @@ def run(um_path, out_dir=None, vendor='auto'):
     out_dir = out_dir or os.path.join(HERE, 'reports')
     os.makedirs(out_dir, exist_ok=True)
     findings = []
+    row_gas = {}
     takeoff = defaultdict(lambda: {'flow_sum': 0.0, 'count': 0, 'rows': [], 'unit': ''})
 
     def add(code, level, row_idx, msg, detail=''):
@@ -356,6 +357,7 @@ def run(um_path, out_dir=None, vendor='auto'):
 
         # V08 + G01~G05 气体规则
         g = lookup_gas(medium, master, by_formula)
+        row_gas[i] = g
         if sys_std == 'Specialty Gas' or g:
             if g:
                 add('G01', 'INFO', i,
@@ -399,6 +401,46 @@ def run(um_path, out_dir=None, vendor='auto'):
         for seq, vals in group_map.items():
             if len(vals) > 1:
                 add('V06', 'ERROR', 0, f"序号 {seq} 对应多组楼栋/楼层/设备编号，须核对分组：{sorted(vals)}")
+
+    # D01~D08 气体泄漏侦测器（GDS/GMS）勾兑
+    gds = rules.get('gas_detection_rules', {})
+    gds_by_gas = defaultdict(lambda: {'n': 0, 'g': None, 'styles': set()})
+    for i, g in row_gas.items():
+        if not g:
+            continue
+        e = gds_by_gas[g['name']]
+        e['n'] += 1
+        e['g'] = g
+        st = str(rows[i - 1].get('detector') or '').strip()
+        if st:
+            e['styles'].add(st)
+    forbid = {
+        'CH2F2': ('催化燃烧', 'LEL'),
+        'CH3F': ('热解电化学',),
+        'C4F8': ('Vertex',),
+        'C5F8': ('Vertex',),
+    }
+    for i, g in row_gas.items():
+        if not g:
+            continue
+        f = str(g['f'] or '').upper()
+        st = str(rows[i - 1].get('detector') or '')
+        if f in forbid and st and any(k in st for k in forbid[f]):
+            add('D02', 'WARN', i, f"{g['name']} 侦测原理须复核：{forbid[f]} 不适用或存在交叉干扰", st)
+
+    gds_path = os.path.join(out_dir, 'gds_summary.csv')
+    with open(gds_path, 'w', encoding='utf-8-sig', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['气体', '分子式', 'TGO', '危害', '仓库侦测原理', 'VMB布点基准', '报警口径', '需求条数', '表内侦测形式'])
+        for name, e in sorted(gds_by_gas.items(), key=lambda x: -x[1]['n']):
+            g = e['g']
+            w.writerow([name, g['f'], g['tgo'], g['haz'], g['detect'],
+                        gds.get('placement_matrix', {}).get('VMB', ''),
+                        '半导体常见 黄1/2TLV·红1TLV；GB/T50493 有毒≤100%/200%OEL、可燃≤25%/50%LEL、O2 19.5%/23.5%VOL',
+                        e['n'], '; '.join(sorted(e['styles']))])
+    if gds_by_gas:
+        add('D01', 'INFO', 0, f"GDS 勾兑：命中 {len(gds_by_gas)} 种气体，按 101 种气体全集输出侦测原理与布点建议", '详见 gds_summary.csv')
+        add('D06', 'INFO', 0, 'GDS I/O 预留：DI/DO 预留主工程 20% 供二次配侦测器扩充；报警 ≤1 分钟，SCADA 显示 <2 秒')
 
     # 输出 Take-off 建议 CSV
     tk_path = os.path.join(out_dir, 'takeoff_suggestions.csv')
@@ -452,6 +494,7 @@ def run(um_path, out_dir=None, vendor='auto'):
         c['n'] += 1
         if not c['ex']: c['ex'] = x['msg'][:100]
     code_desc = {k: v['name'] for k, v in rules['um_validation'].items()}
+    code_desc.update({c['id']: c['desc'] for c in gds.get('checks', [])})
     for code, v in sorted(by_code.items()):
         md.append(f"| {code} | {v['level']} | {v['n']} | {code_desc.get(code, '')} — {v['ex']} |")
     md.append('')
@@ -467,7 +510,13 @@ def run(um_path, out_dir=None, vendor='auto'):
     for k, v in sys_cnt.most_common(): md.append(f'| {k} | {v} |')
     md.append(f"\n阀盘 {len(panel_set)} 个，加热控制箱 {len(box_set)} 个，Take-off 分支点 {len(takeoff)} 组。")
     md.append('')
-    md.append('> 详细清单见同目录 `validation_findings.csv` / `takeoff_suggestions.csv` / `bom_summary.csv`。')
+    if gds_by_gas:
+        md.append('## 4. GDS 气体侦测器勾兑摘要（D01~D08）\n')
+        md.append(f'- 命中气体 **{len(gds_by_gas)} 种**；布点基准：BSGS/GC/VDB/VMB/Scrubber/Tool Gas Box 排风点 + 环境点 + 房间 O2')
+        md.append('- 报警口径：半导体常见黄灯 1/2 TLV、红灯 1 TLV；GB/T 50493-2019 可燃 ≤25%/50%LEL、有毒 ≤100%/200%OEL、O2 19.5%/23.5%VOL')
+        md.append('- 联动链：红灯 → 声光/PA 广播 → G/C 或 VMB Stick 遮断 + 事故排风启动 + 回授 SCADA；O2 仅警示不遮断；DI/DO 预留 20%')
+        md.append('')
+    md.append('> 详细清单见同目录 `validation_findings.csv` / `takeoff_suggestions.csv` / `bom_summary.csv` / `gds_summary.csv`。')
     md.append('> 接口匹配、安全间距、材质兼容、现场标高、路径系数与等级库具体规格仍由工程师与厂商等级库校核。')
     md_path = os.path.join(out_dir, 'validation_report.md')
     with open(md_path, 'w', encoding='utf-8') as f:

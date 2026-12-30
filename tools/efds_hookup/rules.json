@@ -1,10 +1,10 @@
 {
   "meta": {
     "title": "EFDS Hook-up P&ID 工程校核规则库（自我配套版）",
-    "version": "1.1",
+    "version": "1.2",
     "updated": "2026-12-30",
-    "authority": "工程规则来自 gas-ops 仓库数据与知识库既有资料；94_TUM 提供 VMB 等级库与分配算法的真实样本可对照；正式项目的等级库、路径系数、阀盘规格仍以厂商正式等级库与业主签核为准",
-    "gas_scope": "全量 101 种气体（合并 gases.json(9) / gas_safety.json(80) / cylinders.json(50) / toxic_gas_classification.json(50) / leak_detection_matrix.json(50)）"
+    "authority": "工程规则来自 gas-ops 仓库数据与知识库既有资料；94_TUM 提供 VMB 等级库与分配算法真实样本；本机 GDS/GMS 发包规格书、侦测器布点规划、点表与 BOQ 提供气体泄漏侦测器常规做法实证；正式项目的等级库、报警设定、联动矩阵与侦测器选型仍以厂商正式资料与业主签核为准",
+    "gas_scope": "全量 101 种气体（合并 gases.json(9) / gas_safety.json(80) / cylinders.json(50) / toxic_gas_classification.json(50) / leak_detection_matrix.json(50)）+ GDS 现场侦测覆盖矩阵"
   },
   "um_validation": {
     "V01": {
@@ -206,11 +206,33 @@
           3,
           5
         ]
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\3. 氣化系統\\11. 知識庫\\3. Gas Detector_20200824\\杭州富芯侦测器清单 20200825 v1.xlsx",
+        "item": "33 种气体侦测器清单（FTIR/电化学/纸带）+ 主系统/二次配拆分 + TCO 口径",
+        "use_steps": [
+          3,
+          7
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\宁波荣芯(灵芯)\\基本资料\\荣芯预算概算\\20220310_GMS BOQ-2020.02.21-报价_移除二次配侦测器点数\\GMS BOQ-2020.02.21-报价_移除二次配侦测器点数.xlsx",
+        "item": "39 项电化学侦测器 BOQ 单价与数量基准",
+        "use_steps": [
+          7
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\3. 氣化系統\\11. 知識庫\\3. Gas Detector_20200824\\DOD vs New Cosmos电化学  480点初始设置成本及十年运转费用比较.xlsx",
+        "item": "480 点电化学 vs 纸带十年 TCO 比较模型",
+        "use_steps": [
+          7
+        ]
       }
     ]
   },
   "local_data_sources": {
-    "note": "2026-12-30 只读盘点本机 D:\\ericwang 等资料夹所得（含当日补充的 94_TUM 批次），仅登记路径与用途，不复制、不外发；含 Micron Confidential 标准的条目仅供内部索引。",
+    "note": "2026-12-30 只读盘点本机 D:\\ericwang 等资料夹所得（含 94_TUM 与 gas_detection_gds 批次），共 6 类 52 项路径索引；仅登记路径与用途，不复制、不外发；含 Micron Confidential 标准的条目仅供内部索引。",
     "um_tables": [
       {
         "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\横琴方瑞\\横琴方瑞基础材料清单\\UM表20220530",
@@ -512,6 +534,208 @@
         ],
         "confidential": true
       }
+    ],
+    "gas_detection_gds": [
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\3. 特气化学品系统\\00_气体化学品系統及设备仪器介紹\\00_气体化学品材料设备单元\\特殊气体_Gas Detector_20200824\\侦测器设计参考\\GMS系统设计规范书(1).docx",
+        "desc": "虎虎科技 GMS 系统设计规范：30 种气体代码/量程/TLV/ALM1/ALM2/型号表、5 类布点、G/C/VMB/Tool/地震四类连锁、Safety Ethernet + RIO PLC + PA + Local Alarm",
+        "use_steps": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\3. 特气化学品系统\\00_气体化学品系統及设备仪器介紹\\00_气体化学品材料设备单元\\特殊气体_Gas Detector_20200824\\侦测器设计参考\\半导体厂：侦测器布点说明.pptx",
+        "desc": "半导体厂 BSGS/GC/VDB/VMB/Scrubber/机台端/O2 标准布点规则（8 页）",
+        "use_steps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\3. 特气化学品系统\\00_气体化学品系統及设备仪器介紹\\00_气体化学品材料设备单元\\特殊气体_Gas Detector_20200824\\上海层生\\面板厂：侦测器布点说明.pptx",
+        "desc": "面板厂布点口径：VMB/VDB 加环境点、机台每组 pump/scrubber 环境点",
+        "use_steps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\3. 特气化学品系统\\00_气体化学品系統及设备仪器介紹\\00_气体化学品材料设备单元\\特殊气体_Gas Detector_20200824\\侦测器设计参考\\20211215_气体侦测器佈点规划.pptx",
+        "desc": "气体侦测器布点规划（2.2MB，含布置图）",
+        "use_steps": [
+          2,
+          4,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\广州增芯微机电\\广州增芯项目\\特气化学品UT\\增芯项目-气体侦测器佈点规划.pptx",
+        "desc": "增芯气体侦测器布点规划（1.4MB）",
+        "use_steps": [
+          2,
+          4,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\广州增芯微机电\\广州增芯项目\\特气化学品UT\\增芯项目FAB1--GDS方案_20211215.pptx",
+        "desc": "中芯/富芯/长存/晶合/美光五厂 GDS 6 维布点横向对比矩阵",
+        "use_steps": [
+          2,
+          5
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\广州增芯微机电\\广州增芯项目\\特气化学品UT\\气体侦测器\\特气点表（总3.22）_20220323 from 丁鑫鑫.xlsx",
+        "desc": "增芯特气点表：按建筑/区域/VMB/VDB 逐点统计 PH2/NG/O2 等侦测器数量",
+        "use_steps": [
+          2,
+          3,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\3. 氣化系統\\11. 知識庫\\3. Gas Detector_20200824\\杭州富芯侦测器清单 20200825 v1.xlsx",
+        "desc": "33 种气体侦测器清单（FTIR/电化学/纸带）+ 主系统/二次配拆分 P1 968 / P2 840 / 总 1808；含 4 条答疑明确二次配口径",
+        "use_steps": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\3. 氣化系統\\11. 知識庫\\3. Gas Detector_20200824\\DOD vs New Cosmos电化学  480点初始设置成本及十年运转费用比较.xlsx",
+        "desc": "480 点电化学 vs 纸带 TCO：初始 240 万 vs 600 万、第 3 年交叉、十年电化学多 158.24 万",
+        "use_steps": [
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\1. 建廠參考資料\\20220114_富芯GMSGDS发包资料\\HFX-GC04-SYS-011-CO  GMS&GDS\\2、GMS&GDS招标文件及附件0904\\招标文件附件\\附件2：技术规格书\\11514 气体监控系统(富芯).Rev.0.pdf",
+        "desc": "世源科技 GMS 技术规格书：引用 GB 3836/50073/50093/SEMI/NFPA/FM/UL、状态变更报警 <2 秒、GC/VMB 监控点、报警管理与施工制造图清单",
+        "use_steps": [
+          1,
+          4,
+          6,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\1. 建廠參考資料\\20220114_富芯GMSGDS发包资料\\HFX-GC004-SYS-011 GMS&GDS系统\\合同附件\\PDD-气体监测系统(GMS&GDS)(富芯).Rev.0.pdf",
+        "desc": "富芯 GMS&GDS 包定义（PDD）",
+        "use_steps": [
+          1,
+          4,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\1. 建廠參考資料\\20220114_富芯GMSGDS发包资料\\HFX-GC04-SYS-011-CO  GMS&GDS\\2、GMS&GDS招标文件及附件0904\\招标文件附件\\附件2：技术规格书\\杭州富芯全厂气体侦测区域统计20210812.pdf",
+        "desc": "房间级危险区域侦测清单：O2/可燃蒸汽/H2/天然气/柴油、检测原理与责任包（GMS/消防/大宗气站/无需设置）",
+        "use_steps": [
+          2,
+          5,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\1. 建廠參考資料\\20220114_富芯GMSGDS发包资料\\HFX-GC04-SYS-011-CO  GMS&GDS\\2、GMS&GDS招标文件及附件0904\\招标文件附件\\附件2：技术规格书\\杭州富芯项目 事故排风需求统计表20210812.pdf",
+        "desc": "事故排风机编号与「与气体检漏报警装置联锁」联动责任包对照表",
+        "use_steps": [
+          4,
+          5,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\3. 特气化学品系统\\00_气体化学品系統及设备仪器介紹\\00_气体化学品材料设备单元\\特殊气体_Gas Detector_20200824\\侦测器设计参考\\xxx廠xxx專案_氣體偵測器工程承攬規範(Security x).pdf",
+        "desc": "侦测器承揽规范：1/2 TLV 黄灯 / 1 TLV 红灯、H2/NG 15%/30%LEL、O2 仅警示、≤1 分钟报警、DI/DO 预留 20%、每 24h Sensor 自检",
+        "use_steps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\1. 建廠參考資料\\20240426_一般规范参考资料\\润鹏半导体12吋集成电路生产线项目EPC工程总承包-技术要求及图纸\\附件16：品牌表\\10-GDS-GMS系统品牌表.pdf",
+        "desc": "润鹏 12 吋 GDS/GMS 品牌表：电化学 Riken/Cosmos/Honeywell/谱育；纸带 Honeywell/DOD",
+        "use_steps": [
+          5,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\宁波荣芯(灵芯)\\基本资料\\荣芯预算概算\\20220310_GMS BOQ-2020.02.21-报价_移除二次配侦测器点数\\GMS BOQ-2020.02.21-报价_移除二次配侦测器点数.xlsx",
+        "desc": "荣芯 GMS BOQ：39 项电化学侦测器单价与数量（O2 80 / H2 47 / NF3 8 等）",
+        "use_steps": [
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\3. 特气化学品系统\\00_气体化学品系統及设备仪器介紹\\00_气体化学品材料设备单元\\特殊气体_Gas Detector_20200824\\Honeywell 无法侦测 C4F8_C5F8证明\\hwa6045_vertex_ds0343_v4_flr_7_1_10.pdf",
+        "desc": "Honeywell Vertex Chemcassette 可侦测清单证明（C4F8/C5F8 无法侦测判据，8 点/分析仪、最多 72 点系统）",
+        "use_steps": [
+          2,
+          5
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\3. 特气化学品系统\\00_气体化学品系統及设备仪器介紹\\00_气体化学品材料设备单元\\特殊气体_Gas Detector_20200824\\汉威\\汉威_半导体行业气体探测器 综合解决方案.pdf",
+        "desc": "汉威/谱育半导体方案：LAL=1/2 TLV、FSD=4×TLV、EC/NDIR/催化/PID 量程表、泵吸式 1/4\" 500ml/min",
+        "use_steps": [
+          2,
+          5,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\3. 特气化学品系统\\00_气体化学品系統及设备仪器介紹\\00_气体化学品材料设备单元\\特殊气体_Gas Detector_20200824\\汉威\\产品推广介绍-半导体工厂气体检测仪彩-20260114.pptx",
+        "desc": "汉威 2026 半导体气体检测仪产品推广（FTIR/光电/火焰探测器）",
+        "use_steps": [
+          5,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM",
+        "desc": "见 micron_lighthouse_h_tum：Global EHS 20 气体四级侦测矩阵（LDL/Investigation/Horn-Strobe/AutoShutdown）",
+        "use_steps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "confidential": true
+      }
     ]
   },
   "cross_references": {
@@ -663,6 +887,182 @@
         ],
         "item": "SEMI/GB 标准、12 项受控条件、16 类检测仪器、P0/P1/P2 清单"
       }
-    ]
+    ],
+    "gas_detection": {
+      "repo": "data/leak_detection_matrix.json（50 种气体侦测原理/布点/厂商适配）+ data/gas_safety.json（80 种安全浓度）",
+      "knowledge_base": "projects/gas_detector_cheatsheet（GB/T 50493-2019 速查图）与 projects/gas_detector_diagram（安装高度/报警值图解）、02_原始资料/Global_EHS_ToxicGas_双语对照（20 气体四级矩阵）",
+      "hookup_project": "02_原始资料/Hook up project/04_数据源与亮点索引/GDS气体侦测器_本机资料与常规做法.md"
+    }
+  },
+  "gas_detection_rules": {
+    "status": "已按半导体常规做法完成本机实证勾兑（国标 GB/T 50493-2019 + 晶圆厂发包规范 + 五厂布点对比）",
+    "system_boundary": {
+      "GMS": "Gas Monitoring System：SCADA 图控站 / RIO PLC / 报警管理 / 设备状态汇整，状态变更报警显示 <2 秒",
+      "GDS": "Gas Detection System：现场探头 / 采样管路 / 声光警示 / 遮断与事故排风联动，GDS 宜独立设置、按特别重要负荷供电",
+      "contract_split": "常见 GMS&GDS 合并发包（如富芯 HFX-GC04-SYS-011）；房间级联动按 GMS / 消防 / 大宗气站包商 / 手动划分责任包"
+    },
+    "checks": [
+      {
+        "id": "D01",
+        "level": "INFO",
+        "desc": "按 101 种气体全集输出侦测原理（氧电池/EC/纸带/NDIR/FTIR/催化燃烧/PID）与布点建议，惰性气体以 O2 缺氧保护替代直接探测"
+      },
+      {
+        "id": "D02",
+        "level": "WARN",
+        "desc": "原理禁配校核：CH2F2 毒化催化 bead LEL 须 FTIR；CH3F 热解 EC 交叉干扰；C4F8/C5F8 部分厂商（Honeywell Vertex）不可侦测，须逐气核对厂商可侦测清单"
+      },
+      {
+        "id": "D03",
+        "level": "INFO",
+        "desc": "报警分级口径：半导体常见 黄灯 1/2 TLV + 红灯 1 TLV（可燃 H2/NG 0.6%/15%LEL → 1.2%/30%LEL）；GB/T 50493-2019 可燃 ≤25%/50%LEL、有毒 ≤100%/200%OEL、O2 19.5%/23.5%VOL；美光 LH 四级 LDL/Investigation/Horn-Strobe/AutoShutdown"
+      },
+      {
+        "id": "D04",
+        "level": "WARN",
+        "desc": "布点覆盖校核：BSGS/GC/VDB/VMB/Scrubber/Tool Gas Box 排风点 + 对应环境点 + 房间 O2；高架地板下机台环境点；多气体 Scrubber 每种气体均须设对应探头"
+      },
+      {
+        "id": "D05",
+        "level": "WARN",
+        "desc": "联动链校核：红灯 → 探头红灯 + Local Alarm + PA 广播 + 遮断（G/C Shutdown / VMB 全 Stick 关闭 / 对应 VMB Stick 关闭）+ 事故排风机启动 + 回授 SCADA；O2 红/黄灯仅警示不遮断；地震两轴两点以上触发全场 G/C Shutdown"
+      },
+      {
+        "id": "D06",
+        "level": "INFO",
+        "desc": "响应时间与容量预留：侦测报警 ≤1 分钟（反应+采样）；SCADA 状态变更 <2 秒；DI/DO 点数预留主工程 20% 供二次配扩充"
+      },
+      {
+        "id": "D07",
+        "level": "INFO",
+        "desc": "安装高度（GB/T 50493-2019 分子量/29 四档）：≤0.8 释放源上方 2.0m 内（封闭厂房最高点加设）；0.8~1.0 上方 0.5~1.0m；1.0~1.2 下方 0.5~1.0m；≥1.2 距地坪 0.3~0.6m；O2 距地坪/楼地板 1.5~2.0m 呼吸带；声光警报器 ≥2.2m"
+      },
+      {
+        "id": "D08",
+        "level": "INFO",
+        "desc": "侦测器 BOM 与 TCO：按主系统 + 二次配（富芯口径：1 个 VMB 供应 6 条 Hookup 管路计算二次配侦测量）列项；电化学 vs 纸带 480 点十年 TCO 比较，第 3 年起电化学耗材反超"
+      }
+    ],
+    "placement_matrix": {
+      "BSGS": "本身排风点 1 + 设备附近环境点 1 + Pigtail Box 排风点 1 + Y 瓶接口 1",
+      "GC": "本身排风点 1 + 设备附近环境点 1",
+      "VDB": "本身排风点 1（面板厂口径另加附近环境点 1）",
+      "VMB": "本身排风点 1（面板厂口径另加附近环境点 1）",
+      "Local Scrubber": "本身排风点 1（多气体各设）+ 设备附近环境点 1（多气体各设）",
+      "Tool": "机台每个 Gas Box 排风点 1 + 高架地板下机台对应气体环境点（面板厂另要求每组 pump / scrubber 各 1 组环境点）",
+      "O2": "FMCS/ERC/控制室/消控室等含 GMS 监控房间各 1；特气房/气体间、大宗气纯化间/CQC 间、钢瓶存储间、使用特气或大宗气的密闭房间各 1；洁净区适量"
+    },
+    "five_fab_benchmark": {
+      "source": "增芯项目FAB1--GDS方案_20211215.pptx",
+      "dimensions": [
+        "GC/VMB",
+        "机台Gas Box",
+        "pump & scrubber",
+        "机台环境",
+        "回风夹道",
+        "特气间环境"
+      ],
+      "S厂(中芯)": [
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "N",
+        "O2/H2"
+      ],
+      "F厂(富芯)": [
+        "Y",
+        "Y",
+        "Y",
+        "N",
+        "N",
+        "N"
+      ],
+      "Y厂(长存)": [
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "N",
+        "N"
+      ],
+      "N厂(晶合)": [
+        "Y",
+        "Y",
+        "Y",
+        "Y",
+        "N",
+        "Y"
+      ],
+      "M厂(美光)": [
+        "Y",
+        "Y",
+        "Y",
+        "N",
+        "Y",
+        "N"
+      ]
+    },
+    "principle_selection": {
+      "electrochemical": "NH3 / HCl / HF / HBr / Cl2 / WF6 / SiH2Cl2 / BCl3 / CO / CH4 / SO2 / CLF3 等（成本高但单价低，480 点初始 240 万 RMB）",
+      "tape": "SiH4 / PH3 / B2H6 / AsH3 / GeH4 / BF3 / GeF4 / F2 / COS 等（Hydride Tape / Mineral Acid Tape，480 点初始 600 万 RMB，十年 TCO 反低 158.24 万）",
+      "ftir_ndir": "CH2F2 / CH3F / C4F6 / C5F8 / NF3 / N2O / C4F8（含氟温室气体与含氢氟烃，CH2F2 毒化催化 bead LEL 必须 FTIR）",
+      "catalytic_pid": "H2 / CH4 / 可燃蒸汽（%LEL），可燃蒸汽与电池室/有机废液房常由消防负责",
+      "o2_cell": "伽伐尼氧电池，密闭空间缺氧/富氧保护，不按气体密度分类"
+    },
+    "bom_and_tco_baseline": {
+      "fuxin_detector_points": {
+        "P1": 968,
+        "P2": 840,
+        "total": 1808,
+        "main_system": {
+          "P1": 610,
+          "P2": 537
+        },
+        "hookup": {
+          "P1": 358,
+          "P2": 303
+        },
+        "species": 33
+      },
+      "rongxin_boq_unit_rmb": {
+        "common_ec": 6500,
+        "NF3": 13000,
+        "N2O": 15600,
+        "O2": 6760,
+        "O2_qty": 80,
+        "H2_qty": 47
+      },
+      "tco_480_points_10y_rmb": {
+        "ec_initial": 2400000,
+        "tape_initial": 6000000,
+        "ec_10y_consumable": 6936000,
+        "tape_10y_consumable": 5353600,
+        "ec_extra_10y": 1582400,
+        "crossover_year": 3
+      },
+      "brands": {
+        "electrochemical": [
+          "Riken",
+          "Cosmos",
+          "Honeywell",
+          "谱育"
+        ],
+        "tape": [
+          "Honeywell",
+          "DOD"
+        ]
+      }
+    },
+    "map_to_efds_steps": {
+      "1": "UM 表 4.2Detector sheet / detector 字段直接导入；94_TUM Global EHS 20 气体四级矩阵作为侦测阈值基准",
+      "2": "D01~D08 校核气体、原理、报警值、布点、联动与责任包；同气不同供应规格分行统计",
+      "3": "侦测器点数随 Take-off 组重算（富芯口径：1 VMB × 6 Hookup 管路推算二次配侦测量）",
+      "4": "GC/VMB 红灯遮断回授监控；防爆区设备符合 GB 3836；泵吸采样 1/4\" 不锈钢、500 ml/min",
+      "5": "VMB 排风点必设对应气体侦测器；DI/DO 预留 20%；侦测器纳入 VMB/MHB/MHEB 等级库接口",
+      "6": "P&ID 标注 GDS 独立回路、声光警报、事故排风与遮断联动；安装高度按分子量/29 四档",
+      "7": "BOM 输出侦测器清单 + GMS BOQ 单价 + 十年 TCO（电化学 vs 纸带）",
+      "8": "UM/Take-off 变更后联动重算侦测点数与 I/O 预留，同步版本链"
+    }
   }
 }

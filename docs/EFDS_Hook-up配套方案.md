@@ -12,7 +12,7 @@
 |---|---|---|
 | **A. 工程规则与气体主表** | `E:\智能体\gas-ops\gas-chem-ops\` | 101 种气体全集（5 份 JSON 合并）、TGO 分级与伴热判据、安全浓度、侦测矩阵、尾气收集组、PCM/VFC、LSC、`tools/export_piping_list.py`、`web/specialty-gas-selection.html` |
 | **B. 知识沉淀与教学** | `E:\智能体\Workbuddy知识库\` | 化学品 sizing 模板（31 sheet + 通用公式）、氮气 Hook-up 校核、WET 排水路由、防爆电气/接地规范、特气系统设计指引、二次配市场与阀件对标 |
-| **C. 本机真实工程数据** | `D:\ericwang\` 等 | 珠海 70K UM 表 115 份（19 sheet/份）、TI 成都 Cbump Utility Matrix、富芯 12 英寸 UM 多版本、晶和 V11 Utility Matrix、Zensemi FSIM、SMIC VMB Take-off 分配表、`98_Hook up` 规则库、Micron 体系 Global Facilities 标准库 100+ 份、各项目 P&ID 与材料表 |
+| **C. 本机真实工程数据** | `D:\ericwang\` 等 | 珠海 70K UM 表 115 份（19 sheet/份）、TI 成都 Cbump Utility Matrix、富芯 12 英寸 UM 多版本、晶和 V11 Utility Matrix、Zensemi FSIM、SMIC VMB Take-off 分配表、`98_Hook up` 规则库、Micron 体系 Global Facilities 标准库 100+ 份、各项目 P&ID 与材料表；**GDS/GMS 专批 20 项**（富芯/荣芯发包规格书、侦测器布点规划、五厂布点对比、侦测器清单与 BOQ、480 点 TCO、94_TUM 20 气体四级矩阵） |
 
 > **保密边界**：`97_Global Standards` 与用户项目原档含 Micron Confidential / 业主受控文件，本方案仅在 `tools/efds_hookup/rules.json` 登记路径索引，不复制正文、不外发。
 
@@ -73,8 +73,57 @@ UM 表真实列「序号」即 EFDS 要求的分组键：主机台与附属机�
 | `D:\ericwang\OneDrive\...\Handbook\5. Hookup` | FCH-H-03 PCW PV CW Hook up.doc / FCH-H-04 UPW hook up.doc | 已登记索引 |
 | `D:\ericwang\01_项目\99_项目汇报资料\深圳鹏新旭\...\G012~G014 材料表` | 气体动力 / 供电 / 暖通材料表 | BOM 对照样本 |
 | `D:\ericwang\01_项目\01_Project-H\94_TUM\TUM VMB Quantity\20250711\...SCES Proposed Chemical & Slurry VMB - 20250711.xlsx` | **真实 VMB 等级库与分配算法**：4 类 VMB/MHB/MHEB 材质配置（FM4910 PP / SS + PFA / ECTFE / FluoroLine® Plus ESD，LPOC 1/2"~1.5"）+ POU→RFQ VMB 算法 | 已登记索引，Micron Confidential，有真实样本可对照 |
+| `D:\ericwang\02_氣化系統\...\侦测器设计参考\GMS系统设计规范书(1).docx` | **GDS 侦测器设定等级表**：30 种气体代码/量程/TLV/ALM1/ALM2/型号（PS-6AH / PS-2CD / PS-2CK3 / MST）+ 四类连锁 | 已登记索引，业主受控 |
+| `D:\ericwang\...\10-GDS-GMS系统品牌表.pdf` + `GMS BOQ-2020.02.21-报价...xlsx` | **GDS/GMS 推荐品牌与单价**：电化学 Riken/Cosmos/Honeywell/谱育，纸带 Honeywell/DOD；电化学单价 6500 RMB（NF3 13000 / N2O 15600 / O2 6760） | 已登记索引，业主受控 |
+| `D:\ericwang\...\杭州富芯侦测器清单 20200825 v1.xlsx` + `DOD vs New Cosmos电化学 480点...xlsx` | **33 种气体侦测器清单（P1 968 / P2 840 / 总 1808）+ 480 点十年 TCO 模型** | 已登记索引，业主受控 |
 
-**仍待厂商正式等级库补齐**：管道等级（材质/壁厚/压力等级/连接方式）、阀门与管件规格库、伴热保温材料统计规则、路径系数与预留长度、阀盘标准配置（**94_TUM 已给出 8-stick VMB 与 RFQ 算法样本，正式项目仍须厂商签核**）、电缆型号与桥架填充率。
+**仍待厂商正式等级库补齐**：管道等级（材质/壁厚/压力等级/连接方式）、阀门与管件规格库、伴热保温材料统计规则、路径系数与预留长度、阀盘标准配置（**94_TUM 已给出 8-stick VMB 与 RFQ 算法样本，正式项目仍须厂商签核**）、电缆型号与桥架填充率、GDS 逐气可侦测清单与报警联动矩阵（**本机已有 30/33 种设定与品牌 BOQ 样本，正式项目须厂商签核**）。
+
+### 1.5 气体泄漏侦测器（GDS/GMS）常规做法 —— 本机实证勾兑
+
+> 规则库落点：`tools/efds_hookup/rules.json :: gas_detection_rules`（**D01~D08**）与 `local_data_sources.gas_detection_gds`（20 项路径索引）。全部为业主受控资料，仅登记路径与结构化指标，不复制正文、不外发。
+> 方法：以 **GB/T 50493-2019**（知识库 `gas_detector_cheatsheet` / `gas_detector_diagram` 速查图）+ **晶圆厂 GMS&GDS 发包规格书**（富芯 11514 / 荣芯 PDD / 承揽规范）+ **五厂布点对比**（增芯 FAB1 GDS 方案）+ **美光 94_TUM 20 气体四级矩阵** 四方勾兑，覆盖仓库 **101 种气体全集**。
+
+**(1) 体系分工与发包边界**
+- **GMS**（Gas Monitoring System）：SCADA 图控站 / RIO PLC / 报警管理 / GC·VMB·Purifier·Analyzer 状态汇整；状态变更到屏幕报警显示 **<2 秒**（富芯 11514）。
+- **GDS**（Gas Detection System）：现场探头 / 采样管路 / 声光警示 / 遮断与事故排风联动；**宜独立设置、按特别重要负荷供电**（GB/T 50493-2019）。
+- 常见 **GMS&GDS 合并发包**（富芯 `HFX-GC04-SYS-011`），但房间级事故排风联动按 **GMS / 消防 / 大宗气站包商 / 手动启动** 划分责任包（富芯《全厂气体侦测区域统计》《事故排风需求统计表》）。
+- **实证边界**：珠海 70K UM 表 `4.2Detector` sheet 为 14 行 `NA` 占位 → 说明该厂 GDS 独立于主 UM 表发包，必须以独立侦测器清单/点表勾兑，不可从 UM 表假设「无侦测器需求」。
+
+**(2) 标准布点矩阵（设备排风点 + 环境点 + 房间 O2）**
+
+| 位置 | 半导体常规布点（本机《半导体厂/面板厂：侦测器布点说明》） |
+|---|---|
+| BSGS | 本身排风点 1 + 设备附近环境点 1 + Pigtail Box 排风点 1 + Y 瓶接口 1 |
+| GC | 本身排风点 1 + 设备附近环境点 1 |
+| VDB / VMB | 本身排风点 1（面板厂口径另加附近环境点 1） |
+| Local Scrubber | 本身排风点 1 + 附近环境点 1；**处理多种气体时每种气体均须各设** |
+| Tool | 每个 Gas Box 排风点 1 + 高架地板下机台对应气体环境点（面板厂另要求每组 pump / scrubber 各 1 组环境点） |
+| O2 | FMCS/ERC/控制室/消控室、特气房/气体间、纯化间/CQC 间、钢瓶存储间、使用特气或大宗气的密闭房间各 1；洁净区适量；距地坪 1.5~2.0m 呼吸带 |
+
+**五厂横向对比**（增芯 `增芯项目FAB1--GDS方案_20211215.pptx`，6 维）：中芯 S / 长存 Y / 晶合 N 布「机台环境」，富芯 F / 美光 M 不布；美光 M 独有「回风夹道」；中芯 S 特气间加 O2/H2 侦测；五厂均布 GC/VMB、机台 Gas Box、pump & scrubber。
+
+**(3) 报警分级与联动链**
+- **半导体常见两级**：黄灯 Warning = **1/2 TLV**、红灯 Alarm = **1 TLV**；可燃 H2/天然气 黄 **0.6%-vol / 15%LEL** → 红 **1.2%-vol / 30%LEL**；**O2 红/黄灯仅输出警示灯，不联动遮断**（承揽规范 + GMS 规范书 30 气设定表）。
+- **GB/T 50493-2019**：可燃一级 ≤25%LEL、二级 ≤50%LEL；有毒一级 ≤100%OEL、二级 ≤200%OEL；O2 欠氧 ≤19.5%VOL / 富氧 ≥23.5%VOL；同级同时触发**有毒优先于可燃**；声光警报器安装高度 ≥2.2m。
+- **美光 LH 四级**：LDL / Investigation / Horn-Strobe / AutoShutdown（94_TUM Global EHS 20 气体矩阵）。
+- **联动链**：红灯 → 探头红灯闪烁 + Local Alarm + PA 广播 + 遮断（G/C Shutdown、VMB 全 Stick 关闭、对应 VMB Stick 关闭）+ 事故排风机启动 + 回授 SCADA；**地震两轴两点以上报警 → 全场 G/C Shutdown**。
+- **性能与容量**：报警 ≤**1 分钟**（反应+采样）；SCADA 显示 <**2 秒**；DI/DO 点数预留主工程 **20%** 供二次配扩充；每 24 小时自检 Sensor 状态。
+
+**(4) 侦测原理选型与禁配判据（D02）**
+- **电化学 EC**：NH3 / HCl / HF / HBr / Cl2 / WF6 / SiH2Cl2 / BCl3 / CO / CH4 / SO2 / CLF3 等
+- **纸带 Chemcassette**：SiH4 / PH3 / B2H6 / AsH3 / GeH4 / BF3 / GeF4 / F2 / COS（Hydride Tape / Mineral Acid Tape；Honeywell Vertex 8 点/分析仪、最多 72 点系统）
+- **FTIR / NDIR**：CH2F2 / CH3F / C4F6 / C5F8 / NF3 / N2O / C4F8
+- **催化燃烧 / PID**：H2 / CH4 / 可燃蒸汽（%LEL）；**O2 用伽伐尼氧电池**，惰性气体（N2/Ar/He）不做直接探测，以缺氧保护替代
+- **关键禁配**：**CH₂F₂ 毒化催化 bead LEL 探头 → 须 FTIR**；**CH₃F 热解 EC 有交叉干扰**；**C₄F₈ / C₅F₈ Honeywell Vertex 无法侦测**（本机存有厂商证明）；C₄F₆ 供应商 OEL 0.5 ppm。
+
+**(5) 安装高度（GB/T 50493-2019，分子量/29 四档）**
+≤0.8 轻于空气 → 释放源上方 2.0m 内（封闭/半开厂房最高点加设）；0.8~1.0 略轻 → 上方 0.5~1.0m；1.0~1.2 略重 → 下方 0.5~1.0m；≥1.2 重于空气 → 距地坪 0.3~0.6m；O2 不按密度分类，1.5~2.0m 呼吸带。
+
+**(6) BOM 与十年 TCO 基准**
+- 富芯侦测器清单 33 种气体：**P1 968 / P2 840 / 合计 1808 点**；其中主系统 610/537、二次配 358/303；答疑明确「**1 个 VMB 供应出去 6 条 Hookup 管路计算二次配侦测量**」——可直接与 Take-off 点联动重算。
+- 荣芯 GMS BOQ 单价基准：普通电化学 **6500 RMB/点**，NF3 **13000**、N2O **15600**、O2 **6760**（O2 80 点、H2 47 点）。
+- 480 点十年 TCO：电化学初始 **240 万** vs 纸带 **600 万**（2.5 倍），但**第 3 年起电化学耗材反超**，十年耗材电化学 693.6 万 vs 纸带 535.36 万，**电化学累计多 158.24 万**。
 
 ---
 
@@ -90,6 +139,7 @@ UM 表真实列「序号」即 EFDS 要求的分组键：主机台与附属机�
   - 晶和 V11 Utility matrix 15 份（按制程分区）
   - Zensemi 机台 FSIM 汇总 / 荣芯宁波 FSIM 特气问题汇总
 - **前置体检**：`python tools/efds_hookup/efds_check.py <UM表>`，自动识别 CSV / 珠海 70K 多 Sheet / 一般扁平 XLSX
+- **GDS 勾兑（D01）**：UM 表 `4.2Detector` sheet 若仅占位（珠海 70K 为 14 行 `NA`），须并行导入独立 GDS 侦测器清单/点表（富芯清单、增芯特气点表、荣芯 GMS BOQ），避免漏算侦测器需求
 
 ### 步骤 2：检查并修正需求数据
 
@@ -103,6 +153,7 @@ UM 表真实列「序号」即 EFDS 要求的分组键：主机台与附属机�
   - 17 条中 8 条已答复、9 条待业主回复，可作为「UM 导入前对帐清单」直接复用（Micron Confidential，仅路径索引，不复制正文）
 - **仓库校核工具**：`tools/pressure_check.py`（供应压力）、`web/specialty-gas-selection.html`（气体选型速查）
 - **知识库勾兑**：`化学品供料sizing通用公式模板.xlsx`（管径/流速/峰值流量）、`2026-12-28_氮气需求与设计量...md`（Hook-up 校核公式与模组×用途双轴矩阵）
+- **GDS 勾兑（D01~D05）**：按 101 气体全集核对侦测原理（禁配见 D02）、报警分级（1/2 TLV / 1 TLV 与 GB/T 50493-2019）、布点覆盖（设备排风点+环境点+O2）与联动责任包；工具新增 `gds_summary.csv` 逐气输出
 
 ### 步骤 3：生成并分配 Take-off 点
 
@@ -111,6 +162,7 @@ UM 表真实列「序号」即 EFDS 要求的分组键：主机台与附属机�
 - **本机真实分配样本**：`副本VMB take off point dispense plan (3)-Chemical.xlsx`（278 行，Chemical type / VMB No. / Stick / Tool ID / EQ Area / Turn on / Remark）、`Take off.xlsx`（野村）、`N2-UPW-2-1005-F11Take off 详图-全区.pdf`
 - **SYC 工程规则**（`空管所业务-特气、化学、二次配.pptx`）：**实时核算 take off 点、支管负载，负载不足及时报警**；HOOK UP 最短化；TTTM 同类机台管线一致化；Sub-main 鱼骨图分布规划
 - **仓库勾兑**：`data/cylinders.json` 钢瓶充装量、`data/pcm_supply_mode_matrix.json`（日均换瓶≥3 支或尖峰>10 SLM → PCM/VFC）
+- **GDS 勾兑（D03/D08）**：侦测器点数随 Take-off 组重算；富芯答疑口径「**1 个 VMB 供应出去 6 条 Hookup 管路计算二次配侦测量**」，可与 `takeoff_suggestions.csv` 的 VMB 组数直接联动估算二次配侦测点（富芯 P1 主系统 610 / 二次配 358、P2 537 / 303）
 
 ### 步骤 4：配置连接关系与伴热
 
@@ -119,6 +171,7 @@ UM 表真实列「序号」即 EFDS 要求的分组键：主机台与附属机�
   > 常压沸点 ≥ +10℃ 判「需伴热」；0~+10℃ 判「边缘」（从严）；< 0℃ 判「不需」
 - **规则库**：`D:\ericwang\98_Hook up\050.Hook-up Rule\P3 hookup rule\P3 HOOKUP FINAL\`（Gas / PCW / Chemical / Exhaust / Vacuum / Plastic & UPW）、`FCH-H-03/04 Hook up.doc`
 - **知识库勾兑**：WET 排水路由 `WD1/WD2N/WD6D/WD71/WD1S`、防爆区接地与版本红线、特气系统设计指引中的 12 项受控条件
+- **GDS 勾兑（D05/D06）**：GC/VMB/Scrubber 红灯遮断须回授 SCADA 并联动事故排风机；防爆区设备符合 GB 3836；泵吸式采样 1/4" 不锈钢卡套、500 ml/min；DI/DO 预留主工程 20%
 
 ### 步骤 5：选择阀盘与管线规格
 
@@ -127,6 +180,7 @@ UM 表真实列「序号」即 EFDS 要求的分组键：主机台与附属机�
 - **真实阀盘资料**：`VMB Dispense Form`（VMB No. / Stick / Spare）、`YW1-23038...VMB TBOX EBOX 20240228.dwg`、`气体系统_供应单元介绍_VMB.pptx`
 - **仓库勾兑**：101 气体全集 + TGO 分级 + 安全浓度 + 侦测矩阵 + 尾气收集组 + `lsc_selection_matrix.json`、`tools/gas_safety.py`、`tools/export_piping_list.py`
 - **知识库勾兑**：FITOK/YUTAKA 阀件接口对标、化学品 sizing 通用公式、Global Standards `Approved & Compatible Material Specifications`
+- **GDS 勾兑（D04/D06）**：VMB 本身排风点必设对应气体侦测器；GC/VMB 红灯遮断与 Local Alarm 纳入阀盘 I/O 清单；DI/DO 预留 20%
 
 #### 5.1 VMB 等级库与分配算法（94_TUM 真实样本可对照）
 
@@ -174,6 +228,7 @@ TUM 明细（WS Code / Main or Support / Level / POU / AF Avg Flowrate / Total F
 - **本机 P&ID 样本**：`2. 系统P&ID图.zip`（YMTC_FAB2a_UNIT P&ID）、住友 `007 Chem/Slurry Equipment PID`、`18P1_P&ID圖.pdf`、`211004_TSMC16P1B_UPW_P&ID（all）.pdf`、`F23A-1-MSH-LAY...VMB Layout`
 - **命名与符号标准**：Global Standards `06_I&C仪表控制\Global Facilities - I&C - Naming Convention.pdf`、`05_Electrical\Electrical Specification.pdf`
 - **安全复核**：`特气系统设计_标准_受控条件_检测仪器.md`（SEMI/GB 标准、12 项受控条件、16 类检测仪器、P0/P1/P2 清单）
+- **GDS 勾兑（D05/D07）**：P&ID 标注 GDS 独立回路、声光警报与事故排风/遮断联动；探测器安装高度按 GB/T 50493-2019 分子量/29 四档，O2 距地坪 1.5~2.0m
 
 ### 步骤 7：导出图纸与物料清单
 
@@ -181,12 +236,13 @@ TUM 明细（WS Code / Main or Support / Level / POU / AF Avg Flowrate / Total F
 - **对照样本**：`G012/G013/G014 材料表（一~三）`、`EP28/EP29 设备材料表`、`H004/H005 主要材料表`、`材料表-1.xlsx`
 - **仓库工具**：`tools/export_piping_list.py` → `exports/特气配管包容清单.xlsx`
 - **SYC 标准化成果**：二次配图纸构成标准化——管道材料表 + 典型接管平面图；BIM 正向设计减少碰撞
+- **GDS 勾兑（D08）**：BOM 增列 `gds_summary.csv`（逐气侦测原理/布点基准/报警口径）+ 侦测器清单（富芯 1808 点 / 33 种气体）+ GMS BOQ 单价基准（6500 / 13000 / 15600 / 6760 RMB）+ 电化学 vs 纸带 480 点十年 TCO 模型
 
 ### 步骤 8：处理变更并重新联动
 
 - **EFDS 内**：修改 UM 表或 Take-off 数据后重新导入，同步调整 P&ID、配电箱图与 BOM
 - **本机变更链样本**：富芯 12 英寸 UM 表 v0.0 → v3.9 全版本序列（`20200722` → `20200904 v1.1` → `20200918 v3.0` → `20201204 v3.8` → `20201209 v3.9`）
-- **配套做法**：每次版本更新重跑 `efds_check.py --out reports/<版本>`，对 `takeoff_suggestions.csv` 与 `bom_summary.csv` 做版本 diff，再导入 EFDS 触发联动
+- **配套做法**：每次版本更新重跑 `efds_check.py --out reports/<版本>`，对 `takeoff_suggestions.csv`、`bom_summary.csv` 与 `gds_summary.csv` 做版本 diff，再导入 EFDS 触发联动；同步复核侦测器点数、DI/DO 20% 预留与报警联动矩阵
 
 ---
 
@@ -196,7 +252,7 @@ TUM 明细（WS Code / Main or Support / Level / POU / AF Avg Flowrate / Total F
 |---|---|
 | 正式项目启用前先让厂商提供安装包、许可配置、UM 表模板和等级库 | `column_map.json` 已预置 5 套真实列名映射；新厂商到位只加映射，不改主脚本；等级库路径在 `rules.json :: local_data_sources` 逐项登记；**94_TUM 已提供 8-stick VMB 分配算法与 4 类材质等级库真实样本**，正式项目仍须厂商签核 |
 | 系统负责数据联动和批量出图，接口匹配、安全间距、材质兼容、现场标高仍由工程师校核 | 工具仅出建议与风险提示，所有 ERROR/WARN 需工程师签核 |
-| 特气、高温水、高压水、强腐蚀化学品管线需按项目规范单独复核材质、吹扫、检漏和安全联锁 | 调仓库 TGO 分级、安全浓度、侦测矩阵、尾气收集组 + Global Standards `UHP Stainless Steel Guidelines` / `Approved & Compatible Material Specifications` / `TGMS` |
+| 特气、高温水、高压水、强腐蚀化学品管线需按项目规范单独复核材质、吹扫、检漏和安全联锁 | 调仓库 TGO 分级、安全浓度、侦测矩阵、尾气收集组 + Global Standards `UHP Stainless Steel Guidelines` / `Approved & Compatible Material Specifications` / `TGMS` + `rules.json :: gas_detection_rules`（D01~D08：侦测原理禁配、报警分级、联动链、安装高度与责任包） |
 
 ---
 
@@ -207,9 +263,17 @@ cd E:\智能体\gas-ops\gas-chem-ops\tools\efds_hookup
 python efds_check.py <UM表.csv/.xlsx> [--out 输出目录] [--vendor auto|standard|zhuhai_70k|smic_vmb]
 ```
 
-输出 4 份：`validation_report.md`、`validation_findings.csv`、`takeoff_suggestions.csv`、`bom_summary.csv`。
+输出 5 份：`validation_report.md`、`validation_findings.csv`、`takeoff_suggestions.csv`、`bom_summary.csv`、`gds_summary.csv`（气体泄漏侦测器勾兑表）。
 
-已实测通过：标准模板 12 行、珠海 70K 真实 UM 表 1076 行（19 sheet）、SMIC VMB Take-off 表 276 行；气体全集命中 101 种。
+已实测通过（`auto` 模式，含 D01~D08 勾兑）：
+
+| 样本 | 行数 | INFO | WARN | ERROR | Take-off 组 |
+|---|---:|---:|---:|---:|---:|
+| `um_template.csv` | 12 | 12 | 7 | 0 | 11 |
+| 珠海 70K CMP 14 台 AMAT LKP | 1076 | 140 | 329 | 90 | 41 |
+| SMIC VMB Dispense Form | 276 | 3 | 1 | 20 | 25 |
+
+三份均命中仓库 101 种气体全集；珠海 70K `4.2Detector` 为 14 行 `NA` 占位，如实不虚报侦测需求。
 
 ---
 
@@ -217,7 +281,7 @@ python efds_check.py <UM表.csv/.xlsx> [--out 输出目录] [--vendor auto|stand
 
 - **条件式归档总览**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\README.md`（A 可公开自产 / B 受控派生输出 / C 受控原档仅路径索引）
 - **知识库入口**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\2026-12-30_EFDS_Hook-up_P&ID流程归档与配套索引.md`
-- **数据源与亮点索引**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\04_数据源与亮点索引\`（全机 32 项路径索引 + 94_TUM 五大亮点）
+- **数据源与亮点索引**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\04_数据源与亮点索引\`（全机 **52 项**路径索引 + 94_TUM 五大亮点 + `GDS气体侦测器_本机资料与常规做法.md` 详读调研）
 - **仓库规则与数据源索引**：`tools/efds_hookup/rules.json`（`cross_references` + `local_data_sources`）
 - **仓库列名映射**：`tools/efds_hookup/column_map.json`
 - **企业蓝导览页**：`E:\智能体\Workbuddy知识库\02_原始资料\Hook up project\EFDS_Hook-up配套方案导览.html`

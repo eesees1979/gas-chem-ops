@@ -16,3 +16,5 @@ G05,INFO,8,尖峰流量 200.0 slpm > 10 SLM：可评估 PCM/VFC 供应模式,
 G01,INFO,12,"气体命中：氮气 (TGO=A, 危害=窒息, 侦测=氧电池监测O2；不做N2直接探测, 尾气组=惰性窒息)",TCI=None LEL=None 伴热判据=—
 G02,WARN,12,TGO A 级气体：须双层包容/独立排风/禁与不相容气体共管,氮气
 G05,INFO,12,尖峰流量 100.0 slpm > 10 SLM：可评估 PCM/VFC 供应模式,
+D01,INFO,0,GDS 勾兑：命中 5 种气体，按 101 种气体全集输出侦测原理与布点建议,详见 gds_summary.csv
+D06,INFO,0,GDS I/O 预留：DI/DO 预留主工程 20% 供二次配侦测器扩充；报警 ≤1 分钟，SCADA 显示 <2 秒,
