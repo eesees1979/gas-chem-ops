@@ -2,3 +2,6 @@
 .*.ref/
 *.building-*.xlsx
 ~$*
+# 真实业主 UM/Take-off 派生校验报告仅本地留档，不外发
+tools/efds_hookup/reports/zhuhai70k/
+tools/efds_hookup/reports/vmb_dispense/

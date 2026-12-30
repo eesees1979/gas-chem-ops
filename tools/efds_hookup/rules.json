@@ -1,0 +1,668 @@
+{
+  "meta": {
+    "title": "EFDS Hook-up P&ID 工程校核规则库（自我配套版）",
+    "version": "1.1",
+    "updated": "2026-12-30",
+    "authority": "工程规则来自 gas-ops 仓库数据与知识库既有资料；94_TUM 提供 VMB 等级库与分配算法的真实样本可对照；正式项目的等级库、路径系数、阀盘规格仍以厂商正式等级库与业主签核为准",
+    "gas_scope": "全量 101 种气体（合并 gases.json(9) / gas_safety.json(80) / cylinders.json(50) / toxic_gas_classification.json(50) / leak_detection_matrix.json(50)）"
+  },
+  "um_validation": {
+    "V01": {
+      "name": "必填字段空值",
+      "level": "ERROR",
+      "desc": "序号/楼栋/楼层/设备编号/系统类型/接口名称/接口尺寸/介质不得为空"
+    },
+    "V02": {
+      "name": "重复需求项",
+      "level": "ERROR",
+      "key": [
+        "seq",
+        "system",
+        "interface",
+        "medium"
+      ],
+      "desc": "同一设备分组下相同系统+接口+介质重复，须核对是否误录"
+    },
+    "V03": {
+      "name": "系统名归一",
+      "level": "WARN",
+      "desc": "非标准写法自动归一到 Power/PCW/UPW/Exhaust/Specialty Gas，避免同名不同写法匹配错误"
+    },
+    "V04": {
+      "name": "尺寸口径格式",
+      "level": "WARN",
+      "desc": "接口尺寸须匹配 1/2\" / DN25 / 12.7mm 等规范格式，防止口径不匹配"
+    },
+    "V05": {
+      "name": "压力流量单位成对",
+      "level": "WARN",
+      "desc": "填压力或流量时须填单位，且在单位词表内；混用 bar/MPa 须工程师确认"
+    },
+    "V06": {
+      "name": "设备分组一致性",
+      "level": "ERROR",
+      "desc": "同一序号对应同一楼栋/楼层/设备编号；主机台与附属机台共用序号汇总到一张图"
+    },
+    "V07": {
+      "name": "伴热保温与加热控制箱",
+      "level": "ERROR",
+      "desc": "隔热保温列填 E 时必须补充加热控制箱编号"
+    },
+    "V08": {
+      "name": "介质落入全量气体库",
+      "level": "INFO",
+      "desc": "特气系统介质应能在仓库 101 种气体全集中匹配；未命中则提示留白/待补充"
+    },
+    "V09": {
+      "name": "预留阀控制方式",
+      "level": "WARN",
+      "desc": "spare_valve 建议 Auto/Manual/None，非标准值提示"
+    }
+  },
+  "takeoff_rules": {
+    "group_key": [
+      "building",
+      "floor",
+      "system",
+      "medium",
+      "size",
+      "pressure"
+    ],
+    "desc": "同楼栋+楼层+系统+介质+尺寸+压力的需求归为一个 Take-off 分支点；系统按流量/压力/接口尺寸与预设规则自动生成分支点",
+    "flow_sum": "同分支点流量求和，用于阀盘/主管流量负荷校核",
+    "branch_sizing": "分支管径按管径计算流量负荷、自动计算分支管径（具体等级库公式待厂商提供）",
+    "source": "EFDS Hook-up P&ID 标准操作顺序第 3、5 步"
+  },
+  "heat_trace_rules": {
+    "source": "gas-ops/data/toxic_gas_classification.json :: heat_trace_rule（Global EHS Toxic Gas Monitoring & Double Containment Standard Rev.5 §4 / Appendix 1）",
+    "original_rule": "以常压沸点为判据：沸点 ≥ +10 °C 判「需伴热」（汽化输送会冷凝，须伴热或全程保温）；0 ~ +10 °C 判「边缘」（视供应压力与环境温度定，按需伴热从严）；< 0 °C 判「不需」（本身是常压气体）",
+    "checks": [
+      {
+        "id": "H01",
+        "level": "ERROR",
+        "desc": "UM 表 insulation=E 但 heat_box 为空"
+      },
+      {
+        "id": "H02",
+        "level": "WARN",
+        "desc": "介质在仓库中判「需伴热」但 UM 表 insulation 未填 E"
+      },
+      {
+        "id": "H03",
+        "level": "WARN",
+        "desc": "介质判「边缘」且 UM 表未标伴热，需按供应压力与环境温度从严确认"
+      },
+      {
+        "id": "H04",
+        "level": "INFO",
+        "desc": "介质判「不需伴热」但 UM 表填 E，提示复核是否因现场环境另设保温"
+      }
+    ]
+  },
+  "specialty_gas_rules": {
+    "data_sources": {
+      "all_gases_101": "合并仓库 5 份气体 JSON（gases/gas_safety/cylinders/toxic_gas_classification/leak_detection_matrix）",
+      "tgo": "data/toxic_gas_classification.json（50 种，含 grade / heat_trace / dc / bp / lc）",
+      "safety": "data/gas_safety.json（80 种，含 Tci / LEL / UEL）",
+      "detect": "data/leak_detection_matrix.json（50 种，含危害与侦测原理）",
+      "tailgas": "data/tailgas_treatment_matrix.json（50 种，含收集组与吸附等级）",
+      "pcm": "data/pcm_supply_mode_matrix.json（PCM/VFC 供应模式判据）",
+      "ls": "data/lsc_selection_matrix.json（LSC 区域选型规则）"
+    },
+    "checks": [
+      {
+        "id": "G01",
+        "level": "INFO",
+        "desc": "命中全量气体库 → 输出 TGO 分级/危害/侦测原理/安全浓度/尾气收集组"
+      },
+      {
+        "id": "G02",
+        "level": "WARN",
+        "desc": "TGO 分级为 A/B（剧毒/高毒）→ 提示双层包容、独立排风、不得与不相容气体共管"
+      },
+      {
+        "id": "G03",
+        "level": "WARN",
+        "desc": "可燃气体（LEL 有值）→ 提示可燃侦测与防火间距，按 GB 50646 响应时间验收"
+      },
+      {
+        "id": "G04",
+        "level": "INFO",
+        "desc": "输出对应侦测原理（氧电池/EC/NDIR/TDLAS/FTIR）与尾气收集组"
+      },
+      {
+        "id": "G05",
+        "level": "WARN",
+        "desc": "换瓶频次/尖峰流量满足 PCM/VFC 判据（日均换瓶≥3 支或尖峰>10 SLM）→ 提示评估 PCM/VFC"
+      },
+      {
+        "id": "G06",
+        "level": "NOTE",
+        "desc": "接口匹配、安全间距、材质兼容、现场标高仍由工程师校核（EFDS 不代判）"
+      }
+    ]
+  },
+  "system_checklists": {
+    "Power": [
+      "供配电系统图与配电箱系统图按机台+系统生成",
+      "电缆长度按回路路径计算（路径系数待厂商等级库）",
+      "防爆区接线与接地按 GB 3836.15-2024 / GB 12158-2024 / GB 50169-2025 复核",
+      "与其他系统的安全间距、桥架分层由工程师校核"
+    ],
+    "PCW": [
+      "供回水接口方向与管径核对",
+      "流量负荷按管径与压差校核（可勾兑知识库化学品 sizing 通用公式）",
+      "管径/流速校核与保温防结露规则待厂商等级库",
+      "阀盘与主管接口边界标注"
+    ],
+    "UPW": [
+      "材质与洁净度等级（SUS316L EP / PFA）按项目规范复核",
+      "死体积与盲管长度控制由工程师校核",
+      "管径/流量负荷与预留阀控制方式确认",
+      "UPW idle flow 与按需吹扫口径参照知识库氮气需求篇"
+    ],
+    "Exhaust": [
+      "排气分区与不相容气体隔离（参照仓库 tailgas_treatment_matrix.json 收集组）",
+      "POU/LSC 配置对照 lsc_selection_matrix.json 五区规则",
+      "排风量/风速/压损与防火阀、止回阀设置由工程师校核",
+      "特气、高温水、强腐蚀化学品排风单独复核"
+    ],
+    "Specialty Gas": [
+      "调用仓库 101 种气体全集与 TGO/安全浓度/侦测/尾气矩阵",
+      "伴热规则按 heat_trace_rule 校核，insulation=E 必填加热控制箱编号",
+      "材质、吹扫、检漏、安全联锁按项目规范单独复核（GB 50646-2020）",
+      "VMB/VMP 阀盘规格与双层包容按厂商等级库与 Global EHS Rev.5 校核"
+    ]
+  },
+  "bom_rules": {
+    "status": "已有真实样本可对照（94_TUM VMB 等级库与分配算法）；正式项目仍须厂商等级库签核",
+    "known": [
+      "动力管线长度按路径系数、预留长度等规则计算",
+      "电缆长度按回路路径计算",
+      "管道/管件/阀门规格统一调用项目等级库",
+      "BOM 与 P&ID 联动：修改 UM 表或 Take-off 后重新导入，同步调整图纸与物料清单"
+    ],
+    "pending_vendor": [
+      "路径系数与预留长度具体数值",
+      "管道等级库（材质/壁厚/压力等级/连接方式）——94_TUM 已有 VMB/MHB/MHEB 材质样本，正式项目须厂商签核",
+      "阀门规格库与管件库——94_TUM 已有 LPOC/阀体/隔膜材质样本，待补压力等级与连接尺寸全表",
+      "伴热与保温材料统计规则",
+      "阀盘（VMB/VMP/Panel）标准配置清单——94_TUM 已给出 8-stick VMB 与 RFQ 算法样本",
+      "电缆型号与桥架填充率规则"
+    ],
+    "reference_samples": [
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\TUM VMB Quantity\\20250711\\Phase 12B1_Set 123 TUM For Chemical  Slurry 20250704 - SCES Proposed Chemical & Slurry VMB - 20250711.xlsx",
+        "item": "POU → Max VMB(8 sticks) → POU Utilised% → RFQ VMB → Area/Sub-Area/Row stick 矩阵；VMB/MHB/MHEB 4 类材质等级库",
+        "use_steps": [
+          5,
+          7
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\Phase 1&2B1_Set 1&2&3 TUM For Chemical & Slurry 20250613 - SCES Proposed Chemical & Slurry VMB.xlsx",
+        "item": "Proposal sheet：30 种化学品 Max VMB 116 → RFQ 54 + 分区分配矩阵",
+        "use_steps": [
+          3,
+          5
+        ]
+      }
+    ]
+  },
+  "local_data_sources": {
+    "note": "2026-12-30 只读盘点本机 D:\\ericwang 等资料夹所得（含当日补充的 94_TUM 批次），仅登记路径与用途，不复制、不外发；含 Micron Confidential 标准的条目仅供内部索引。",
+    "um_tables": [
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\横琴方瑞\\横琴方瑞基础材料清单\\UM表20220530",
+        "desc": "珠海 70K Tool UM Table，115 份 xlsx（按 CMP/DF/DM/ET/Litho/OQA/TF/WAT/WET 分区），每份 19 sheet：Tool List / 1.Foundation / 2.Electrical / 3.Bulk Gas / 4.1Special Gas / 4.2Detector / 4.3 Special Gas Regulator Box / 5.Natural Gas / 6.Vacuum / 7.Water / 9.PCW / 10.UPW / 11.Chemical / 12.Exhaust / 14.Drain / 17.AMC Filter",
+        "use_steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\成都德仪\\项目设计资料\\项目化学系统改造\\项目设计需求确认\\Cbump Utility Matrix_0703.xlsx",
+        "desc": "TI 成都 Cbump Utility Matrix（154x187 / 109x181 / 105x178），含 CDA/GN2/PN2 机械需求、Tool list、Phase-1/2 新增需求",
+        "use_steps": [
+          1,
+          2,
+          5
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\12. 參考資料\\3. UM table\\2. FuXin UM table",
+        "desc": "富芯 12 英寸 UM 表多版本（v0.0→v3.9，含纯水及排水 UM 表、配电柜 UM 表），版本演进可作变更联动案例",
+        "use_steps": [
+          1,
+          2,
+          8
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\1. 建廠參考資料\\20200908_晶和UM table",
+        "desc": "晶和 V11 Utility matrix 15 份（CMP/ETCH/FUR/IMP/NPW/OQC/PH/RTP/TAC/TF/WAT/WET/YED 按制程分区）",
+        "use_steps": [
+          1,
+          2
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\广州增芯微机电\\广州增芯项目\\特气化学品UT\\增芯FSIM",
+        "desc": "Zensemi 机台 FSIM 汇总（含 277MB 机台 FSIM V0 与 FSIM summary V1~V5）",
+        "use_steps": [
+          1,
+          2
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\宁波荣芯(灵芯)\\基本资料\\项目需求表FSIM\\荣芯宁波一厂机台FSIM汇总 - 特气-问题汇总.xlsx",
+        "desc": "特气 FSIM 问题汇总，可作 UM 数据校核反例",
+        "use_steps": [
+          2
+        ]
+      }
+    ],
+    "takeoff_and_dispense": [
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\12. SMIC参考资料\\06 Public\\028 Sharing\\FAB HOOK UP daily-10-2014\\副本VMB take off point dispense plan (3)-Chemical.xlsx",
+        "desc": "VMB Dispense Form（278 行）：Chemical type / VMB No. / Stick / Tool ID / EQ Area / Turn on / Remark —— 真实 Take-off 点分配表",
+        "use_steps": [
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\1. 水處理\\2. 系統設計規劃\\2. 世源討論會議\\1. 厂商技术交流\\5. 0112 4th厂商技术检讨\\1. 野村\\0202 会议准备资料\\Take off.xlsx",
+        "desc": "野村 Take off 表，水系统分支点实例",
+        "use_steps": [
+          3
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\0. 一般項目\\04. 共同规范\\3. 晶合招标文件\\附件4：招标图纸--OK\\N2-UPW-2-1005-F11Take off 详图-全区.pdf",
+        "desc": "N2/UPW Take-off 详图（全区）",
+        "use_steps": [
+          3,
+          6
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\8. Layout\\20201204_42+48 平面layout\\Utility-Matrix检讨问题记录.xlsx",
+        "desc": "Utility-Matrix 检讨问题记录（真实 UM 校核问题清单）",
+        "use_steps": [
+          2
+        ]
+      }
+    ],
+    "hookup_rules_and_standards": [
+      {
+        "path": "D:\\ericwang\\98_Hook up\\050.Hook-up Rule\\P3 hookup rule\\P3 HOOKUP FINAL",
+        "desc": "8 份 F12P3 Hook-up Rule（Gas Piping / PCW / Plastic & UPW / Chemical / Exhaust / Vacuum / Move in / CAD P3 rule）+ WTE-1 HOOK-UP INTRODUCTION",
+        "use_steps": [
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\98_Hook up\\050.Hook-up Rule\\hookup handbook(1).pdf",
+        "desc": "Hook-up Handbook（7 页扫描件）",
+        "use_steps": [
+          4,
+          5
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\98_Hook up\\20201217_国家储存器工艺管线技术规格书(富鸿)\\20201217\\20201217 SYC-章",
+        "desc": "章富鸿系列：芯片厂二次配工程管理实务 / 二次配设计及施工流程说明 / 二次配分期策划及发包分案策略说明 / 空间管理分享",
+        "use_steps": [
+          1,
+          3,
+          4,
+          6,
+          8
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\98_Hook up\\世源科技_气体化学二次配\\空管所业务-特气、化学、二次配.pptx",
+        "desc": "核心规则：HOOK UP 最短化、TTTM 同类机台管线一致化、实时核算 take off 点与支管负载（负载不足报警）、图纸构成标准化（管道材料表+典型接管平面图）",
+        "use_steps": [
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\12. SMIC参考资料\\01 ME\\Operation\\op\\03 日常运行操作规范\\Handbook\\5. Hookup",
+        "desc": "FCH-H-03 PCW PV CW Hook up.doc / FCH-H-04 UPW hook up.doc 等各系统 Hook-up handbook",
+        "use_steps": [
+          4,
+          5
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\T社全\\20250609\\Hookup 8395 簡介_ For 300mm.pdf",
+        "desc": "300mm Hookup 8395 简介",
+        "use_steps": [
+          1,
+          5
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\97_Global Standards",
+        "desc": "Micron 体系 Global Facilities 标准库（100+ PDF）：Approved & Compatible Material Specifications（化学品/浆料材料等级库）、UHP Stainless Steel Guidelines、Specialty Gas Distribution System、PCW/UPW/Process Exhaust/Process Vacuum、Electrical/I&C Naming Convention、Base Build vs Tool Install Scope、TGMS 等；**Micron Confidential，仅内部索引不得外发**",
+        "use_steps": [
+          4,
+          5,
+          6,
+          8
+        ],
+        "confidential": true
+      }
+    ],
+    "bom_and_pid_samples": [
+      {
+        "path": "D:\\ericwang\\04_专项事务\\97_中国电子设计院_数字化技术中心\\2. 系统P&ID图\\2. 系统P&ID图.zip",
+        "desc": "系统 P&ID 图集（含 YMTC_FAB2a_UNIT P&ID）",
+        "use_steps": [
+          6
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\02_Chemical and Slurry system\\01_Sumitomo",
+        "desc": "住友化学品设备 P&ID（007 Chem Equipment PID / Slurry Equipment PID）与 Utility P&ID.zip",
+        "use_steps": [
+          6,
+          7
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\03_科研项目\\世源科研项目\\2023年科研项目评审\\...\\YW1-23038 电子厂房化学品供应系统管件设备研究（一期）-VMB TBOX EBOX 20240228.dwg",
+        "desc": "VMB / TBOX / EBOX 阀盘设备研究 DWG",
+        "use_steps": [
+          5,
+          6
+        ]
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\99_项目汇报资料\\深圳鹏新旭\\03-J004 FAB洁净室工程0423",
+        "desc": "G012~G014 气体动力材料表、EP28/EP29 供电设备材料表、H004/H005 主要材料表（BOM 对照样本）",
+        "use_steps": [
+          7
+        ]
+      }
+    ],
+    "micron_lighthouse_h_tum": [
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM",
+        "desc": "Micron Lighthouse-H（HBM）TUM & Layout 全套受控资料，115 个文件（48 xlsx / 36 pdf / 14 dwg / 11 zip / 4 pptx / 1 wmv），TR-008 / TR-119 / TR-038 / PTC No.5；含 Phase 1 Base-scope（0% buffer，First Year ODD Set 1/2/3/4）与 Phase 2 Full Build + Automation TUM + Probe/LVM/Lab；**Micron Confidential，仅内部索引不得外发**",
+        "use_steps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\TUM VMB Quantity\\20250711\\Phase 12B1_Set 123 TUM For Chemical  Slurry 20250704 - SCES Proposed Chemical & Slurry VMB - 20250711.xlsx",
+        "desc": "VMB 点数计算与分配算法样本（10 sheet）：Qty-TUM P1 Only（Chemical / Max. VMB Qty / POU Available / POU Utilised / % POU Utilised / RFQ VMB Qty）、0512/0613 Chemical & Slurry Details（WS Code / Main or Support / Level / POU / AF Avg Flowrate / Total Flow Rate）、Distribution Box type_Chemical（4 类 VMB/MHB/MHEB 材质等级库）",
+        "use_steps": [
+          3,
+          5,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\Phase 1&2B1_Set 1&2&3 TUM For Chemical & Slurry 20250613 - SCES Proposed Chemical & Slurry VMB.xlsx",
+        "desc": "Proposal sheet：30 种化学品 Max VMB 116 → RFQ 54；按 Litho / WET / CMP Area × Sub-Area × Row 的 8-stick VMB 分配矩阵（含 Total Points = sticks × 8）",
+        "use_steps": [
+          3,
+          5
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\20250613 TUM and Layout Clarifications_selected_2025-06-14_02-41-16pm\\20250613 tum and layout (added with response).pptx",
+        "desc": "17 条 UM↔Layout 澄清问答（20 页，含 Micron response）：TUM/Layout 缺 Tool ID、同 ID 不同位置、Layout 找不到 ID、同电压不同计算公式、Total Flow Rate 算错、工具数量不一致（Layout 为准）；真实 UM 校核反例库，对应 V01/V02/V06",
+        "use_steps": [
+          1,
+          2,
+          8
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\Global EHS Toxic and Flammable Gas Monitoring Matrix_LH.pdf",
+        "desc": "一页 20 种气体侦测矩阵：LDL / Investigation Level / Horn-Strobe / AutoShutdown 四级阈值 + 探测器原理（EC / FTIR / Hydride Tape / Mineral Acid Tape / LEL）；含 CH2F2 毒化催化 bead LEL 须用 FTIR、CH3F 热解 EC 交叉干扰、C4F6 供应商 OEL 0.5 ppm 等判据",
+        "use_steps": [
+          4,
+          5,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\0512版TUM特气化学品废水统计.xlsx",
+        "desc": "Phase1/2 分 Set 全厂公用与特气统计：热负荷 6747.22 / 12636.22 kW、CO2 47.3→2804.68 L/min、SF6、天然气、特气 40L 120 kg/cm2 钢瓶等口径",
+        "use_steps": [
+          2,
+          5,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\MICRON-LIGHTHOUSE-H-L&K_L&K Internal transmittal (From Micron TR-008 TUM & Layout)_5\\TR-008 (ID ##) TUM & Layout\\2. TUM - Phase 1 Base-scope\\5. Phase 1 Summary.xlsx",
+        "desc": "Phase 1 Summary（223x39）：按 PWF-A / PWF-B / ASY × L30 / L50 汇总全系统容量（含 Normal Power 1PH 110V 3611.38 / 22853.86 / 9156.85 KVA），可作 BOM/容量对照基准",
+        "use_steps": [
+          5,
+          7
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\TR-038 (ID 158)_Chemical & Slurry Safety Data Sheets(SDS)_selected_2025-05-15_06-50-18am",
+        "desc": "24 份 Chemical SDS + 7 份 Slurry SDS（H2O2 30% / H2SO4 96% / HF 49% / NH4OH 29% / TMAH 25% / IPA / PGMEA / Formic acid / HMDS / CMP slurry 等），配合 Global Approved Compatible Material Specs 做材质兼容校核",
+        "use_steps": [
+          4,
+          5,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\20250912 TUM AND LAYOUT UPDATE_REV 28.1",
+        "desc": "最新版 Rev 2.3 / Rev 28.1 包：Phase 1B1/2B1/2B2 Set 1~4 TUM + Automation TUM Rev 2.3 + Rev28.1 Tool List（145 行）+ Layout DWG + RFM 时间表（Jan'27 Priority / Mar'27）；与 0512/0613/0709 版本构成完整变更联动链",
+        "use_steps": [
+          1,
+          8
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\20250512 附函# TUM&Layout_2025-05-12_04-39-23pm\\20250512 附函# TUM&Layout\\1. TUM\\0. TUM File Structure.xlsx",
+        "desc": "Lighthouse TUM 文件结构与命名规则（Phase 1 Set 1/2&3/4、Phase 2 Set 1/2&3/4、Automation TUM）；同目录另有图纸命名规则.wmv",
+        "use_steps": [
+          1,
+          6
+        ],
+        "confidential": true
+      },
+      {
+        "path": "D:\\ericwang\\01_项目\\01_Project-H\\94_TUM\\MICRON-LIGHTHOUSE-H-L&K_L&K Internal transmittal (From Micron TR-008 TUM & Layout)_5",
+        "desc": "TR-008 完整内部传输包（646MB zip + L10/L20/L30/L50 Layout DWG，含 L10/L20 各约 296MB、L50 Lab / LG Lab Layout）；Layout and TUM Briefing.pptx 给出 0% buffer / Full built sizing 与 L50 1.5x 空白处缩放系数",
+        "use_steps": [
+          1,
+          3,
+          6,
+          8
+        ],
+        "confidential": true
+      }
+    ]
+  },
+  "cross_references": {
+    "repo": [
+      {
+        "path": "data/gases.json",
+        "use_steps": [
+          2,
+          5,
+          6
+        ],
+        "item": "9 种特种气体典型供应压力"
+      },
+      {
+        "path": "data/gas_safety.json",
+        "use_steps": [
+          2,
+          5,
+          6
+        ],
+        "item": "80 种气体 Tci/LEL/UEL 安全浓度"
+      },
+      {
+        "path": "data/cylinders.json",
+        "use_steps": [
+          3,
+          5
+        ],
+        "item": "50 种钢瓶规格与充装压力"
+      },
+      {
+        "path": "data/toxic_gas_classification.json",
+        "use_steps": [
+          4,
+          5,
+          6
+        ],
+        "item": "50 种 TGO 分级与伴热判据"
+      },
+      {
+        "path": "data/leak_detection_matrix.json",
+        "use_steps": [
+          6
+        ],
+        "item": "50 种侦测原理与布点"
+      },
+      {
+        "path": "data/tailgas_treatment_matrix.json",
+        "use_steps": [
+          4,
+          6
+        ],
+        "item": "50 种尾气收集组与吸附等级"
+      },
+      {
+        "path": "data/pcm_supply_mode_matrix.json",
+        "use_steps": [
+          3,
+          5
+        ],
+        "item": "PCM/VFC 供应模式判据"
+      },
+      {
+        "path": "data/lsc_selection_matrix.json",
+        "use_steps": [
+          5,
+          6
+        ],
+        "item": "LSC 五区选型规则"
+      },
+      {
+        "path": "tools/export_piping_list.py",
+        "use_steps": [
+          7
+        ],
+        "item": "特气配管包容清单导出，BOM 对照"
+      },
+      {
+        "path": "tools/pressure_check.py",
+        "use_steps": [
+          2,
+          5
+        ],
+        "item": "压力/供应压力校核"
+      },
+      {
+        "path": "tools/gas_safety.py",
+        "use_steps": [
+          5,
+          6
+        ],
+        "item": "混合气安全浓度计算"
+      },
+      {
+        "path": "web/specialty-gas-selection.html",
+        "use_steps": [
+          2,
+          5
+        ],
+        "item": "特种气体选型速查（8 页签）"
+      }
+    ],
+    "knowledge_base": [
+      {
+        "path": "02_原始资料/湿法清洗WET与尾气处理/化学品供料sizing通用公式模板.xlsx",
+        "use_steps": [
+          2,
+          5
+        ],
+        "item": "管径/流速/峰值流量/罐容 sizing 通用公式"
+      },
+      {
+        "path": "02_原始资料/半导体特气与工艺机台/2026-12-28_氮气需求与设计量_期刊路线图与模组占比核对.md",
+        "use_steps": [
+          2,
+          3,
+          5
+        ],
+        "item": "N2 Hook-up 校核公式与模组×用途双轴矩阵"
+      },
+      {
+        "path": "02_原始资料/湿法清洗WET与尾气处理/2026-12-23_WET湿式清洗设备深度调查报告_尾气系统与IPA丙酮去除.md",
+        "use_steps": [
+          4,
+          6
+        ],
+        "item": "WET 排水路由 WD1/WD2N/WD6D/WD71/WD1S 与尾气去向"
+      },
+      {
+        "path": "02_原始资料/安全生产与高处作业/2026-12-29_电器安全课程设计_教学大纲与核心讲稿.md",
+        "use_steps": [
+          4,
+          6
+        ],
+        "item": "防爆电气型式/接地/版本红线（Power 系统）"
+      },
+      {
+        "path": "02_原始资料/半导体特气与工艺机台/2026-12-23_元宝对话归档_FITOK阀门_YUTAKA对比_二次配市场_流场仿真.md",
+        "use_steps": [
+          5
+        ],
+        "item": "二次配阀件品牌与接口匹配注意事项"
+      },
+      {
+        "path": "../../特气系统设计_标准_受控条件_检测仪器.md",
+        "use_steps": [
+          6,
+          8
+        ],
+        "item": "SEMI/GB 标准、12 项受控条件、16 类检测仪器、P0/P1/P2 清单"
+      }
+    ]
+  }
+}

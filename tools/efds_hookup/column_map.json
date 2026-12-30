@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "EFDS Hook-up P&ID 标准 UM 表字段与厂商列名映射",
+    "version": "2.0",
+    "updated": "2026-12-30",
+    "note": "列名映射来自本机真实项目资料（珠海横琴方瑞 70K UM 表 115 份、TI 成都 Cbump Utility Matrix、SMIC VMB Take-off Dispense Form、富芯 12 英寸 UM 表、晶和 V11 Utility Matrix）。正式项目拿到厂商模板后，在 vendor_aliases 下增加映射即可，主校验逻辑无需改动。",
+    "discovered_vendors": {
+      "zhuhai_70k": "D:\\ericwang\\01_项目\\99_项目汇报资料\\横琴方瑞\\横琴方瑞基础材料清单\\UM表20220530（115 份，19 sheet/份）",
+      "cbump_ti": "D:\\ericwang\\01_项目\\99_项目汇报资料\\成都德仪\\项目设计资料\\项目化学系统改造\\项目设计需求确认\\Cbump Utility Matrix_0703.xlsx",
+      "smic_vmb": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\12. SMIC参考资料\\06 Public\\028 Sharing\\FAB HOOK UP daily-10-2014\\副本VMB take off point dispense plan (3)-Chemical.xlsx",
+      "fuxin_12in": "D:\\ericwang\\OneDrive\\0. 杭州H專案\\0. 一般項目\\12. 參考資料\\3. UM table\\2. FuXin UM table（多版本 UM表-富芯12英寸）",
+      "jinghe_um": "D:\\ericwang\\02_氣化系統\\00. 知識庫\\1. 建廠參考資料\\20200908_晶和UM table（15 份，按制程分区）"
+    }
+  },
+  "standard_fields": [
+    {"key": "seq", "name": "序号", "required": true, "desc": "设备分组键：主机台与附属机台共用同一序号，确保同一机台的系统汇总到一张图（真实 UM 表列「序号」）", "example": "1"},
+    {"key": "building", "name": "楼栋", "required": true, "desc": "厂房/楼栋编号", "example": "FAB3"},
+    {"key": "floor", "name": "楼层", "required": true, "desc": "楼层，真实 UM 表列「楼层[1F/2F/3F]」", "example": "3F"},
+    {"key": "tool_id", "name": "设备编号", "required": true, "desc": "机台唯一编号，真实 UM 表列「ToolID」", "example": "AMOXA01"},
+    {"key": "tool_name", "name": "设备名称", "required": false, "desc": "机台型式/功能，真实 UM 表列「Type / Tool Function」", "example": "AMAT LKP"},
+    {"key": "unit_code", "name": "部件编号", "required": false, "desc": "机台内部部件编号，真实 UM 表列「Unit Code」", "example": "02"},
+    {"key": "part_name", "name": "部件名称", "required": false, "desc": "真实 UM 表列「部件名称」", "example": "Cleaner"},
+    {"key": "system", "name": "系统类型", "required": true, "desc": "标准系统名，见 system_normalization", "example": "Specialty Gas"},
+    {"key": "interface", "name": "接口名称", "required": true, "desc": "设备端接口代号/名称", "example": "NF3-IN-1"},
+    {"key": "size", "name": "接口尺寸", "required": true, "desc": "接口管径，真实 UM 表列「Fitting Size (Inch) / Fitting Size (Inch/mm/A)」", "example": "1/2\""},
+    {"key": "medium", "name": "介质", "required": true, "desc": "气体/化学品/水/电等介质名，真实 UM 表列「Type 特气名称 / Bulk Gas 名称 / Chemical Type / Exhaust Type」", "example": "NF3"},
+    {"key": "pressure", "name": "压力", "required": false, "desc": "需求压力数值（真实 UM 表分 Max/Min 两列）", "example": "3.5"},
+    {"key": "flow", "name": "流量", "required": false, "desc": "需求流量数值（真实 UM 表分 Max/Avg/Idle 或 Max/Min）", "example": "120"},
+    {"key": "unit", "name": "单位", "required": false, "desc": "压力/流量单位：kgf/cm2、psi、Pa、LPM、CMH、KVA 等", "example": "slpm"},
+    {"key": "material", "name": "接口材质", "required": false, "desc": "真实 UM 表列「Connection Material」，如 SUS304L / PFA / PVDF / UPVC", "example": "SUS316L EP"},
+    {"key": "fitting_type", "name": "接口形式", "required": false, "desc": "真实 UM 表列「Fitting Type」，如 Swagelok / Flare / Flange / NPT / Union", "example": "Swagelok"},
+    {"key": "insulation", "name": "隔热保温", "required": false, "desc": "填 E / 是 时表示需伴热保温，必须补充加热控制箱编号；真实 UM 表列「是否有加热需求[是/否]」", "example": "E"},
+    {"key": "heat_temp", "name": "加热温度", "required": false, "desc": "真实 UM 表列「加热温度（℃）」", "example": "80"},
+    {"key": "heat_box", "name": "加热控制箱编号", "required": false, "desc": "insulation=E 时必填", "example": "HTB-2F-03"},
+    {"key": "header", "name": "主管接口", "required": false, "desc": "Take-off 所属主管/Sub-main 编号", "example": "HDR-NF3-2F"},
+    {"key": "valve_panel", "name": "阀盘编号", "required": false, "desc": "VMB/VMP/Panel 编号；真实 UM 表列「VMB需求点位」、VMB Dispense Form 列「VMB No.」", "example": "VMB-SG-02"},
+    {"key": "stick", "name": "阀盘支路", "required": false, "desc": "真实 VMB Dispense Form 列「Stick」——机台在阀盘上的分路号", "example": "1"},
+    {"key": "route", "name": "管线走向", "required": false, "desc": "路径/桥架/管层信息，含上排/侧排/下排", "example": "SUS-2F-North"},
+    {"key": "spare_valve", "name": "预留阀", "required": false, "desc": "Auto/Manual/Spare/None，预留阀控制方式", "example": "Auto"},
+    {"key": "trace_method", "name": "伴热方式", "required": false, "desc": "电伴热/蒸汽伴热/无", "example": "电伴热"},
+    {"key": "detector", "name": "侦测器需求", "required": false, "desc": "真实 UM 表 4.2Detector 列「需要侦测器 是/否」", "example": "是"},
+    {"key": "regulator_box", "name": "调压箱", "required": false, "desc": "真实 UM 表 4.3 Special Gas Regulator Box 列「Regulator box / 開Tee」", "example": "需要"},
+    {"key": "remarks", "name": "备注", "required": false, "desc": "工程师补充信息 / 厂务与设备商 RFQ 差异", "example": ""}
+  ],
+  "vendor_aliases": {
+    "standard": {
+      "seq": ["序号", "Seq", "SEQ", "设备组号", "Group No"],
+      "building": ["楼栋", "Building", "厂房", "Building No"],
+      "floor": ["楼层", "楼层[1F/2F/3F]", "Floor", "层别", "FLOOR", "FloorID"],
+      "tool_id": ["设备编号", "ToolID", "Tool ID", "Tool ID ", "机台编号", "Eqpt ID", "Equipment No"],
+      "tool_name": ["设备名称", "Type", "ToolTypeID", "Tool Name", "机台名称", "Equipment Name"],
+      "unit_code": ["Unit Code", "部件编号"],
+      "part_name": ["部件名称", "CompID"],
+      "system": ["系统类型", "System", "系统", "Utility", "System Type"],
+      "interface": ["接口名称", "Interface", "接口", "Port", "Connection"],
+      "size": ["接口尺寸", "Fitting Size (Inch)", "Fitting Size (Inch/mm/A)", "Size", "尺寸", "口径", "Connection Size"],
+      "medium": ["介质", "Type 特气名称", "Type 大宗气体名称", "Chemical Type 化学品名称", "Exhaust Type 排气名称", "Drain Type 排水名称", "Medium", "Gas", "Fluid"],
+      "pressure": ["压力", "Pressure", "Inlet Pressure(kgf/cm2)", "Inlet Pressure(kg/cm2)", "Static Pressure(Pa)", "需求压力", "Max(kgf/cm2)", "Max(psi)"],
+      "flow": ["流量", "Flow", "Flow Rate(LPM)", "Exhaust Flow(CMH)", "需求流量", "Max Flow"],
+      "unit": ["单位", "Unit", "Units"],
+      "material": ["Connection Material", "材质", "Material", "Material 材质"],
+      "fitting_type": ["Fitting Type", "接口形式", "Fitting Type 接口形式"],
+      "insulation": ["隔热保温", "是否有加热需求[是/否]", "保温", "Insulation", "Heat Trace Flag", "伴热标记", "E"],
+      "heat_temp": ["加热温度（℃）", "加热温度", "Heat Temp"],
+      "heat_box": ["加热控制箱编号", "加热控制箱", "Heat Box", "Heat Trace Panel", "HTP No"],
+      "header": ["主管接口", "主管", "Sub-main", "Header", "Take-off Header"],
+      "valve_panel": ["阀盘编号", "VMB No.", "VMB需求点位", "阀盘", "Valve Panel", "VMB", "VMP"],
+      "stick": ["Stick", "阀盘支路", "分路号"],
+      "route": ["管线走向", "排气方向[上排/侧排/下排]", "走向", "Route", "Path"],
+      "spare_valve": ["预留阀", "Spare", "Spare Valve", "预留阀控制"],
+      "trace_method": ["伴热方式", "Trace Method", "Heat Trace Type"],
+      "detector": ["需要侦测器 是/否", "需要侦测器", "Detector"],
+      "regulator_box": ["Regulator box", "開Tee", "调压箱"],
+      "remarks": ["Remarks", "Remark", "备注", "Note", "remark"]
+    },
+    "zhuhai_70k_sheet_map": {
+      "1.Foundation": "Foundation",
+      "2.Electrical": "Power",
+      "3.Bulk Gas": "Bulk Gas",
+      "4.1Special Gas": "Specialty Gas",
+      "4.2Detector": "Detector",
+      "4.3 Special Gas Regulator Box": "Specialty Gas Regulator Box",
+      "5.Natural Gas": "Natural Gas",
+      "6.Vacuum": "Vacuum",
+      "7.Water(CW_ROR_LSR)": "Water",
+      "9.PCW": "PCW",
+      "10.UPW": "UPW",
+      "11.Chemical": "Chemical",
+      "12.Exhaust": "Exhaust",
+      "14.Drain": "Drain",
+      "17.AMC Filter": "AMC Filter"
+    },
+    "smic_vmb_dispense": {
+      "system": "Chemical",
+      "valve_panel": "VMB No.",
+      "stick": "Stick",
+      "tool_id": "Tool ID",
+      "medium": "Chemical type",
+      "floor": "EQ Area",
+      "spare_valve": "Turn on",
+      "remarks": "Remark"
+    }
+  },
+  "system_normalization": {
+    "Power": ["Power", "POWER", "电力", "电源", "PWR", "Electric", "电气", "Electrical"],
+    "PCW": ["PCW", "pcw", "Process Cooling Water", "制程冷却水", "工艺冷却水", "冷却水", "PCWS", "PCWR"],
+    "UPW": ["UPW", "upw", "Ultra Pure Water", "超纯水", "纯水", "DIW", "UPWS", "UPWR"],
+    "Exhaust": ["Exhaust", "EXHAUST", "排气", "排风", "EXH", "SEX", "General Exhaust", "Process Exhaust"],
+    "Specialty Gas": ["Specialty Gas", "Special Gas", "SG", "特气", "特种气体", "Specialty", "Gas", "气体", "Bulk Gas", "大宗气体", "CDA", "GN2", "PN2", "Natural Gas", "Vacuum"],
+    "Chemical": ["Chemical", "化学品", "Chemical Type", "Slurry"],
+    "Drain": ["Drain", "排水", "Waste"],
+    "Foundation": ["Foundation", "基础", "承重"],
+    "Detector": ["Detector", "侦测器", "侦测"],
+    "AMC Filter": ["AMC Filter", "AMC"]
+  },
+  "insulation_flag": {
+    "true_values": ["E", "e", "是", "Y", "Yes", "需要", "伴热", "需伴热"],
+    "description": "EFDS 规则：隔热保温列填 E 时，需补充加热控制箱编号；真实 UM 表 4.1Special Gas 列「是否有加热需求[是/否]」"
+  },
+  "size_patterns": [
+    "^\\d+(?:\\.\\d+)?(?:\\s*/\\s*\\d+(?:\\.\\d+)?)?\\s*(?:\"|in|inch|吋)$",
+    "^DN\\s*\\d+$",
+    "^\\d+(?:\\.\\d+)?\\s*mm$",
+    "^\\d+(?:\\.\\d+)?\\s*\\*\\s*\\d+(?:\\.\\d+)?\\s*mm$",
+    "^OD\\s*\\d+$",
+    "^\\d+(?:\\.\\d+)?$"
+  ],
+  "required_by_format": {
+    "csv": ["seq", "building", "floor", "tool_id", "system", "interface", "size", "medium"],
+    "xlsx_flat": ["tool_id", "system"],
+    "xlsx_zhuhai_multisheet": ["tool_id", "system", "floor"]
+  },
+  "unit_vocabulary": {
+    "flow": ["slpm", "sccm", "SLM", "Nm3/h", "m3/h", "CMH", "L/min", "LPM", "gpm", "kg/h"],
+    "pressure": ["bar", "barg", "MPa", "kPa", "kgf/cm2", "kg/cm2", "psi", "psig", "Pa", "mmAq", "inH2O", "mmHg"],
+    "power": ["KVA", "kW", "A", "V"]
+  }
+}

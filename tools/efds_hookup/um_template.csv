@@ -1,0 +1,13 @@
+﻿序号,楼栋,楼层,设备编号,设备名称,系统类型,接口名称,接口尺寸,介质,压力,流量,单位,隔热保温,加热控制箱编号,主管接口,管线走向,阀盘编号,预留阀,伴热方式,备注
+T-001,FAB3,2F,ETCH-01,干法刻蚀机,Specialty Gas,NF3-IN-1,"1/2""",NF3,3.5,120,slpm,,,HDR-SG-2F-A,SUS-2F-N,VMB-SG-02,Auto,,
+T-001,FAB3,2F,ETCH-01,干法刻蚀机,Specialty Gas,SiH4-IN-1,"1/4""",SiH4,2.0,50,slpm,,,HDR-SG-2F-A,SUS-2F-N,VMB-SG-02,Auto,,
+T-001,FAB3,2F,ETCH-01,干法刻蚀机,PCW,PCW-IN-1,DN25,PCW,3.0,35,L/min,,,HDR-PCW-2F,SUS-2F-N,,,,
+T-001,FAB3,2F,ETCH-01,干法刻蚀机,UPW,UPW-IN-1,"1/2""",UPW,2.5,20,L/min,,,HDR-UPW-2F,SUS-2F-N,,,,
+T-001,FAB3,2F,ETCH-01,干法刻蚀机,Exhaust,EXH-1,DN100,SEX,,,,,,HDR-EXH-2F,SUS-2F-N,,,,
+T-001,FAB3,2F,ETCH-01,干法刻蚀机,Power,PWR-1,,Power,220V,12,A,,,HDR-PWR-2F,TRAY-2F-N,PDB-02,Manual,,
+T-002,FAB3,2F,CVD-01,薄膜沉积机,Specialty Gas,WF6-IN-1,"1/4""",WF6,1.5,30,slpm,E,HTB-2F-03,HDR-SG-2F-B,SUS-2F-S,VMB-SG-03,Auto,电伴热,
+T-002,FAB3,2F,CVD-01,薄膜沉积机,Specialty Gas,NH3-IN-1,"1/2""",氨气,4.0,200,slpm,E,HTB-2F-03,HDR-SG-2F-B,SUS-2F-S,VMB-SG-03,Auto,电伴热,
+T-002,FAB3,2F,CVD-01,薄膜沉积机,PCW,PCW-IN-1,DN25,PCW,3.0,40,L/min,,,HDR-PCW-2F,SUS-2F-S,,,,
+T-003,FAB3,3F,WET-01,湿法清洗机,Exhaust,WET-EXH-1,DN150,酸排,,,,,,HDR-EXH-3F,SUS-3F-E,,,,
+T-003,FAB3,3F,WET-01,湿法清洗机,UPW,UPW-IN-1,DN25,UPW,3.0,60,L/min,,,HDR-UPW-3F,SUS-3F-E,,,,
+T-003,FAB3,3F,WET-01,湿法清洗机,Specialty Gas,N2-IN-1,"1/2""",氮气,5.0,100,slpm,,,HDR-SG-3F,SUS-3F-E,VMB-SG-04,Manual,,

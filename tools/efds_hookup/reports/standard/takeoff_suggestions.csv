@@ -1,0 +1,12 @@
+﻿楼栋,楼层,系统,介质,尺寸,压力,需求条数,流量合计,单位,需求明细(工具/接口)
+FAB3,2F,Exhaust,SEX,DN100,,1,0.0,,ETCH-01/EXH-1
+FAB3,2F,PCW,PCW,DN25,3.0,2,75.0,L/min,ETCH-01/PCW-IN-1; CVD-01/PCW-IN-1
+FAB3,2F,Power,Power,,220V,1,12.0,A,ETCH-01/PWR-1
+FAB3,2F,Specialty Gas,NF3,"1/2""",3.5,1,120.0,slpm,ETCH-01/NF3-IN-1
+FAB3,2F,Specialty Gas,SiH4,"1/4""",2.0,1,50.0,slpm,ETCH-01/SiH4-IN-1
+FAB3,2F,Specialty Gas,WF6,"1/4""",1.5,1,30.0,slpm,CVD-01/WF6-IN-1
+FAB3,2F,Specialty Gas,氨气,"1/2""",4.0,1,200.0,slpm,CVD-01/NH3-IN-1
+FAB3,2F,UPW,UPW,"1/2""",2.5,1,20.0,L/min,ETCH-01/UPW-IN-1
+FAB3,3F,Exhaust,酸排,DN150,,1,0.0,,WET-01/WET-EXH-1
+FAB3,3F,Specialty Gas,氮气,"1/2""",5.0,1,100.0,slpm,WET-01/N2-IN-1
+FAB3,3F,UPW,UPW,DN25,3.0,1,60.0,L/min,WET-01/UPW-IN-1
